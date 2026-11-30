@@ -119,7 +119,7 @@ function render(d) {
       y += 34 * k;
     } else if (it.t === "else") {
       const a = altStack[altStack.length - 1];
-      y += 4 * k; a.elses.push({ y, label: it.label }); y += 28 * k;
+      y += 4 * k; a.elses.push({ y, label: it.label }); y += 40 * k;
     } else if (it.t === "end") {
       const a = altStack.pop(); y += 4 * k;
       const inset = 26 + altStack.length * 8;
