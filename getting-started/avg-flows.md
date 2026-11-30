@@ -9,12 +9,12 @@ Every flow that touches the Agent Verification Gateway. The flows fall into two 
 | [AVG-01](avg-flows.md#avg-01-create-proof-request)                             | Main         | AVG creates the proof request (x401 challenge).                          |
 | [AVG-02](avg-flows.md#avg-02-wallet-responds-with-selective-disclosure-vp)     | Main         | The wallet checks the request, gets consent and submits the VP to AVG.   |
 | [AVG-03](avg-flows.md#avg-03-avg-verifies-vp-and-delivers-the-signed-result)   | Main         | AVG checks the agent's VP, signs the result and sends it to the service. |
-| [AVG-04](avg-flows.md#avg-04-approve-application-and-register-service-in-avg)  | Admin to AVG | Registers a service in AVG and returns the API key and HMAC secret.      |
+| [AVG-04](avg-flows.md#avg-04-approve-application-and-register-service-in-avg)  | Admin to AVG | Creates the Registry entry, then registers the service in AVG.           |
 | [AVG-05](avg-flows.md#avg-05-update-a-live-service-in-avg)                     | Admin to AVG | Updates a live service in AVG.                                           |
 | [AVG-06](avg-flows.md#avg-06-rotate-and-revoke-api-keys-and-signing-secret)    | Admin to AVG | Rotates and revokes API keys and the signing secret.                     |
 | [AVG-07](avg-flows.md#avg-07-suspend-reactivate-or-delist-a-service)           | Admin to AVG | Suspends, reactivates or delists a service.                              |
-| [AVG-08](avg-flows.md#avg-08-update-avg-first-then-publish-listing-and-mirror) | Admin to AVG | Updates the service status in AVG before publishing the listing.         |
-| [AVG-09](avg-flows.md#avg-09-issue-and-revoke-service-cert)                    | Admin to AVG | If cert revoke fails, the service stays blocked in AVG.                  |
+| [AVG-08](avg-flows.md#avg-08-publish-listing-in-the-zetrix-registry)          | Admin to AVG | Applies the change in the Zetrix Registry and updates the listing (AVG first only for suspend and delist). |
+| [AVG-09](avg-flows.md#avg-09-issue-and-revoke-service-cert)                    | Admin to AVG | The Zetrix Registry issues, revokes and renews the Service Cert through MBI. |
 | [AVG-10](avg-flows.md#avg-10-read-avg-verification-logs)                       | Admin to AVG | Reads the AVG verification logs.                                         |
 
 ***
@@ -45,13 +45,13 @@ AVG verifies the VP against the Zetrix chain (MBI is not called), signs the resu
 
 ### AVG-04 Approve Application and Register Service in AVG
 
-On approval the Zetrix Registry Admin registers the service in AVG, which returns the API key and HMAC signing secret (shown once). Zetrix creates the service DIDs in the HSM, SSIVC has MBI issue the Service Cert, and the listing is published.
+The Zetrix Registry Admin creates the Registry entry first; the Registry creates the did:zid and lists the service at once. Then AVG registers the service and returns the API key and HMAC signing secret (shown once), while the Registry asks MBI for the Service Cert. If the Registry or AVG step fails, approval is not completed.
 
 <figure><img src="../.gitbook/assets/avg-04-approve-register.svg" alt="AVG-04 Approve application and register service in AVG"><figcaption><p>AVG-04 Approve application and register service in AVG</p></figcaption></figure>
 
 ### AVG-05 Update a Live Service in AVG
 
-An approved update changes the AVG registration while keeping the API key, secret and DIDs. A new Service Cert is issued only if the name or endpoint domain changed.
+An approved update changes the AVG registration while keeping the API key, secret and DIDs. AVG is updated first, then the Registry entry. A new Service Cert is issued only if the name or endpoint domain changed; the Registry issues the new cert.
 
 <figure><img src="../.gitbook/assets/avg-05-update-live-service.svg" alt="AVG-05 Update a live service in AVG"><figcaption><p>AVG-05 Update a live service in AVG</p></figcaption></figure>
 
@@ -63,19 +63,19 @@ Key and secret rotation keep the old value working for 24 hours; revocation take
 
 ### AVG-07 Suspend, Reactivate or Delist a Service
 
-AVG is always updated first, so a suspended or delisted service is blocked even if the Service Cert or registry update fails.
+Suspend and delist: AVG first, then the Registry entry (the Registry revokes the cert). Reactivate: Registry entry first (new cert), then AVG. If AVG fails on reactivate, the status is reactivation incomplete with Retry.
 
 <figure><img src="../.gitbook/assets/avg-07-suspend-reactivate-delist.svg" alt="AVG-07 Suspend, reactivate or delist a service"><figcaption><p>AVG-07 Suspend, reactivate or delist a service</p></figcaption></figure>
 
-### AVG-08 Update AVG First, Then Publish Listing and Mirror
+### AVG-08 Publish Listing in the Zetrix Registry
 
-Every listing change updates the service status in AVG before the Zetrix registry and the OpenAgenet mirror. See [Zetrix Registry and OpenAgenet Mirror](../registry/zetrix-registry-and-openagenet.md).
+The Zetrix listing is created with the entry. Only suspend and delist go to AVG first. See [Zetrix Registry Listing](../registry/zetrix-registry-and-openagenet.md).
 
-<figure><img src="../.gitbook/assets/avg-08-registry-sync.svg" alt="AVG-08 Update AVG first, then publish listing and mirror"><figcaption><p>AVG-08 Update AVG first, then publish listing and mirror</p></figcaption></figure>
+<figure><img src="../.gitbook/assets/avg-08-registry-sync.svg" alt="AVG-08 Publish listing in the Zetrix Registry"><figcaption><p>AVG-08 Publish listing in the Zetrix Registry</p></figcaption></figure>
 
 ### AVG-09 Issue and Revoke Service Cert
 
-Service Certs are issued through SSIVC and MBI. If a revoke fails, the service stays blocked in AVG and the portal shows Retry. See [Service Cert](../registry/service-cert.md).
+The Zetrix Registry issues, revokes and renews Service Certs through MBI. If MBI fails to revoke, the service stays blocked in AVG (revoke failed, Retry). If the Registry is down during suspend, the status is suspend incomplete. See [Service Cert](../registry/service-cert.md).
 
 <figure><img src="../.gitbook/assets/avg-09-service-cert.svg" alt="AVG-09 Issue and revoke Service Cert"><figcaption><p>AVG-09 Issue and revoke Service Cert</p></figcaption></figure>
 

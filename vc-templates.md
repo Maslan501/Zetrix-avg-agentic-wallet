@@ -58,9 +58,8 @@ Template Expiry is `No` for all three; VC expiry is set per VC at issue. For the
 
 | Key (attribute name) | Description | Template rules |
 | --- | --- | --- |
-| `credentialSubject.id` *(VC field)* | The service's did:zid, created when a registry controller appointed by Zetrix approves the service. | Set by MBI at issue. |
-| `validUntil` *(VC field)* | Issue date + 12 months; renewed 30 days before expiry while Active. | Set by SSIVC at issue. |
-| `serviceDidOan` (Service DID OAN) | The service's did:oan. | Mandatory: Yes · Visibility: Show |
+| `credentialSubject.id` *(VC field)* | The service's did:zid, created by the Zetrix Registry when the entry is created on approval. | Set by MBI at issue. |
+| `validUntil` *(VC field)* | Issue date + 12 months; renewed 30 days before expiry while Active. | Set by the Zetrix Registry at issue. |
 | `serviceName` (Service Name) | From the approved application. | Mandatory: Yes · Visibility: Show |
 | `endpointDomain` (Endpoint Domain) | e.g. `api.quickquote.com`. | Mandatory: Yes · Visibility: Show |
 | `serviceType` (Service Type) | Category picked on the application. | Mandatory: Yes · Visibility: Show |

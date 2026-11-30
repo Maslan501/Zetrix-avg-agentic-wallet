@@ -11,7 +11,7 @@
 //   A->B:message                  solid arrow
 //   A-->B:message                 dashed arrow (reply / async)
 //   A->A:note                     self call
-//   alt <condition> ... end       alternative block (also: opt, loop)
+//   alt <condition> ... end       alternative block (also: opt, loop, par)
 // Use fontsize + gap on wide diagrams so they stay readable when a docs page scales them down.
 "use strict";
 const fs = require("fs");
@@ -45,7 +45,7 @@ function parse(src) {
     else if ((m = l.match(/^gap\s+(\d+)$/))) d.gap = +m[1];
     else if ((m = l.match(/^participant\s+(\S+)/))) d.parts.push(m[1]);
     else if ((m = l.match(/^==(.*)==$/))) d.items.push({ t: "sec", label: m[1].trim() });
-    else if ((m = l.match(/^(alt|opt|loop|else)\s*(.*)$/))) d.items.push({ t: m[1] === "else" ? "else" : "alt", kind: m[1], label: m[2] });
+    else if ((m = l.match(/^(alt|opt|loop|par|else)\s*(.*)$/))) d.items.push({ t: m[1] === "else" ? "else" : "alt", kind: m[1], label: m[2] });
     else if (l === "end") d.items.push({ t: "end" });
     else if ((m = l.match(/^(\S+?)\s*(-->|->)\s*(\S+?)\s*:\s*(.*)$/))) {
       for (const p of [m[1], m[3]]) if (!d.parts.includes(p)) d.parts.push(p);

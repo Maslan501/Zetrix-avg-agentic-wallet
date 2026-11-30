@@ -10,11 +10,11 @@
 | AVG | Agent Verification Gateway. The gateway services integrate with using an API key. Issues proof requests and verifies agent VPs itself, using issuer keys and VC status on the Zetrix chain. |
 | MBI | Malaysia Blockchain Infrastructure VC Service. Zetrix issuer of all Agent Certs and Service Certs; also creates VPs for the agent. Does not verify VPs. |
 | Zetrix Issuer Platform | Zetrix's issuer portal where VC templates are set up and where Zetrix revokes an Agent Cert when needed. |
-| SSIVC | The VC issuer backend (myid backend). Runs the owner session with ZVG, asks MBI to issue the Verified Agent Cert, and issues / revokes Service Certs for the Zetrix Registry Admin. |
+| SSIVC | The VC issuer backend (myid backend). Runs the owner session with ZVG, asks MBI to issue the Verified Agent Cert. Not involved in Service Certs. |
 | ZVG | Zetrix Verification Gateway. Identity provider only: checks the human owner (Phase 1: MyDigital ID). |
 | Zetrix Registry Admin | Web portal where registry controllers onboard and manage services and Zetrix oversees them. |
 | Registry controller (client) | An organisation appointed by Zetrix that onboards services into the Zetrix registry and takes responsibility for them. |
-| OpenAgenet (OAN) | Agent and service discovery network owned by CAICT. Zetrix runs its own registry, mirrored on OpenAgenet. |
+| OpenAgenet (OAN) | Agent and service discovery network owned by CAICT. Zetrix runs its own independent registry. |
 | CAICT | China Academy of Information and Communications Technology. Partner; owns OpenAgenet. |
 | Proof request | A short-lived, single-use request from AVG telling the agent which credential and claims to show, with a one-time nonce to sign. |
 | Nonce / x401 challenge | A random one-time value (at least 128-bit) the agent signs so a copied VP cannot be reused. |
@@ -24,7 +24,7 @@
 | HMAC | Hash-based message authentication code. AVG signs results with the service's secret; the service recomputes it to detect tampering. |
 | did:zid | Zetrix DID method (blockchain-based identifier, resolved on the Zetrix chain). |
 | did:oan | OpenAgenet DID method: `did:oan:<routing code>:<suffix>`. |
-| Service Cert | A did:zid VC issued by MBI to an approved service, naming the registry controller as approver. |
+| Service Cert | A did:zid VC issued by MBI, at the Zetrix Registry's request, to an approved service, naming the registry controller as approver. |
 | Service DID vs Service Cert | Service DID (did:zid) is the service identity. Service Cert is a VC showing it was approved by a registry controller. |
 | Required credential | Which Agent Cert a service accepts: Basic only, Verified only, or Basic or Verified. Set at onboarding. |
 | Assurance level | How strong the owner identity check was. Set by Zetrix per identity source. MyDigital ID = HIGH. |

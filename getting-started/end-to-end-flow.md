@@ -18,7 +18,7 @@ See [Apply for Verified Agent Cert](../agent-wallet/apply-verified-agent-cert.md
 
 ## Operational Flow 2: Service Onboarding to Go-Live
 
-A registry controller Maker submits the service with domain proof and documents. A different Checker or Client Admin approves it. On approval the service is registered in AVG, receives its API key, signing secret and Service Cert, and is listed in the Zetrix registry and mirrored on OpenAgenet.
+A registry controller Maker submits the service with domain proof and documents. A different Checker or Client Admin approves it. On approval the service gets its Zetrix Registry entry and did:zid (listed at once), is registered in AVG and gets its API key and signing secret. The Registry asks MBI for the Service Cert.
 
 <figure><img src="../.gitbook/assets/flow-e2e-2-service-onboarding.png" alt="Service onboarding to go-live"><figcaption><p>Operational Flow 2: Service onboarding to go-live</p></figcaption></figure>
 

@@ -45,7 +45,6 @@ Agents need a trusted place to find services. Only services approved through the
         {
             "serviceName": "QuickQuote Insurance API",
             "did": "did:zid:7a1c...9f02",
-            "didOan": "did:oan:<routing>:<suffix>",
             "serviceType": "Tool or API",
             "endpointUrl": "https://api.quickquote.com/v1",
             "description": "Instant motor insurance quotations.",
@@ -63,7 +62,7 @@ Agents need a trusted place to find services. Only services approved through the
 | --- | --- | --- |
 | string | `serviceName` | Service name from the approved application. |
 | string | `did` | Service did:zid (key of the Zetrix registry). |
-| string | `didOan` | Service did:oan (OpenAgenet identity). |
+| string | `didOan` | Service did:oan (OpenAgenet identity). Not in place yet: OpenAgenet mirroring is to be confirmed with CAICT, so the field is absent until then. |
 | string | `serviceType` | Service category. |
 | string | `endpointUrl` | Service endpoint (HTTPS). |
 | string | `description` | Service description. |

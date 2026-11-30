@@ -1,29 +1,39 @@
 title AVG-09 Issue and Revoke Service Cert
 participant Zetrix_Registry_Admin
 participant AVG
-participant SSIVC
-participant MBI
 participant Zetrix_Registry
+participant MBI
 ==ISSUE ON APPROVAL==
-Zetrix_Registry_Admin->SSIVC:issue Service Cert (subject = service did:zid, approver = registry controller)
-SSIVC->MBI:issue VC with Service Cert template
-MBI-->SSIVC:Service Cert ID, validUntil (issue + 12 months)
-SSIVC-->Zetrix_Registry_Admin:Service Cert ID, validUntil
-Zetrix_Registry_Admin-->Zetrix_Registry:add Service Cert ID to listing
+Zetrix_Registry_Admin->Zetrix_Registry:create entry (service details, approver name, approval date)
+Zetrix_Registry->Zetrix_Registry:create service did:zid; list the entry at once
+Zetrix_Registry-->Zetrix_Registry_Admin:entry id, did:zid
+Zetrix_Registry->MBI:issue VC with Service Cert template (subject = service did:zid)
+MBI-->Zetrix_Registry:Service Cert ID, validUntil (issue + 12 months)
+Zetrix_Registry->Zetrix_Registry:save Service Cert ID on the entry
 ==REVOKE ON SUSPEND OR DELIST==
-Zetrix_Registry_Admin->AVG:block service first
-Zetrix_Registry_Admin->SSIVC:revoke Service Cert
-SSIVC->MBI:revoke VC
-MBI-->SSIVC:revoked (status on Zetrix chain)
-SSIVC-->Zetrix_Registry_Admin:revoked
-==REACTIVATE OR RENEW (30 DAYS BEFORE EXPIRY)==
-Zetrix_Registry_Admin->SSIVC:issue new Service Cert
-SSIVC->MBI:issue VC with Service Cert template
-MBI-->SSIVC:new Service Cert ID
-SSIVC-->Zetrix_Registry_Admin:new Service Cert ID (on renewal, old cert revoked)
-alt ISSUE OR RENEWAL FAILS
-Zetrix_Registry_Admin->Zetrix_Registry_Admin:service stays Active in AVG; issue / renewal failed, Retry
+Zetrix_Registry_Admin->AVG:set Suspended or Delisted first
+Zetrix_Registry_Admin->Zetrix_Registry:suspend or remove entry (reason)
+Zetrix_Registry->MBI:revoke VC
+MBI-->Zetrix_Registry:revoked (status on Zetrix chain)
+Zetrix_Registry-->Zetrix_Registry_Admin:entry suspended or removed, cert revoked
+==REACTIVATE==
+Zetrix_Registry_Admin->Zetrix_Registry:reactivate entry first
+Zetrix_Registry->MBI:issue new VC with Service Cert template
+MBI-->Zetrix_Registry:new Service Cert ID
+Zetrix_Registry-->Zetrix_Registry_Admin:entry active, new Service Cert ID
+Zetrix_Registry_Admin->AVG:set Active (after the Registry)
+==RENEWAL (DAILY JOB, 30 DAYS BEFORE EXPIRY)==
+Zetrix_Registry->Zetrix_Registry:find Active entries whose cert expires within 30 days
+Zetrix_Registry->MBI:issue new VC, then revoke the old VC
+MBI-->Zetrix_Registry:new Service Cert ID, validUntil
+alt MBI REVOKE FAILS
+Zetrix_Registry-->Zetrix_Registry_Admin:cert status revoke failed
+Zetrix_Registry_Admin->Zetrix_Registry_Admin:service stays blocked in AVG, listing hidden; revoke failed, Retry
 end
-alt REVOKE FAILS
-Zetrix_Registry_Admin->Zetrix_Registry_Admin:service stays blocked in AVG; revoke failed, Retry
+alt REGISTRY UNAVAILABLE DURING SUSPEND OR DELIST
+Zetrix_Registry_Admin->Zetrix_Registry_Admin:suspend incomplete; AVG still blocks; listing visible and cert valid until Retry
+end
+alt MBI ISSUANCE FAILS
+Zetrix_Registry-->Zetrix_Registry_Admin:cert status issue failed
+Zetrix_Registry_Admin->Zetrix_Registry_Admin:service stays Active in AVG; issue failed, Retry
 end

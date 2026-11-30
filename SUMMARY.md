@@ -41,7 +41,7 @@
   * [Services and Verification Logs](admin-portal/services-and-verification-logs.md)
   * [Audit Trail](admin-portal/audit-trail.md)
 * [Registry and Service Cert](registry/README.md)
-  * [Zetrix Registry and OpenAgenet Mirror](registry/zetrix-registry-and-openagenet.md)
+  * [Zetrix Registry Listing](registry/zetrix-registry-and-openagenet.md)
   * [Service Cert](registry/service-cert.md)
   * ```yaml
     type: builtin:openapi
