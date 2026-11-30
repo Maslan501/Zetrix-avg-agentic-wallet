@@ -15,13 +15,11 @@ Phase 1 uses ZVG / MyDigital ID as the only owner identity source. Other identit
 | Agent (Zetrix Agentic Wallet) | Extended | The owner's calling agent. Holds the Agent Cert, finds services, answers proof requests and forwards AVG's signed result to the service. Agent private keys stay in the Wallet BE HSM. |
 | AVG (Agent Verification Gateway) | New | OID4VP verifier. Checks the service API key, issues proof requests, verifies VPs against the Zetrix chain, signs results with HMAC and keeps 30-day logs. |
 | Zetrix Registry Admin | New | Web portal where registry controllers appointed by Zetrix onboard and manage services, and Zetrix oversees all services. |
-| Zetrix Registry | New | Source of truth for approved, active services (keyed by service did:zid). Mirrored on OpenAgenet (did:oan). |
+| Zetrix Registry | New | Source of truth for approved, active services (keyed by service did:zid). Creates the service did:zid and asks MBI to issue, revoke and renew the Service Cert. |
 | MBI VC Service | Existing | Zetrix issuer of all Agent Certs and Service Certs. Builds VPs for the agent. Does not verify VPs. |
-| SSIVC | Existing, extended | VC issuance backend. Runs the owner session with ZVG and asks MBI to issue the Verified Agent Cert. New: issues and revokes Service Certs for the Zetrix Registry Admin. |
+| SSIVC | Existing | VC issuance backend. Runs the owner session with ZVG and asks MBI to issue the Verified Agent Cert. Not involved in Service Certs. |
 | ZVG | Existing | Zetrix Verification Gateway. Checks the human owner through MyDigital ID. |
 | Zetrix Chain | Existing | Holds issuer keys and credential status. AVG reads it during verification. |
-| Zetrix HSM | Existing | Creates and keeps each service's did:zid and did:oan private keys. They never leave it. |
-| OpenAgenet (CAICT) | External | Agent and service discovery network. Receives mirrored listings through its Registrar API. |
 
 ## **Numbered Interactions**
 
@@ -38,8 +36,9 @@ Phase 1 uses ZVG / MyDigital ID as the only owner identity source. Other identit
 | Step | Interaction |
 | --- | --- |
 | S1 | Maker submits the service; Checker or Client Admin approves it. |
-| S2 | AVG API key and HMAC secret are issued to the service. Zetrix creates the service did:zid and did:oan (keys in HSM). SSIVC asks MBI to issue the Service Cert. |
-| S3 | Service is listed in the Zetrix registry; its DID document is signed by Zetrix and submitted to OpenAgenet. |
+| S2 | Zetrix Registry Admin creates the Registry entry; the Registry creates the service did:zid. The service is listed at once. |
+| S3 | AVG API key and HMAC signing secret are issued to the service. |
+| S4 | The Zetrix Registry asks MBI to issue the Service Cert. S3 and S4 run at the same time. |
 
 **Calling a service**
 
@@ -59,4 +58,4 @@ Phase 1 uses ZVG / MyDigital ID as the only owner identity source. Other identit
 
 * **AVG is central in Phase 1.** Zetrix hosts AVG for every service, so Zetrix can see which agent checked with which service. Logs are kept 30 days without claim values. A self-hosted AVG is a later design track.
 * **MBI is not part of verification.** AVG needs only the Zetrix chain to verify, which also enables a later local AVG.
-* **Trust changes first.** Suspend, delist and key revoke reach AVG within 60 seconds and are applied to AVG and the Service Cert before the registry and mirror.
+* **Trust changes first.** Suspend, delist and key revoke reach AVG within 60 seconds. AVG is updated first, then the Zetrix Registry entry (the Registry revokes the Service Cert and updates the listing).

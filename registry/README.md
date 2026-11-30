@@ -1,18 +1,17 @@
 # Registry and Service Cert
 
-To onboard a service into the Zetrix Registry, it needs to pass through the **Zetrix Registry Admin**, where a registry controller appointed by Zetrix reviews and approves it. Every approved service then gets two identifiers and a credential:
+To onboard a service into the Zetrix Registry, it needs to pass through the **Zetrix Registry Admin**, where a registry controller appointed by Zetrix reviews and approves it. Every approved service then gets an identifier and a credential:
 
 | Item | What it is | Analogy |
 | --- | --- | --- |
-| Service **did:zid** | The service's identity on Zetrix. Key of the Zetrix registry and subject of the Service Cert. | ID number |
-| Service **did:oan** | The service's identity on OpenAgenet: `did:oan:<routing code>:<suffix>`. | Passport for OpenAgenet |
-| **Service Cert** | A VC issued by MBI to the did:zid, naming the registry controller that approved the service. | Licence |
+| Service **did:zid** | The service's identity on Zetrix. Key of the Zetrix registry and subject of the Service Cert. Created by the Zetrix Registry when the entry is created on approval. | ID number |
+| **Service Cert** | A VC issued by MBI at the Zetrix Registry's request, to the did:zid, naming the registry controller that approved the service. | Licence |
 
-Zetrix is the controller of both DIDs. Their private keys are created and kept in the Zetrix HSM and never leave it. The registry controller itself has no DID.
+Zetrix, through the Zetrix Registry, controls the service DID and holds its keys; they never leave Zetrix. The registry controller itself has no DID.
 
 | Page | Description |
 | --- | --- |
-| [Zetrix Registry and OpenAgenet Mirror](zetrix-registry-and-openagenet.md) | How listings are created, hidden, shown, removed and mirrored. |
+| [Zetrix Registry Listing](zetrix-registry-and-openagenet.md) | How listings are created, hidden, shown and removed. |
 | [Service Cert](service-cert.md) | How Service Certs are issued, renewed and revoked. |
 | **Agent Endpoints** (Registry Public API) | API reference for searching the registry and reading agent cards, generated from the Zetrix Registry OpenAPI specification. |
 
@@ -50,5 +49,5 @@ Agents find services through the Zetrix Registry Public API. It is open: no API 
 **Limits:** 120 requests a minute per client address over all calls together. Over it: `429` with `Retry-After` (seconds).
 
 {% hint style="info" %}
-In UAT nothing is sent to OpenAgenet, so cards have no `didOan` and `agentRegistry` uses the testnet chain. A missing `didOan` in UAT is not an error.
+A card may have no `didOan`; a missing `didOan` is not an error. In UAT, `agentRegistry` uses the testnet chain.
 {% endhint %}

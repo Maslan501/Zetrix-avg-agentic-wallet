@@ -21,7 +21,7 @@
     </style>
   </defs>
   <rect width="1220" height="1030" fill="#ffffff"/>
-  <text x="40" y="20" font-size="0">Agentic Zetrix Wallet Phase 1 architecture</text>
+  <text x="40" y="20" font-size="0">Agent Verification Gateway Phase 1 architecture</text>
 
   <!-- ===== connectors (drawn first) ===== -->
   <!-- ZVG -> SSIVC -->
@@ -52,19 +52,15 @@
   <text class="lbl" x="90" y="610">find services,</text>
   <text class="lbl" x="90" y="625">read service card</text>
 
-  <!-- S2 Admin -> AVG -->
+  <!-- S3 Admin -> AVG -->
   <line class="lp" x1="910" y1="345" x2="872" y2="345" marker-end="url(#p)"/>
-  <!-- S2 Admin -> SSIVC (Service Cert) -->
-  <path class="lp" d="M1160 330 H1192 V36 H435 V68" marker-end="url(#p)"/>
-  <text class="lblp" x="812" y="28" text-anchor="middle">S2  issue / revoke Service Cert (Zetrix Registry Admin → SSIVC → MBI)</text>
-  <!-- S2 Admin -> HSM -->
-  <line class="lp" x1="1010" y1="392" x2="1010" y2="518" marker-end="url(#p)"/>
-  <text class="lblp" x="1018" y="450">service did:zid +</text>
-  <text class="lblp" x="1018" y="465">did:oan keys, signing</text>
-  <!-- S3 Admin -> Registry -->
-  <line class="lp" x1="1140" y1="392" x2="1140" y2="678" marker-end="url(#p)"/>
-  <text class="lblp" x="1132" y="640" text-anchor="end">S3  list / hide / remove</text>
-  <text class="lblp" x="1132" y="655" text-anchor="end">(AVG updated first)</text>
+  <!-- S4 Registry -> MBI (Service Cert) -->
+  <path class="lp" d="M1160 712 H1200 V36 H725 V68" marker-end="url(#p)"/>
+  <text class="lblp" x="962" y="28" text-anchor="middle">issue / revoke / renew Service Cert (Zetrix Registry → MBI)</text>
+  <!-- S2 Admin -> Registry -->
+  <line class="lp" x1="1035" y1="392" x2="1035" y2="678" marker-end="url(#p)"/>
+  <text class="lblp" x="1027" y="610" text-anchor="end">create entry (did:zid, listed at once)</text>
+  <text class="lblp" x="1027" y="625" text-anchor="end">suspend / reactivate / remove</text>
 
   <!-- ===== boxes ===== -->
   <rect class="box" x="40" y="70" width="210" height="74" rx="8"/>
@@ -75,7 +71,7 @@
   <rect class="box" x="330" y="70" width="210" height="74" rx="8"/>
   <text class="t" x="435" y="98">SSIVC</text>
   <text class="s" x="435" y="117">VC issuance backend</text>
-  <text class="s" x="435" y="133">+ Service Cert issue / revoke</text>
+  <text class="s" x="435" y="133">Agent Certs only (not Service Certs)</text>
 
   <rect class="box" x="620" y="70" width="210" height="74" rx="8"/>
   <text class="t" x="725" y="98">MBI VC Service</text>
@@ -112,15 +108,10 @@
   <text class="s" x="745" y="567">Agent, website, API or MCP server</text>
   <text class="s" x="745" y="583">Checks HMAC on the result</text>
 
-  <rect class="box" x="910" y="520" width="200" height="74" rx="8"/>
-  <text class="t" x="1010" y="548">Zetrix HSM</text>
-  <text class="s" x="1010" y="567">Service DID private keys</text>
-  <text class="s" x="1010" y="583">never leave the HSM</text>
-
   <rect class="new" x="40" y="680" width="1120" height="64" rx="8"/>
   <text class="tag" x="1085" y="672" fill="#4f46e5">NEW</text>
   <text class="t" x="600" y="707">Zetrix Registry (did:zid) · source of truth</text>
-  <text class="s" x="600" y="728">Mirrored to OpenAgenet / CAICT (did:oan) through the Registrar API · mirror failure never changes the Zetrix listing</text>
+  <text class="s" x="600" y="728">Creates the service did:zid · asks MBI to issue, revoke and renew the Service Cert</text>
 
   <!-- ===== step badges ===== -->
   <circle class="bd" cx="285" cy="222" r="14"/><text class="bt" x="285" y="226">1a</text>
@@ -130,7 +121,9 @@
   <rect class="bd" x="365" y="544" width="70" height="24" rx="12"/><text class="bt" x="400" y="560">3 · 5 · 8b</text>
   <circle class="bd" cx="700" cy="456" r="14"/><text class="bt" x="700" y="460">4</text>
   <circle class="bd" cx="790" cy="456" r="14"/><text class="bt" x="790" y="460">8c</text>
-  <circle cx="891" cy="345" r="13" fill="#4f46e5"/><text x="891" y="349" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">S2</text>
+  <circle cx="891" cy="345" r="13" fill="#4f46e5"/><text x="891" y="349" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">S3</text>
+  <circle cx="1035" cy="520" r="13" fill="#4f46e5"/><text x="1035" y="524" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">S2</text>
+  <circle cx="1200" cy="400" r="13" fill="#4f46e5"/><text x="1200" y="404" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">S4</text>
 
   <!-- ===== legend ===== -->
   <line x1="40" y1="776" x2="1180" y2="776" stroke="#e2e8f0"/>
@@ -144,11 +137,13 @@
 
   <text class="h" x="430" y="806">Service setup (once)</text>
   <text class="lgp" x="430" y="830">S1  Maker submits; Checker or Client Admin approves.</text>
-  <text class="lgp" x="430" y="851">S2  AVG registers the service and issues the API key</text>
-  <text class="lgp" x="452" y="868">+ HMAC secret; Zetrix HSM creates did:zid + did:oan;</text>
-  <text class="lgp" x="452" y="885">SSIVC asks MBI to issue the Service Cert.</text>
-  <text class="lgp" x="430" y="906">S3  Listed in the Zetrix registry; DID document signed</text>
-  <text class="lgp" x="452" y="923">by Zetrix and mirrored to OpenAgenet.</text>
+  <text class="lgp" x="430" y="851">S2  Zetrix Registry Admin creates the Registry entry;</text>
+  <text class="lgp" x="452" y="868">the Registry creates the did:zid (listed at once).</text>
+  <text class="lgp" x="430" y="889">S3  AVG issues the API key + HMAC secret.</text>
+  <text class="lgp" x="430" y="910">S4  The Registry asks MBI for the Service Cert</text>
+  <text class="lgp" x="452" y="927">(S3 and S4 run at the same time).</text>
+  <text class="lg" x="430" y="952" font-style="italic">Suspend / delist: AVG first, then the Registry.</text>
+  <text class="lg" x="430" y="969" font-style="italic">Reactivate: Registry first, then AVG.</text>
 
   <text class="h" x="820" y="806">Calling a service</text>
   <text class="lg" x="820" y="830">3    Agent calls the service (API, MCP, A2A).</text>

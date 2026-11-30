@@ -1,22 +1,12 @@
-title AVG-08 Update AVG First, Then Publish Listing and Mirror
+title AVG-08 Publish Listing in the Zetrix Registry
 participant Zetrix_Registry_Admin
 participant AVG
-participant Zetrix_HSM
-participant Sync_Queue
 participant Zetrix_Registry
-participant OpenAgenet_Registrar
 ==SYNC LISTING==
-Zetrix_Registry_Admin->AVG:update service status first (order safety)
-Zetrix_Registry_Admin-->Sync_Queue:listing event (create / new version / hide / show / remove)
-Sync_Queue->Zetrix_Registry:apply (source of truth, within 60 s)
-Zetrix_Registry-->Sync_Queue:ok
-Sync_Queue->Sync_Queue:build did:oan DID document (keys, endpoint, oanMetadata)
-Sync_Queue->Zetrix_HSM:sign with service did:oan key (Zetrix is controller)
-Zetrix_HSM-->Sync_Queue:proof
-Sync_Queue->OpenAgenet_Registrar:submit package / status (Registrar API)
-OpenAgenet_Registrar-->Sync_Queue:accepted
-Sync_Queue-->Zetrix_Registry_Admin:registry SYNCED, mirror SYNCED
-alt REGISTRY OR MIRROR CALL FAILS
-Sync_Queue->Sync_Queue:retry after 1, 5, 15 min
-Sync_Queue-->Zetrix_Registry_Admin:SYNC_FAILED shown in Zetrix Registry Admin, manual Retry (no email; mirror failure never changes Zetrix listing)
+Zetrix_Registry_Admin->AVG:suspend or delist: block in AVG first (create and reactivate: AVG after the Registry)
+Zetrix_Registry_Admin->Zetrix_Registry:entry change (create / suspend / reactivate / remove / update details)
+Zetrix_Registry->Zetrix_Registry:apply (source of truth; a new entry is listed at once)
+Zetrix_Registry-->Zetrix_Registry_Admin:registry SYNCED
+alt REGISTRY CALL FAILS
+Zetrix_Registry_Admin->Zetrix_Registry_Admin:retry after 1, 5, 15 min, then SYNC_FAILED with manual Retry
 end

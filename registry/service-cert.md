@@ -1,6 +1,6 @@
 # Service Cert
 
-When a registry controller approves a service, MBI issues it a Service Cert: a did:zid VC that links to the service's did:oan and names the registry controller as approver. Suspend or delist revokes it. This gives services a verifiable identity now, so a later phase can let agents check services before sharing data.
+When a registry controller approves a service, MBI issues it a Service Cert at the Zetrix Registry's request: a did:zid VC that names the registry controller as approver. Suspend or delist revokes it. This gives services a verifiable identity now, so a later phase can let agents check services before sharing data.
 
 {% hint style="info" %}
 Agents verifying a service's Service Cert is **not** in Phase 1.
@@ -10,9 +10,9 @@ Agents verifying a service's Service Cert is **not** in Phase 1.
 
 | Rule | Detail |
 | --- | --- |
-| Issuer | MBI issues the Service Cert. The Zetrix Registry Admin backend does not call MBI directly: it asks SSIVC, and SSIVC calls MBI. The backend authenticates to SSIVC with a service-to-service credential kept in the Zetrix key store. |
+| Issuer | MBI issues the Service Cert. The Zetrix Registry asks MBI to issue, revoke and renew it, using the Zetrix issuer client. The Zetrix Registry Admin creates or updates the Registry entry and the Registry does the rest. SSIVC is not involved. |
 | DID vs cert | The service keeps its did:zid when its cert is revoked and a new one is issued. |
-| Content | Service did:zid (subject) and did:oan, service name, endpoint domain, service type, registry controller name (approver), approval date, `validUntil`. |
+| Content | Service did:zid (subject), service name, endpoint domain, service type, registry controller name (approver), approval date, `validUntil`. |
 | Approver visibility | The approver name is shown in the portal to Zetrix users only. |
 | Idempotent | A retried issue or revoke call never creates a second cert. |
 
@@ -22,10 +22,10 @@ Agents verifying a service's Service Cert is **not** in Phase 1.
 | --- | --- |
 | Approve | Issue a Service Cert. |
 | Update (name or endpoint domain changed) | Issue a new cert; revoke the old one. |
-| Suspend | Revoke the cert at the same time AVG starts rejecting the service. API keys kept. Revoked status written to the Zetrix chain. |
-| Reactivate | Issue a new cert with a new ID. The old cert stays revoked; revoked certs are never restored. |
-| Delist | Revoke the cert. API keys also revoked. |
-| 30 days before expiry (Active) | Daily job asks SSIVC for a new cert; the old one is revoked once the new one is issued. |
+| Suspend | After AVG blocks the service, the Registry entry is suspended and the Registry revokes the cert. API keys kept. Revoked status written to the Zetrix chain. |
+| Reactivate | The Registry entry is reactivated first and the Registry issues a new cert with a new ID; AVG is set Active after that. The old cert stays revoked; revoked certs are never restored. |
+| Delist | After AVG revokes the API keys, the Registry entry is removed and the Registry revokes the cert. |
+| 30 days before expiry (Active) | The Zetrix Registry's daily job asks MBI for a new cert; the old one is revoked once the new one is issued. |
 
 ## **Validity**
 
@@ -35,8 +35,9 @@ Agents verifying a service's Service Cert is **not** in Phase 1.
 
 | Failure | Behaviour |
 | --- | --- |
-| Issue fails | Service still Active in AVG; cert status "issue failed" with Retry. |
-| Revoke fails | Service stays suspended / delisted in AVG (calls still rejected); cert status "revoke failed" with Retry. |
+| Issue fails | If MBI fails to issue (Registry entry and AVG already succeeded): service Active; cert status "issue failed" with Retry. |
+| Revoke fails (MBI) | Service stays blocked in AVG (calls still rejected) and the listing is hidden; cert status "revoke failed" with Retry. |
+| Registry unavailable during suspend or delist | Status "suspend incomplete" with Retry. AVG still blocks the service; the listing stays visible and the cert stays valid until the retry succeeds. |
 | Renewal fails | Zetrix Registry Admin shows "renewal failed" with Retry. |
 
 **Sequence Diagram**
