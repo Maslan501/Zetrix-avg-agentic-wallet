@@ -2,10 +2,6 @@
 
 Zetrix runs its own independent registry. It is the source of truth for which services are approved and active. Agents search the Zetrix registry in Phase 1.
 
-{% hint style="info" %}
-OpenAgenet mirroring is not in place yet; it is to be confirmed with CAICT. Until then, services are listed in the Zetrix registry only.
-{% endhint %}
-
 ## **Business Rules**
 
 | Rule | Detail |

@@ -9,10 +9,6 @@ To onboard a service into the Zetrix Registry, it needs to pass through the **Ze
 
 Zetrix, through the Zetrix Registry, controls the service DID and holds its keys; they never leave Zetrix. The registry controller itself has no DID.
 
-{% hint style="info" %}
-OpenAgenet mirroring (and a service did:oan) is not in place yet; it is to be confirmed with CAICT.
-{% endhint %}
-
 | Page | Description |
 | --- | --- |
 | [Zetrix Registry Listing](zetrix-registry-and-openagenet.md) | How listings are created, hidden, shown and removed. |
@@ -53,5 +49,5 @@ Agents find services through the Zetrix Registry Public API. It is open: no API 
 **Limits:** 120 requests a minute per client address over all calls together. Over it: `429` with `Retry-After` (seconds).
 
 {% hint style="info" %}
-OpenAgenet mirroring is not in place yet, so cards have no `didOan`; a missing `didOan` is not an error. In UAT, `agentRegistry` uses the testnet chain.
+A card may have no `didOan`; a missing `didOan` is not an error. In UAT, `agentRegistry` uses the testnet chain.
 {% endhint %}
