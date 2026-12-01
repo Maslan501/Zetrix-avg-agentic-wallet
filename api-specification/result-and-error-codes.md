@@ -7,7 +7,7 @@
 | INVALID\_API\_KEY | 401 | Key unknown, revoked or expired. |
 | SERVICE\_SUSPENDED | 403 | Service is Suspended or Delisted. |
 | PROOF\_REQUEST\_NOT\_OWNED | 403 | Proof request belongs to another service. |
-| CLAIMS\_NOT\_ALLOWED | 400 | Requested claims outside the service's Allowed Claims. |
+| CLAIMS\_NOT\_ALLOWED | 400 | Requested claims outside the service's Allowed Claims, or `ownerIdType` asked for on its own. Also returned when a submitted proof discloses a claim the service was not approved for; nothing is signed. |
 | CREDENTIAL\_REQUIREMENT\_TOO\_LOW | 400 | Requested credential is broader than what the service was onboarded with. |
 | CREDENTIAL\_NOT\_ALLOWED | 400 | The `credential` named in the proof request is not one the service accepts. |
 | INVALID\_REQUEST | 400 | The request body is not valid. |
@@ -24,7 +24,7 @@
 | CHALLENGE\_MISMATCH | `verified: false` | VP not bound to this proof request's nonce. |
 | PROOF\_INVALID | `verified: false` | The presentation could not be read, or a credential proof does not verify. |
 | SIGNING\_UNAVAILABLE | `verified: false` | AVG could not sign the result at that moment. Create a new proof request to retry. |
-| MISSING\_CLAIMS | `verified: false` | One or more requested claims not disclosed. List returned. |
+| MISSING\_CLAIMS | `verified: false` | One or more requested claims not disclosed (including `ownerId` disclosed without `ownerIdType`). List returned. |
 | VERIFIER\_UNAVAILABLE | `verified: false` | Zetrix chain could not be read. Create a new proof request to retry. |
 | DISCLOSURE\_DECLINED | Agent to service | Owner declined to share requested claims. |
 | CREDENTIAL\_NOT\_HELD | Wallet tool | Agent has no credential of the required type. |
@@ -54,7 +54,7 @@ What each reason means and what to do, as shown in the verification log.
 | CALLBACK\_FAILED | The check finished but AVG could not reach the service's callback URL after 3 retries. The agent still got the result. | Service fixes its callback URL; the result is still valid through the `PROOF-RESPONSE` header. |
 | SERVICE\_SUSPENDED | The service is suspended or delisted, so AVG refused the call. | Registry controller or Zetrix reactivates the service. |
 | INVALID\_API\_KEY | The service used an API key that is wrong, revoked or expired. | Service uses its current API key or asks its registry controller to rotate it. |
-| CLAIMS\_NOT\_ALLOWED | The service asked for details outside its approved list. | Service asks only for approved claims, or applies to change its list. |
+| CLAIMS\_NOT\_ALLOWED | The service asked for details outside its approved list, or the agent disclosed a claim the service is not approved for. | Service asks only for approved claims, or applies to change its list. The agent discloses only the requested claims. |
 | CREDENTIAL\_REQUIREMENT\_TOO\_LOW | The service asked for a broader credential than it was approved for. | Service asks for the credential it was approved for. |
 | RATE\_LIMITED | The service sent more than 60 proof requests in one minute. | Service waits and tries again. |
 | HMAC\_MISMATCH | The signed result did not match the service's secret, so it was changed or not from AVG. Seen only on the service side. | Service refuses the call. |

@@ -54,3 +54,14 @@ In Phase 1, Zetrix hosts one AVG for every service. The AVG URL is also publishe
 * Request and response bodies are JSON (`Content-Type: application/json`).
 * Timestamps are ISO 8601 in UTC.
 * Claim keys use the attribute names of the [AVG VC Templates](../vc-templates.md), for example `agentName`, `ownerVerified`, `evidenceProvider`.
+
+## **Claims a Service Can Request**
+
+| Claims | Rule |
+| --- | --- |
+| `agentName`, `agentPurpose`, `ownerVerified`, `evidenceProvider`, `evidenceAssuranceLevel`, `evidenceDate` | Any claim the service was approved for. If `claims` is left out, the defaults `agentName`, `ownerVerified` and `evidenceProvider` are used. |
+| `ownerName`, `ownerId`, `ownerIdType`, `ownerPhoneNumber`, `dob`, `countryOfOrigin` | Personal claims. Only if the service was approved for them; the owner is asked for consent in the wallet. |
+| `ownerIdType` | Goes with `ownerId`: asking for `ownerId` asks for `ownerIdType` too. Asking for `ownerIdType` on its own is refused with `CLAIMS_NOT_ALLOWED`. |
+| `ownerType`, `ownerConsent`, `evidenceMethod`, the credential's own `id` | Never offered as claims (refused). |
+
+A result carries only the claims the request asked for. The Basic Agent Cert has `agentName` and `agentPurpose` only; the other claims are Verified-only.
