@@ -1,17 +1,20 @@
 title AVG-04 Approve Application and Register Service in AVG
 fontsize 20
 gap 180
-participant Checker_or_Client_Admin
+participant Approver_or_Client_Admin
 participant Zetrix_Registry_Admin
 participant DNS_Resolver
+participant Zetrix_Super_Admin
 participant AVG
 participant Zetrix_Registry
 participant MBI
 ==REVIEW==
-Checker_or_Client_Admin->Zetrix_Registry_Admin:approve application
+Approver_or_Client_Admin->Zetrix_Registry_Admin:approve application
 Zetrix_Registry_Admin->Zetrix_Registry_Admin:approver is not creator or last editor
 Zetrix_Registry_Admin->DNS_Resolver:re-check DNS TXT record
 DNS_Resolver-->Zetrix_Registry_Admin:found
+Zetrix_Registry_Admin->Zetrix_Super_Admin:send for Zetrix sign-off
+Zetrix_Super_Admin-->Zetrix_Registry_Admin:signed off
 ==GO LIVE==
 Zetrix_Registry_Admin->Zetrix_Registry:create entry (service details, approver name, approval date)
 Zetrix_Registry->Zetrix_Registry:create service did:zid; list the entry at once
@@ -22,19 +25,22 @@ MBI-->Zetrix_Registry:Service Cert ID
 Zetrix_Registry->Zetrix_Registry:save Service Cert ID on the entry
 else REGISTRY ADMIN REGISTERS THE SERVICE IN AVG
 Zetrix_Registry_Admin->AVG:register service (did:zid, credential, allowed claims, callback URL)
-AVG-->Zetrix_Registry_Admin:API key + HMAC signing secret (key hashed, secret encrypted)
+AVG-->Zetrix_Registry_Admin:API key for a hosted AVG (only the hash stored)
 end
-Zetrix_Registry_Admin-->Checker_or_Client_Admin:approved; API key + signing secret shown once
+Zetrix_Registry_Admin-->Approver_or_Client_Admin:approved; API key shown once
+alt SIGN-OFF REFUSED
+Zetrix_Super_Admin-->Zetrix_Registry_Admin:sent back; service unchanged
+end
 alt SELF-APPROVAL OR TXT RECORD MISSING
-Zetrix_Registry_Admin-->Checker_or_Client_Admin:approval blocked
+Zetrix_Registry_Admin-->Approver_or_Client_Admin:approval blocked
 end
 alt REGISTRY ENTRY NOT CREATED
 Zetrix_Registry-->Zetrix_Registry_Admin:error
-Zetrix_Registry_Admin-->Checker_or_Client_Admin:approval not completed, Retry (nothing registered in AVG)
+Zetrix_Registry_Admin-->Approver_or_Client_Admin:approval not completed, Retry (nothing registered in AVG)
 end
 alt AVG REGISTRATION FAILS
 AVG-->Zetrix_Registry_Admin:error
-Zetrix_Registry_Admin-->Checker_or_Client_Admin:approval incomplete, no API key shown, Retry (reuses the same entry and did:zid)
+Zetrix_Registry_Admin-->Approver_or_Client_Admin:approval incomplete, no API key shown, Retry (reuses the same entry and did:zid)
 end
 alt SERVICE CERT ISSUE FAILS
 Zetrix_Registry-->Zetrix_Registry_Admin:cert status issue failed

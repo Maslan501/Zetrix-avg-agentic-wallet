@@ -1,20 +1,20 @@
 title AVG-07 Suspend, Reactivate or Delist a Service
 fontsize 20
 gap 200
-participant Checker_Client_Admin_or_Super_Admin
+participant Approver_Client_Admin_or_Super_Admin
 participant Zetrix_Registry_Admin
 participant AVG
 participant Zetrix_Registry
 participant MBI
 ==SUSPEND==
-Checker_Client_Admin_or_Super_Admin->Zetrix_Registry_Admin:suspend (reason)
+Approver_Client_Admin_or_Super_Admin->Zetrix_Registry_Admin:suspend (reason)
 Zetrix_Registry_Admin->AVG:set Suspended first (calls rejected within 60 s; API keys kept)
 Zetrix_Registry_Admin->Zetrix_Registry:suspend entry (reason)
 Zetrix_Registry->MBI:revoke Service Cert VC
 Zetrix_Registry->Zetrix_Registry:hide listing
 Zetrix_Registry-->Zetrix_Registry_Admin:entry suspended
 ==REACTIVATE==
-Checker_Client_Admin_or_Super_Admin->Zetrix_Registry_Admin:reactivate (reason)
+Approver_Client_Admin_or_Super_Admin->Zetrix_Registry_Admin:reactivate (reason)
 Zetrix_Registry_Admin->Zetrix_Registry_Admin:if suspended by Zetrix, only Zetrix can reactivate
 Zetrix_Registry_Admin->Zetrix_Registry:reactivate entry first
 Zetrix_Registry->MBI:issue new Service Cert VC
@@ -22,7 +22,7 @@ Zetrix_Registry->Zetrix_Registry:show listing
 Zetrix_Registry-->Zetrix_Registry_Admin:entry active, new Service Cert ID
 Zetrix_Registry_Admin->AVG:set Active
 ==DELIST (PERMANENT)==
-Checker_Client_Admin_or_Super_Admin->Zetrix_Registry_Admin:delist (reason, typed service name)
+Approver_Client_Admin_or_Super_Admin->Zetrix_Registry_Admin:delist (reason, typed service name)
 Zetrix_Registry_Admin->AVG:revoke all API keys; set Delisted
 Zetrix_Registry_Admin->Zetrix_Registry:remove entry (reason)
 Zetrix_Registry->MBI:revoke Service Cert VC
@@ -35,5 +35,5 @@ alt AVG FAILS DURING REACTIVATE
 Zetrix_Registry_Admin->Zetrix_Registry_Admin:reactivation incomplete, Retry; AVG keeps rejecting calls
 end
 alt CLIENT TRIES TO LIFT A ZETRIX SUSPENSION
-Zetrix_Registry_Admin-->Checker_Client_Admin_or_Super_Admin:Only Zetrix can reactivate this service.
+Zetrix_Registry_Admin-->Approver_Client_Admin_or_Super_Admin:Only Zetrix can reactivate this service.
 end

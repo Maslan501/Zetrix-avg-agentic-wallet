@@ -1,22 +1,22 @@
 title AVG-05 Update a Live Service in AVG
-participant Maker_or_Client_Admin
+participant Submitter_or_Client_Admin
 participant Zetrix_Registry_Admin
 participant DNS_Resolver
-participant Checker_or_Client_Admin
+participant Approver_or_Client_Admin
 participant AVG
 participant Zetrix_Registry
 participant MBI
 ==SUBMIT UPDATE==
-Maker_or_Client_Admin->Zetrix_Registry_Admin:submit update (changed fields, higher version)
+Submitter_or_Client_Admin->Zetrix_Registry_Admin:submit update (changed fields, higher version)
 Zetrix_Registry_Admin->Zetrix_Registry_Admin:validate fields; version > current; type unchanged; no other pending update
 alt ENDPOINT DOMAIN CHANGED
 Zetrix_Registry_Admin->DNS_Resolver:check TXT record on new domain
 DNS_Resolver-->Zetrix_Registry_Admin:found
 end
-Zetrix_Registry_Admin-->Maker_or_Client_Admin:update pending approval; service keeps running on current details
+Zetrix_Registry_Admin-->Submitter_or_Client_Admin:update pending approval; service keeps running on current details
 ==APPROVE UPDATE==
-Checker_or_Client_Admin->Zetrix_Registry_Admin:approve update
-Zetrix_Registry_Admin->Zetrix_Registry_Admin:approver is not submitter
+Approver_or_Client_Admin->Zetrix_Registry_Admin:approve update
+Zetrix_Registry_Admin->Zetrix_Registry_Admin:approver is not submitter; Zetrix Super Admin signs off
 Zetrix_Registry_Admin->AVG:update registration first (credential, claims, callback)
 AVG-->Zetrix_Registry_Admin:ok (API key, secret and did:zid unchanged)
 Zetrix_Registry_Admin->Zetrix_Registry:update entry (new version, changed details)
@@ -25,7 +25,7 @@ Zetrix_Registry->MBI:issue new Service Cert VC, revoke old VC
 MBI-->Zetrix_Registry:new Service Cert ID
 end
 Zetrix_Registry-->Zetrix_Registry_Admin:entry updated
-Zetrix_Registry_Admin-->Checker_or_Client_Admin:update live
+Zetrix_Registry_Admin-->Approver_or_Client_Admin:update live
 alt UPDATE REJECTED
-Zetrix_Registry_Admin-->Maker_or_Client_Admin:rejected with reason; service unchanged
+Zetrix_Registry_Admin-->Submitter_or_Client_Admin:rejected with reason; service unchanged
 end

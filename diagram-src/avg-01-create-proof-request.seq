@@ -1,23 +1,31 @@
-title AVG-01 Create Proof Request (x401 Challenge)
+title AVG-01 Create Challenge
 participant Calling_Agent
-participant Service
+participant Service_Backend
 participant AVG
 ==STEPS 3 TO 5==
-Calling_Agent->Service:3. call service (API / MCP / A2A)
-Service->AVG:4. create proof request (API key, required credential, requested claims, service reference)
-AVG->AVG:check API key valid, service Active, rate limit (60/min), claims within Allowed Claims, credential not broader than onboarded
-AVG->AVG:create proofRequestId + x401 challenge (nonce >= 128-bit, 5 min, single use); add service name + did:zid, template IDs and issuer from AVG config, verifier ID, submit URL; store it
-AVG-->Service:OID4VP proof request (not signed in Phase 1)
-Service-->Calling_Agent:5. proof request, passed unchanged
-alt INVALID OR REVOKED API KEY
-AVG-->Service:401 INVALID_API_KEY
+Calling_Agent->Service_Backend:3. call a tool (API / MCP / A2A); actionId for Tier 1 to 4
+Service_Backend->Service_Backend:decide the tool's risk tier (0 to 4)
+Service_Backend->AVG:4. POST /v1/challenge (API key; tier; actionId, claims, amount, destination as the tier needs)
+AVG->AVG:client address limit, API key, service status, chain, service rate limit (60/min), then the body
+AVG->AVG:request only narrows the tier's rules (Agent Cert, Identity VC, claims ceiling, age check)
+AVG->AVG:make challenge (nonce >= 128-bit, 5 min, one check); add accepted credentials, requested claims, service name + did:zid; store it (not signed)
+AVG-->Service_Backend:201 challenge
+Service_Backend-->Calling_Agent:5. x401 answer: challenge unchanged + own proof endpoint (PROOF-REQUEST header)
+alt INVALID OR REVOKED API KEY, OR SERVICE DELISTED
+AVG-->Service_Backend:401 INVALID_API_KEY
 end
-alt SERVICE SUSPENDED OR DELISTED
-AVG-->Service:403 SERVICE_SUSPENDED
+alt SERVICE SUSPENDED
+AVG-->Service_Backend:403 SERVICE_SUSPENDED
 end
-alt CLAIMS OUTSIDE ALLOWED LIST OR CREDENTIAL TOO BROAD
-AVG-->Service:400 CLAIMS_NOT_ALLOWED / CREDENTIAL_REQUIREMENT_TOO_LOW
+alt TIER 1 TO 4 WITHOUT actionId
+AVG-->Service_Backend:400 ACTION_ID_MISSING
+end
+alt REQUEST WIDER THAN THE TIER
+AVG-->Service_Backend:400 CLAIMS_NOT_ALLOWED / CREDENTIAL_REQUIREMENT_TOO_LOW / IDENTITY_REQUIREMENT_NOT_ALLOWED
 end
 alt OVER RATE LIMIT
-AVG-->Service:429 RATE_LIMITED + Retry-After
+AVG-->Service_Backend:429 RATE_LIMITED + Retry-After
+end
+alt ZETRIX CHAIN UNREADABLE
+AVG-->Service_Backend:503 VERIFIER_UNAVAILABLE + Retry-After (no challenge made)
 end
