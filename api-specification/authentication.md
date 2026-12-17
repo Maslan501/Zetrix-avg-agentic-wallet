@@ -63,7 +63,7 @@ A **Local AVG** runs inside the service's own network and has **no API key**: no
 | Last key | Revoking the only active key is allowed, but the service stops working until a new key is created. |
 | Status values | `Active`, `Expiring`, `Revoked` |
 
-Key rotation and revocation are done in the Zetrix Registry Admin by a Checker, Client Admin or Zetrix Super Admin.
+Key rotation and revocation are done in the Zetrix Registry Admin by an Approver or Client Admin (own company) or a Zetrix Super Admin. Services on a Local AVG have no Zetrix API key.
 
 ***
 

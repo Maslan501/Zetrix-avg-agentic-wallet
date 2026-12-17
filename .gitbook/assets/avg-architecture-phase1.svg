@@ -64,17 +64,17 @@
   <rect class="box" x="40" y="70" width="210" height="74" rx="8"/>
   <text class="t" x="145" y="98">ZVG</text>
   <text class="s" x="145" y="117">Owner check:</text>
-  <text class="s" x="145" y="133">MyDigital ID (Phase 1 only)</text>
+  <text class="s" x="145" y="133">MyDigital ID or Onfido</text>
 
   <rect class="box" x="330" y="70" width="210" height="74" rx="8"/>
   <text class="t" x="435" y="98">SSIVC</text>
   <text class="s" x="435" y="117">VC issuance backend</text>
-  <text class="s" x="435" y="133">Agent Certs only (not Service Certs)</text>
+  <text class="s" x="435" y="133">Agent Cert + Identity VC pairs</text>
 
   <rect class="box" x="620" y="70" width="210" height="74" rx="8"/>
   <text class="t" x="725" y="98">MBI VC Service</text>
-  <text class="s" x="725" y="117">Issues Agent + Service Certs</text>
-  <text class="s" x="725" y="133">Builds VP · does not verify</text>
+  <text class="s" x="725" y="117">Issues Agent Certs, Identity VCs,</text>
+  <text class="s" x="725" y="133">PolicyVCs, Service Certs · builds VP</text>
 
   <rect class="box" x="910" y="70" width="210" height="74" rx="8"/>
   <text class="t" x="1015" y="98">Zetrix Chain</text>
@@ -127,14 +127,14 @@
   <line x1="40" y1="776" x2="1180" y2="776" stroke="#e2e8f0"/>
   <text class="h" x="40" y="806">Getting an Agent Cert</text>
   <text class="lg" x="40" y="830">1a  Verified: agent asks SSIVC; owner approves in</text>
-  <text class="lg" x="62" y="847">MyDigital ID via ZVG; SSIVC asks MBI to issue.</text>
-  <text class="lg" x="40" y="868">1b  Basic: agent asks MBI directly, no owner check.</text>
+  <text class="lg" x="62" y="847">MyDigital ID or Onfido on ZVG; MBI issues the pair.</text>
+  <text class="lg" x="40" y="868">1b  Basic: agent asks MBI; no owner check; Tier 0.</text>
   <text class="lg" x="40" y="889">2    Agent downloads its Agent Cert from MBI.</text>
-  <text class="lg" x="40" y="914" font-style="italic">Issuer is always Zetrix (MBI). Other identity</text>
-  <text class="lg" x="40" y="931" font-style="italic">sources are planned for later phases.</text>
+  <text class="lg" x="40" y="914" font-style="italic">Issuer is always Zetrix (MBI). The owner sets</text>
+  <text class="lg" x="40" y="931" font-style="italic">tool permissions per service (PolicyVC).</text>
 
   <text class="h" x="430" y="806">Service setup (once)</text>
-  <text class="lgp" x="430" y="830">S1  Maker submits; Checker or Client Admin approves.</text>
+  <text class="lgp" x="430" y="830">S1  Submitter submits; Approver approves; Zetrix signs off.</text>
   <text class="lgp" x="430" y="851">S2  Zetrix Registry Admin creates the Registry entry;</text>
   <text class="lgp" x="452" y="868">the Registry creates the did:zid (listed at once).</text>
   <text class="lgp" x="430" y="889">S3  AVG issues the service's API key.</text>
@@ -153,6 +153,7 @@
   <text class="lg" x="820" y="938">8a  AVG reads keys, status, templates on chain.</text>
   <text class="lgp" x="820" y="956">8b  AVG answers with an ES256-signed verdict.</text>
   <text class="lgp" x="820" y="974">8c  Service checks it with AVG's JWKS keys.</text>
+  <text class="lgp" x="820" y="992">9    Proof token; agent calls the tool again.</text>
 
   <text x="40" y="1012" font-size="11" fill="#64748b">MBI is not part of verification · The agent never calls AVG · Hosted AVG for every service, or a Local AVG in the service's network</text>
 </svg>

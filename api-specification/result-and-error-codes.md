@@ -57,16 +57,50 @@ Read the HTTP status first and the `code` second. Act on the `code`, never on th
 | Code | Meaning |
 | --- | --- |
 | DISCLOSURE\_DECLINED | The owner declined to share the requested claims. Seen only in the log. |
-| CALLBACK\_FAILED | Legacy flow only: the callback to the service failed after 3 retries. |
+| CALLBACK\_FAILED | The callback to the service could not be delivered. The verdict was still returned in the `POST /v1/verify` answer. |
 
 ## Wallet Codes
 
-Raised by the Zetrix Agentic Wallet before anything reaches AVG.
+Raised by the Zetrix Agentic Wallet. Nothing is sent to the service, and no consent is asked, unless noted.
 
 | Code | Meaning |
 | --- | --- |
-| CREDENTIAL\_NOT\_HELD | The agent has no credential of the required type. |
-| PROOF\_REQUEST\_NOT\_TRUSTED | The service is not in the Zetrix registry. |
+| SERVICE\_NOT\_LISTED | The service did:zid is not listed or not Active in the Zetrix Registry. |
+| REGISTRY\_UNAVAILABLE | The Zetrix Registry or the Zetrix chain did not answer within 5 seconds. |
+| SERVICE\_CERT\_INVALID | The Service Cert is missing, not issued by the Zetrix issuer, changed, for another service, expired or revoked. |
+| ENDPOINT\_NOT\_VERIFIED | The agent is calling a URL that is not a verified endpoint in the Service Cert. |
+| PROOF\_ENDPOINT\_NOT\_VERIFIED | The proof endpoint is not HTTPS, or not on the domain of the verified endpoints. |
+| CLAIMS\_OVER\_CEILING | The challenge asks for more than the Service Cert allows for the tool's tier, or its tier is not the tool's tier on the service card. |
+| CREDENTIAL\_NOT\_HELD | The agent has no credential the tier accepts. |
+| AGE\_CHECK\_NOT\_MET | The owner does not meet the minimum age. The agent tells the service `DISCLOSURE_DECLINED`, so the owner's age is not revealed. |
+| POLICY\_BLOCKED | The wallet's pre-sign check failed: PolicyVC expired or revoked, tool not enabled, or an owner setting not met (for example an amount above the owner's limit). |
+| APPROVAL\_DECLINED | The owner said no, or did not answer within 10 minutes, to a Tier 4 call. |
+| WALLET\_BE\_UNAVAILABLE | The wallet backend did not answer, so nothing could be signed. |
+| AGENT\_CERT\_NOT\_VALID | The agent's Agent Cert is revoked or expired. |
+| SERVICE\_NOT\_ACTIVE | The service is suspended or delisted, so the wallet does not call it. |
+| SKILL\_HASH\_MISMATCH | A Skill package does not match the hash in the Service Cert, or does not come from a verified endpoint. Nothing is installed. |
+
+## Service Codes
+
+Returned by the service to the agent.
+
+| Code | Meaning |
+| --- | --- |
+| TOOL\_NOT\_LISTED | The tool is not on the service's tool list. |
+| ACTION\_ID\_MISSING | The call has no `actionId`. |
+| PROOF\_TOKEN\_INVALID | The proof token is missing, expired, already used, or for another call or agent. The agent asks for a new challenge with the same `actionId`. |
+| POLICY\_LIMIT\_EXCEEDED | The call would go over an owner setting the service counts, such as a daily amount. |
+| VERDICT\_INVALID | The verdict signature does not match AVG's key, or its challenge id or `actionId` do not match the call. The service refuses the call. |
+
+## Owner Check Codes
+
+Returned when an agent applies for a Verified Agent Cert and Identity VC.
+
+| Code | Meaning |
+| --- | --- |
+| DOCUMENT\_NOT\_ACCEPTED | A National ID checked through Onfido was not issued by Malaysia. Nothing is issued or revoked. |
+| REPLACEMENT\_NOT\_CONFIRMED | The agent already holds a pair of this ID type, and the request did not name it for replacement. Nothing is revoked or issued. |
+| REVOKE\_ID\_NOT\_VALID | A credential ID in `revoke_id` was not issued to this agent, or the two IDs are not one pair. Nothing is revoked or issued. |
 
 ## Legacy Flow Codes
 

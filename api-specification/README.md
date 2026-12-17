@@ -7,7 +7,7 @@ AVG exposes a REST API that **only the service backend calls**. The agent never 
 | Service backend (hosted AVG) | AVG API key, `Authorization: Bearer <key>` | **Challenge**, **Verification**, **Logs** |
 | Anyone | No API key | **Server**: health and the verdict keys |
 
-AVG answers every check with a **verdict signed with AVG's own key** (ES256). The service checks it with AVG's published keys. There is no shared signing secret and no callback in this flow. See [Signed Verdict](signed-verification-result.md).
+AVG answers every check with a **verdict signed with AVG's own key** (ES256). The service checks it with AVG's published keys. There is no shared signing secret. If the service set a callback URL, it also receives the same signed verdict. See [Signed Verdict](signed-verification-result.md).
 
 ## **Base URL**
 
@@ -28,14 +28,15 @@ AVG answers every check with a **verdict signed with AVG's own key** (ES256). Th
 
 ## **The Flow**
 
-1. An agent calls a tool of your service.
+1. An agent calls a tool of your service, with an `actionId` for the call.
 2. **Your backend** asks AVG for a challenge (`POST /v1/challenge`), naming the tool's tier.
-3. Your service sends the challenge to the agent, unchanged, with the address of your own proof endpoint (the `PROOF-REQUEST` header in the x401 `401` answer).
-4. The agent builds its presentation (VP), signs the hash of the **whole** challenge, and posts both to your proof endpoint.
-5. Your backend sends AVG the `challengeId` and what the agent sent (`POST /v1/verify`). AVG checks it and answers with a **signed verdict**, ALLOW or DENY.
-6. Your backend checks the verdict with AVG's keys (`GET /.well-known/jwks.json`) and acts on it.
+3. Your service answers `401` with the challenge and the address of your own proof endpoint in the `PROOF-REQUEST` header (x401).
+4. The agent checks your service in the Zetrix Registry, builds one presentation (VP), signs the hash of the **whole** challenge, and posts the VP, its proof and the challenge id to your proof endpoint.
+5. Your backend sends AVG the challenge id and what the agent sent (`POST /v1/verify`). AVG checks it and answers with a **signed verdict**, ALLOW or DENY.
+6. Your backend checks the verdict with AVG's keys (`GET /.well-known/jwks.json`) and that its challenge id and `actionId` are this call's.
+7. On ALLOW your service gives the agent a **proof token**. The agent calls the tool again with the token in the `PROOF-RESPONSE` header, and your service checks its own token (no AVG call). On DENY your service refuses with the reason.
 
-The flow is the same with or without an SDK.
+The flow is the same with or without the service SDK.
 
 ## **Risk Tiers**
 
@@ -43,13 +44,14 @@ Every challenge names the risk tier of the tool the agent is calling. What a tie
 
 | Tier | Meaning | The challenge asks for |
 | --- | --- | --- |
-| 0 | Public view | An Agent Cert accepted for Tier 0. No `actionId`, no identity claims, no PolicyVC (**Request 1**). |
-| 1 | Account view | The `actionId` of the call, an Agent Cert accepted for the tier, an Identity VC if the tier needs one, and the service's PolicyVC (**Request 2**). |
+| 0 | Public view | A Basic or Verified Agent Cert accepted for Tier 0. Public data only: no `actionId` in the challenge, no identity requirement, no extra claims, no age check, no PolicyVC (**Request 1**). |
+| 1 | Account view | The `actionId` of the call, a Verified Agent Cert, an Identity VC if the tier needs one, and the service's PolicyVC (**Request 2**). |
 | 2 | Account change | As Tier 1. |
 | 3 | Transact | As Tier 1, plus the call `amount` and currency (or `{ "valued": false }`). |
-| 4 | Irreversible | As Tier 3, plus the `destination` if the tool has one. Ask for a **fresh challenge for every Tier 4 call**. |
+| 4 | Irreversible | As Tier 3, plus the `destination` if the tool has one. Ask for a **fresh challenge for every Tier 4 call**. The owner approves every Tier 4 call in chat. |
+| Recovery | Owner only | Never offered to agents. The service must deny Recovery tools to any agent. |
 
-A request can only **narrow** what the tier accepts. Asking for more is refused: claims over the tier's ceiling (`CLAIMS_NOT_ALLOWED`), a wider Agent Cert (`CREDENTIAL_REQUIREMENT_TOO_LOW`), or wider ID types or issuing countries (`IDENTITY_REQUIREMENT_NOT_ALLOWED`).
+The Basic Agent Cert is accepted at Tier 0 only; Tiers 1 to 4 need a Verified Agent Cert. A request can only **narrow** what the tier accepts. Asking for more is refused: claims over the tier's ceiling (`CLAIMS_NOT_ALLOWED`), a wider Agent Cert (`CREDENTIAL_REQUIREMENT_TOO_LOW`), or wider ID types or issuing countries (`IDENTITY_REQUIREMENT_NOT_ALLOWED`).
 
 ## **Claims**
 
@@ -84,9 +86,33 @@ Both serve the same `POST /v1/challenge`, `POST /v1/verify`, `GET /.well-known/j
 | API key | Required on `/v1/challenge` and `/v1/verify` | None (no `401`, no `403`) |
 | Verdict `aud` | Your service id (`svc_...`) | The service name in the Local AVG's config |
 | Logs | `GET /v1/logs` | No `GET /v1/logs`; an optional log file instead |
-| Callback | None | Can post each signed verdict, unchanged, to a callback URL you set |
+| Callback | Optional: the callback URL set at onboarding gets the same signed verdict | Optional: a callback URL you set gets the same signed verdict |
 | Limits | Per service | For the whole Local AVG (one service) |
 | `GET /health` | `mode: hosted` | `mode: self-hosted`, plus the service name |
+
+## **x401 Headers**
+
+| Header | Direction | Content |
+| --- | --- | --- |
+| `PROOF-REQUEST` | Service to agent, in the `401` answer | One base64url JSON line: `challenge_id`, `nonce`, `expires_at`, `tier`, `action_id` (Request 2), `service_did` (did:zid), `service_name`, `credential_requirements`, `proof_endpoint`. Tier 3 and 4: the call amount with its currency (or marked as not valued). Tier 4: the `destination`, if the tool has one. No AVG address. |
+| `PROOF-RESPONSE` | Agent to service, when it calls the tool again | `{"x401_version": 2, "challenge_id": "...", "proof_token": "..."}` |
+
+* The proof endpoint must be HTTPS and on the domain of the service's verified endpoints. The wallet refuses any other (`PROOF_ENDPOINT_NOT_VERIFIED`).
+* After an ALLOW the proof endpoint returns `proof_token` and `expires_in`.
+
+| Proof token | Rule |
+| --- | --- |
+| Tier 0 | Reusable until it expires (default 15 minutes, settable from 5 to 30), tied to the agent DID. |
+| Tier 1 to 4 | Single use, expires after 2 minutes, tied to the agent DID and `actionId`, and only for the same tool, amount and destination. |
+| Invalid | Missing, expired, already used, or for another call or agent: refuse with `PROOF_TOKEN_INVALID`. The agent asks for a new challenge with the same `actionId`. |
+
+## **What the Service Must Do**
+
+* Deny any tool that is not on its approved tool list (`TOOL_NOT_LISTED`), and deny Recovery tools to agents.
+* Refuse a call with no `actionId` (`ACTION_ID_MISSING`), run each `actionId` at most once, and keep an action log for at least 3 months.
+* Call AVG only from its backend and check every verdict's signature, challenge id and `actionId` (`VERDICT_INVALID` otherwise).
+* Enforce the owner's PolicyVC terms from the verdict, and count daily limits from its own transaction history (`POLICY_LIMIT_EXCEEDED`).
+* Put the call amount, in the currency of the tool's amount settings, in Tier 3 and 4 challenges.
 
 ## **Legacy Flow (Deprecated)**
 

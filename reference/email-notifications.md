@@ -9,6 +9,6 @@ All Zetrix Registry Admin emails are sent from **Zetrix Registry Admin Portal \<
 | Account unlocked | Your account was unlocked. Set a new password | Administrator unlocks a permanently locked account; or Send a new link. | Unlocked user | "Set new password" (once, 2 hours) |
 | Account locked | Your account is locked | Lock for 15 / 30 / 60 minutes, or until unlocked. | Account owner | None |
 | 2FA reset | Your 2FA was reset | Administrator resets the user's 2FA. | The user | "Log in" |
-| Waiting for review | Waiting for your review: [Service Name] | New application or update submitted. | Active Checkers and Client Admins of the company, except the submitter | "Review application" |
+| Waiting for review | Waiting for your review: [Service Name] | New application or update submitted. | Active Approvers and Client Admins of the company, except the submitter | "Review application" |
 | Approved / rejected | Approved: [Service Name] / Needs changes: [Service Name] | Application or update decided. | Submitter and last editor | "View application" |
 | Service suspended | Service suspended: [Service Name] | Zetrix Super Admin suspends a service. | Active Client Admins of the owning company | "View service" |

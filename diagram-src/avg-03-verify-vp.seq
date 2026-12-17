@@ -16,13 +16,18 @@ AVG->AVG:(2) Agent Cert: issued to the key holder, trusted issuer, in date, proo
 AVG->AVG:(4) same ownerDid on every credential (5) Identity VC if asked (6) age check if asked (7) PolicyVC for Tier 1 to 4
 AVG->AVG:sign verdict with AVG key (ES256); use the challenge up; log (no claim values, 30 days)
 AVG-->Service_Backend:8b. 200 verdict: ALLOW (claims, ownerDid, policyTerms) or DENY (reason)
-==STEP 8C==
+==STEPS 8C TO 9==
 Service_Backend->AVG:GET /.well-known/jwks.json (cached 5 min; again for an unknown kid)
 AVG-->Service_Backend:JWK Set (ES256 public keys)
 Service_Backend->Service_Backend:8c. check signature (kid), iss, aud, exp, jti = challengeId, actionId, tier; then read decision
-Service_Backend-->Calling_Agent:ALLOW: serve the call, applying policyTerms
+Service_Backend-->Calling_Agent:ALLOW: proof token + expires_in (Tier 0 reusable; Tier 1 to 4 single use, 2 min)
+Calling_Agent->Service_Backend:9. call the tool again (PROOF-RESPONSE: x401_version 2, challenge_id, proof_token)
+Service_Backend->Service_Backend:check own token (no AVG call); apply policyTerms and daily limits; run once per actionId
 alt DENY
 Service_Backend-->Calling_Agent:refuse, with the reason
+end
+alt PROOF TOKEN INVALID
+Service_Backend-->Calling_Agent:PROOF_TOKEN_INVALID: ask for a new challenge with the same actionId
 end
 alt PROOF NOT FOR THIS CHALLENGE OR DOES NOT VERIFY
 AVG-->Service_Backend:400 CHALLENGE_MISMATCH / PROOF_INVALID (no verdict; challenge stays open)

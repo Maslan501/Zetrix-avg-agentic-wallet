@@ -91,13 +91,13 @@ A DENY never carries claims, owner or agent details, or PolicyVC terms.
 
 | Step | Check | On failure |
 | --- | --- | --- |
-| 1 | Take the `kid` from the JWS header and find that key in the set at `GET /.well-known/jwks.json`. Fetch the set again if the `kid` is unknown. | Refuse the call. |
-| 2 | Check the ES256 signature. | Refuse the call. |
+| 1 | Take the `kid` from the JWS header and find that key in the set at `GET /.well-known/jwks.json`. Fetch the set again if the `kid` is unknown. | Refuse the call (`VERDICT_INVALID`). |
+| 2 | Check the ES256 signature. | Refuse the call (`VERDICT_INVALID`). |
 | 3 | `iss` is AVG's address; `aud` is your service id (or the Local AVG's service name). | Refuse the call. |
 | 4 | `exp` has not passed. | Refuse the call. |
-| 5 | `jti` and `challengeId` are the challenge you created for this call, used once. | Refuse the call. |
-| 6 | `actionId` and `tier` are this call's. | Refuse the call. |
-| 7 | Only then read `decision`. On ALLOW, apply `policyTerms` (Tier 1 to 4) to the call. | Refuse with the `reason`. |
+| 5 | `jti` and `challengeId` are the challenge you created for this call, used once. | Refuse the call (`VERDICT_INVALID`). |
+| 6 | `actionId` and `tier` are this call's. | Refuse the call (`VERDICT_INVALID`). |
+| 7 | Only then read `decision`. On ALLOW, apply `policyTerms` (Tier 1 to 4) to the call and give the agent a proof token. | Refuse with the `reason`. |
 
 ```javascript
 const { createRemoteJWKSet, jwtVerify } = require("jose");
@@ -125,4 +125,5 @@ async function checkVerdict(verdict, { serviceId, challengeId, actionId, tier })
 * **Single use.** A verdict, ALLOW or DENY, uses the challenge up. Of two calls racing for one challenge only one gets a verdict; the other gets `422 PROOF_REQUEST_ALREADY_USED`. Keep the verdict: it cannot be fetched again.
 * **No verdict means no pass.** On `503 VERIFIER_UNAVAILABLE` or `500` the service fails closed. On `503` the challenge stays open, so send the same call again after `Retry-After`.
 * **A verdict proves identity and the owner's settings only.** Deciding whether to serve the call is the service's decision.
-* **Local AVG:** it can also post each signed verdict, unchanged, to a callback URL the service sets. A hosted AVG sends no callback.
+* **Callback (optional):** if the service set a callback URL, it gets the same signed verdict. Check it the same way.
+* **Proof token:** after an ALLOW, the service gives the agent a proof token, and the agent calls the tool again with it in the `PROOF-RESPONSE` header. The service checks its own token without calling AVG. See **x401 Headers** in [API Specification](README.md).

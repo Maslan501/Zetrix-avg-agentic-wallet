@@ -8,7 +8,7 @@ description: >-
 
 The Zetrix Agent Verification Gateway (AVG) is a secure, client-facing verification service that lets websites, APIs, agents and MCP servers confirm the identity of an AI agent before serving it. An agent proves who it is by presenting its **Agent Cert**, a Verifiable Credential (VC) issued by Zetrix through the Malaysia Blockchain Infrastructure VC Service (MBI). The service sends that proof to AVG, which checks it against the Zetrix chain and answers with a verdict signed with AVG's own key, which the service can check.
 
-AVG is part of the **Agentic Zetrix Wallet** programme. Phase 1 covers agent identity through the existing ZVG / MyDigital ID owner check, service verification through AVG, and service onboarding by registry controllers through the new Zetrix Registry Admin. Approved services are listed in the Zetrix registry.
+AVG is part of the **Agentic Zetrix Wallet** programme. Phase 1.5 covers agent identity and Identity VCs through ZVG with MyDigital ID or Onfido, owner tool permissions per service (PolicyVC), service verification through AVG, and service onboarding by registry controllers through the new Zetrix Registry Admin. Approved services are listed in the Zetrix registry.
 
 ## **Functional Scope**
 
@@ -22,7 +22,10 @@ AVG and its supporting components provide the following functions:
 | Verification Logs | Every verification and refused call is logged for 30 days, without claim values. |
 | Service Onboarding | Registry controllers onboard, approve, suspend and delist services through the Zetrix Registry Admin (maker / checker). |
 | Service Discovery | Agents search the Zetrix registry for approved services and see up front which credential and claims each one asks for. |
-| Service Cert | Each approved service receives a did:zid Service Cert naming the registry controller that approved it. |
+| Service Cert | Each approved service receives a did:zid Service Cert naming the registry controller that approved it, with its verified endpoints and tier settings. |
+| Identity VCs | A Verified Agent Cert holds no personal data. The owner's identity details are in a National ID VC or Passport VC issued with it, and are shared only with consent. |
+| Owner Tool Permissions | The owner enables each tool per service and sets its limits; the wallet holds them as a PolicyVC, and the service enforces them. |
+| Owner Revoke | The owner revokes an Agent Cert or Identity VC from chat. |
 
 ## **Role in the ZID Ecosystem**
 
@@ -48,9 +51,10 @@ AVG and its supporting components provide the following functions:
 | Registry controller staff | [Registry and Service Cert](registry/README.md) |
 | Zetrix operations | [Registry and Service Cert](registry/README.md) |
 
-## **Phase 1 Scope Notes**
+## **Phase 1.5 Scope Notes**
 
-* Owner identity check is the existing ZVG / MyDigital ID flow only. Owners without MyDigital ID get a Basic Agent Cert only.
+* Owner identity check is through ZVG with MyDigital ID or Onfido (National ID from Malaysia, or Passport). An agent holds at most one Verified Agent Cert and Identity VC pair per ID type.
+* The Basic Agent Cert works at Tier 0 only. Tiers 1 to 4 need a Verified Agent Cert.
 * AVG verifies Zetrix-issued credentials only. CAICT-issued credentials are not supported.
-* Agent Cert issuance and service checks are free in Phase 1.
-* A `true` result proves agent identity only. It does not authorise any action; that remains the service's decision.
+* Agent Cert and PolicyVC issuance and service checks are free in Phase 1.5.
+* An ALLOW verdict proves agent identity and carries the owner's settings for the tool's tier. The service enforces those settings and decides whether to serve the call.
