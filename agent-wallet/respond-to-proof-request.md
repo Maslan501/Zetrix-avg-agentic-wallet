@@ -15,7 +15,7 @@ Inside the wallet's proof tool, outside the AI model, the wallet:
 3. gets the owner's consent where needed,
 4. asks MBI to build **one** VP holding every VC needed,
 5. signs a hash of the whole challenge,
-6. posts the VP and the proof to the **service's** proof endpoint,
+6. posts the VP, the proof and its public key to the **service's** proof endpoint,
 7. on ALLOW, calls the tool again with the proof token.
 
 **The agent never calls AVG:** the service sends the answer to AVG and gets the [Signed Verdict](../api-specification/signed-verification-result.md).
@@ -26,24 +26,24 @@ Owner consent here is about sharing identity claims. What the agent may do with 
 
 **Input**
 
-The service passes the challenge from AVG to the agent in the `PROOF-REQUEST` response header, as **one base64url JSON line**. It carries no AVG address.
+The service answers the tool call with `401` and a `PROOF-REQUEST` header (base64url JSON). It carries no AVG address.
+
+```json
+{
+    "x401Version": 2,
+    "challenge": { "challengeId": "...", "nonce": "...", "createdAt": "...", "expiresAt": "...", "tier": 3, "actionId": "...", "credentials": [ ], "requestedClaims": [ ], "service": { "name": "...", "did": "did:zid:..." }, "amount": { }, "destination": null, "ageCheck": null },
+    "proofEndpoint": "https://api.example.com/x401/proof"
+}
+```
 
 | Type | Params | Description |
 | --- | --- | --- |
-| string | `challenge_id` | Challenge ID. |
-| string | `nonce` | One-time value (at least 128-bit random). |
-| string | `expires_at` | Expiry. A challenge lasts 5 minutes and works for one check only. |
-| integer | `tier` | Risk tier of the tool: 0 to 4. |
-| string | `action_id` | The wallet's `actionId` for this call. Request 2 (Tier 1 to 4) only. |
-| string | `service_did` | The service's did:zid. |
-| string | `service_name` | The service name. |
-| array of object | `credential_requirements` | The credentials and claims asked for: an Agent Cert the tier accepts, an Identity VC if the tier needs one (ID types, issuing countries, identity claims or the age check), and the PolicyVC for Tier 1 to 4. |
-| string | `proof_endpoint` | Where the agent posts its answer. HTTPS, on the service's verified domain. |
-| object | amount | Tier 3 and 4 spend calls: the call amount, valued by the service in the tool's currency, with the currency named (or marked as not valued). |
-| object | destination | Tier 4 only: the destination, if the tool has one. |
+| integer | `x401Version` | `2`. |
+| object | `challenge` | The challenge **exactly as AVG returned it**, nested and unchanged: `challengeId`, `nonce`, `createdAt`, `expiresAt` (5 minutes, one check), `tier` (0 to 4), `actionId` (Request 2 only), `credentials` (the Agent Cert the tier accepts, an Identity VC if the tier needs one, and the PolicyVC for Tier 1 to 4), `requestedClaims`, `service` (name and did:zid), `amount` (Tier 3 and 4), `destination` (Tier 4), `ageCheck`. The agent signs a hash of this object, so no field may change. |
+| string | `proofEndpoint` | Where the agent posts its answer. HTTPS, on the service's verified domain. |
 
 {% hint style="info" %}
-The exact JSON names of the amount and destination fields are in the integration spec. The challenge object itself is described under **Challenge** in [Standard Response Format](../api-specification/standard-response-format.md).
+The challenge object is described under **Challenge** in [Standard Response Format](../api-specification/standard-response-format.md). Every tool call also carries the `actionId` in the `X401-ACTION-ID` header.
 {% endhint %}
 
 **actionId**
@@ -64,9 +64,9 @@ These checks run in the proof tool, outside the AI model, before any consent que
 | Registry reachable | The Zetrix Registry and the Zetrix chain answer within 5 seconds. | `REGISTRY_UNAVAILABLE` |
 | Service Cert valid | The Registry returns it with the listing; it was issued by the Zetrix issuer (trusted in TDS) with the Service Cert template; its signature is valid; its subject is the service did:zid in the challenge; it is in date and not revoked on the Zetrix chain. | `SERVICE_CERT_INVALID` |
 | Verified endpoint | The URL the agent is calling is a verified endpoint in the Service Cert. | `ENDPOINT_NOT_VERIFIED` |
-| Proof endpoint | `proof_endpoint` is HTTPS and on the same domain as the verified endpoints. | `PROOF_ENDPOINT_NOT_VERIFIED` |
+| Proof endpoint | `proofEndpoint` is HTTPS and on the same domain as the verified endpoints. | `PROOF_ENDPOINT_NOT_VERIFIED` |
 | Within the service card | The tier is the tool's tier on the Registry card, and the credentials, ID issuers, ID types, issuing countries, claims and age check asked for are within that tier's settings in the Service Cert (the claim ceiling). This also applies to a Local AVG. | `CLAIMS_OVER_CEILING` |
-| Not expired | `expires_at` has not passed. | Challenge expired; no VP created. |
+| Not expired | `challenge.expiresAt` has not passed. | Challenge expired; no VP created. |
 | Credentials held | The agent holds an Agent Cert from an issuer the tier accepts. For an identity tier, it also holds Identity VCs of an accepted ID type and issuing country that cover every requested claim. | `CREDENTIAL_NOT_HELD`: the agent tells the owner how to get a Verified Agent Cert, or which ID check the service accepts. |
 | Own credentials valid | The agent's own Agent Cert is not expired or revoked. | Credential revoked or expired; no VP created. |
 
@@ -106,6 +106,10 @@ If the owner declines, no VP is created. The agent tells the service `DISCLOSURE
 
 **Age Check**
 
+{% hint style="warning" %}
+The age check is **not available yet**: turning the date of birth into an age is not in Phase 1.5. The rules below describe how it will work.
+{% endhint %}
+
 | Rule | Detail |
 | --- | --- |
 | Asked as | `{claim: dob, predicate: ageOver, value: N}` |
@@ -144,10 +148,10 @@ The wallet creates **one VP** holding every VC needed:
 
 | Step | Rule |
 | --- | --- |
-| 7 | Post the VP, the proof of key possession and `challenge_id` to `proof_endpoint`. Never with the tool call, never to AVG. |
+| 7 | Post the VP, the proof of key possession, `holderPublicKey` (the public key of the agent DID) and the `challengeId` to `proofEndpoint`. Never with the tool call, never to AVG. The service passes all of them to AVG. |
 | 8 | The service sends them to AVG and gets the signed verdict. |
-| 9 | **ALLOW:** the service returns `proof_token` and `expires_in`. **DENY:** the service denies access with the reason. |
-| 10 | The agent calls the tool again with a `PROOF-RESPONSE` header: `{x401_version: 2, challenge_id, proof_token}`. The service checks its own token; it does not call AVG again. |
+| 9 | **ALLOW:** the service returns a proof token and when it expires. **DENY:** the service denies access with the reason. |
+| 10 | The agent calls the tool again with a `PROOF-RESPONSE` header: `{"x401Version": 2, "challengeId": "...", "proofToken": "..."}`, and the same `X401-ACTION-ID`. The service checks its own token; it does not call AVG again. |
 
 **Proof Tokens**
 

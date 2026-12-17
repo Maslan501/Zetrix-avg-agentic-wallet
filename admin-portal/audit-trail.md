@@ -15,7 +15,7 @@ The audit trail records who did what in the Admin Portal, when and from where. I
 | 3 | Users | Invited, invite resent / cancelled / accepted, role changed, deactivated, reactivated, dormant account deactivated by the system. |
 | 4 | Client accounts | Created, edited, suspended, reactivated. |
 | 5 | Service applications | Created, edited, submitted, document viewed / downloaded, approved, rejected (with reason), update submitted / approved / rejected. |
-| 6 | Service status and keys | API key shown, rotated, revoked; signing secret rotated; service suspended, reactivated, delisted (with reason). |
+| 6 | Service status and keys | API key shown, rotated, revoked; service suspended, reactivated, delisted (with reason). |
 | 7 | Registry and Service Cert | Zetrix listing published / updated, OpenAgenet submission result, sync retried, Service Cert issued, renewed, reissued, revoked. |
 | 8 | Logs and access | Access denied (page, record or API call outside the user's role or company). |
 
@@ -25,7 +25,7 @@ Failed attempts are logged too. System-started events are logged with "System" a
 
 Date and time · user name, email, role and organisation · action and target · result (success / failed) · IP address · reason (when asked) · values before and after (for any change).
 
-**Never logged:** passwords, authenticator codes and 2FA secrets, full API keys or signing secrets (only prefix and last 4), uploaded document contents, claim values.
+**Never logged:** passwords, authenticator codes and 2FA secrets, full API keys (only prefix and last 4), uploaded document contents, claim values.
 
 ## **Who Can See**
 

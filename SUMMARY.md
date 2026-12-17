@@ -39,7 +39,7 @@
   * [User Management](admin-portal/user-management.md)
   * [Service Onboarding Application](admin-portal/service-onboarding-application.md)
   * [Approve or Reject Application](admin-portal/approve-or-reject-application.md)
-  * [API Keys and Signing Secret](admin-portal/api-keys-and-signing-secret.md)
+  * [API Keys](admin-portal/api-keys-and-signing-secret.md)
   * [Suspend, Reactivate or Delist](admin-portal/suspend-reactivate-delist.md)
   * [Services and Verification Logs](admin-portal/services-and-verification-logs.md)
   * [Audit Trail](admin-portal/audit-trail.md)

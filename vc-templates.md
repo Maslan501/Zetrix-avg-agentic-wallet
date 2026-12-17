@@ -22,7 +22,7 @@ The VC templates in the Zetrix Issuer Platform used in Phase 1.5. Template IDs a
 Driving Licence VC and Phone VC are reserved for a later phase. They are not issued in Phase 1.5.
 
 {% hint style="info" %}
-Verified Agent Cert 1.1.0 (the Phase 1 cert with owner details on it) is revoked before Phase 1.5 goes live. AVG accepts only Verified Agent Cert 2.0.0. Owners apply again to get a Verified Agent Cert 2.0.0 and an Identity VC. Basic Agent Certs are not affected.
+Verified Agent Cert 1.1.0 (the earlier cert with owner details on it) is revoked before Phase 1.5 goes live. AVG accepts only Verified Agent Cert 2.0.0. Owners apply again to get a Verified Agent Cert 2.0.0 and an Identity VC. Basic Agent Certs are not affected.
 {% endhint %}
 
 ## **Who Handles Each VC**
@@ -150,7 +150,7 @@ Template 2.0.0. Holds no AVG URL.
 | `verifiedEndpoints` (Verified Endpoints) | Every endpoint URL the service is called on, all on the domain that passed the domain check. | Mandatory: Yes · Visibility: Show | Zetrix Registry Admin |
 | `skillPackage` | Skill only: version, download URL and SHA-256 hash of the package. Zetrix works out the hash from the package it gets at sign-off. Empty for other service types. | Mandatory: No · Visibility: Show | Zetrix Registry Admin (version and URL); hash by Zetrix at sign-off |
 | `servicePublicKey` (Service Public Key) | The service's own public key. Optional in Phase 1.5. Left out when the service gave none. | Mandatory: No · Visibility: Show | Zetrix Registry Admin |
-| `tierSettings` (Tier Settings) | For each tier the service uses: accepted Agent Cert, accepted ID issuers, identity requirement (ID types, issuing countries) and claim ceiling, with the age check. Wallets read these from the cert. The tool list is on the service card, not in the cert. | Mandatory: Yes · Visibility: Show | Zetrix Registry Admin |
+| `tierSettings` (Tier Settings) | For each tier the service uses: accepted Agent Cert, accepted ID issuers, identity requirement (ID types, issuing countries) and claim ceiling, with the age check (not available yet). Wallets read these from the cert. The tool list is on the service card, not in the cert. | Mandatory: Yes · Visibility: Show | Zetrix Registry Admin |
 
 ***
 
@@ -198,7 +198,7 @@ What a service can ask for in a challenge, and what the wallet shares.
 | `documentNumber` | National ID VC, Passport VC | Identity, personal. Shared with `ownerIdType` and `issuingCountry`. |
 | `dob` | National ID VC, Passport VC | Identity, personal |
 | `documentExpiryDate` | National ID VC, Passport VC | Identity, personal |
-| `ageOver<N>` (age check) | National ID VC, Passport VC (proof on `dob`) | Identity. Proves the owner is at least N years old without showing `dob`. A tier asks for `dob` or the age check, not both. |
+| `ageOver<N>` (age check (not available yet)) | National ID VC, Passport VC (proof on `dob`) | Identity. Proves the owner is at least N years old without showing `dob`. A tier asks for `dob` or the age check (not available yet), not both. |
 | `ownerDid` | Verified Agent Cert, Identity VCs, PolicyVC | Not a claim. In AVG's verdict. |
 
 ***
@@ -209,7 +209,7 @@ From Tier 1, a challenge can also need these credentials. AVG accepts each only 
 
 | Credential | When needed | What AVG checks |
 | --- | --- | --- |
-| Identity VC (National ID VC or Passport VC) | Tiers that set accepted ID types, identity claims or an age check | Issued with a Verified Agent Cert in the same VP: same `id` (for example `alpha-bot:PASSPORT`), same agent DID and `ownerDid`. ID type and issuing country within what the tier accepts. Trusted issuer, in date, not revoked. If none matches: `NO_VALID_IDENTITY_VC`. |
+| Identity VC (National ID VC or Passport VC) | Tiers that set accepted ID types, identity claims or an age check (not available yet) | Issued with a Verified Agent Cert in the same VP: same `id` (for example `alpha-bot:PASSPORT`), same agent DID and `ownerDid`. ID type and issuing country within what the tier accepts. Trusted issuer, in date, not revoked. If none matches: `NO_VALID_IDENTITY_VC`. |
 | PolicyVC | Every Tier 1 to 4 call (Request 2) by a Verified agent | One PolicyVC of the PolicyVC template, for the calling service (`serviceDid`), with the same agent DID and `ownerDid` as the Agent Cert. Trusted issuer, in date, not revoked. If missing or not valid: `NO_VALID_POLICY_VC`. |
 
 The verdict returns the shared claims grouped by VC, and, on Request 2, the PolicyVC terms for the tool's tier and the `serviceVersion`. AVG does not check a call against the terms: the service applies them.

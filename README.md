@@ -6,6 +6,10 @@ description: >-
 
 # Overview
 
+{% hint style="info" %}
+This documentation describes **AVG 1.2.0 (Phase 1.5)**.
+{% endhint %}
+
 The Zetrix Agent Verification Gateway (AVG) is a secure, client-facing verification service that lets websites, APIs, agents and MCP servers confirm the identity of an AI agent before serving it. An agent proves who it is by presenting its **Agent Cert**, a Verifiable Credential (VC) issued by Zetrix through the Malaysia Blockchain Infrastructure VC Service (MBI). The service sends that proof to AVG, which checks it against the Zetrix chain and answers with a verdict signed with AVG's own key, which the service can check.
 
 AVG is part of the **Agentic Zetrix Wallet** programme. Phase 1.5 covers agent identity and Identity VCs through ZVG with MyDigital ID or Onfido, owner tool permissions per service (PolicyVC), service verification through AVG, and service onboarding by registry controllers through the new Zetrix Registry Admin. Approved services are listed in the Zetrix registry.

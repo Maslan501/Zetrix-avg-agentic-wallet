@@ -13,7 +13,7 @@ Approver_or_Client_Admin->Zetrix_Registry_Admin:approve application
 Zetrix_Registry_Admin->Zetrix_Registry_Admin:approver is not creator or last editor
 Zetrix_Registry_Admin->DNS_Resolver:re-check DNS TXT record
 DNS_Resolver-->Zetrix_Registry_Admin:found
-Zetrix_Registry_Admin->Zetrix_Super_Admin:send for Zetrix sign-off
+Zetrix_Registry_Admin->Zetrix_Super_Admin:send for Zetrix Super Admin sign-off
 Zetrix_Super_Admin-->Zetrix_Registry_Admin:signed off
 ==GO LIVE==
 Zetrix_Registry_Admin->Zetrix_Registry:create entry (service details, approver name, approval date)

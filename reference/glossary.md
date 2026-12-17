@@ -40,4 +40,4 @@
 | Required credential | Which Agent Cert a tier accepts: Basic or Verified at Tier 0; Verified only at Tiers 1 to 4. Set per tier at onboarding. |
 | Assurance level | How strong the owner identity check was. Set by Zetrix per ID issuer. MyDigital ID = HIGH; Onfido = HIGH. |
 | Client Admin / Submitter / Approver / Viewer | Registry controller roles in the Zetrix Registry Admin. Submitter and Approver were previously Maker and Checker. |
-| Zetrix Super Admin / Zetrix Ops | Zetrix roles in the Zetrix Registry Admin. A Zetrix Super Admin signs off every new service and every update. |
+| Zetrix Super Admin / Zetrix Ops | Zetrix roles in the Zetrix Registry Admin. Every new service and every update needs the Zetrix Super Admin sign-off. |

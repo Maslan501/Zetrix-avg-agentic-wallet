@@ -1,5 +1,9 @@
 # API Specification
 
+{% hint style="info" %}
+This documentation describes **AVG 1.2.0 (Phase 1.5)**. The legacy calls at the end of the reference are the old **AVG 1.1.0** flow.
+{% endhint %}
+
 AVG exposes a REST API that **only the service backend calls**. The agent never calls AVG: it answers the service, and the service asks AVG to check the answer. The full endpoint reference, with request and response schemas, code samples and **Test it**, is generated from the AVG OpenAPI specification and listed under this section: **Challenge**, **Verification**, **Server**, **Logs**, the legacy section and **Models**. You can also download the specification from **Download OpenAPI spec**.
 
 | Caller | Authenticates with | Reference pages |
@@ -7,7 +11,7 @@ AVG exposes a REST API that **only the service backend calls**. The agent never 
 | Service backend (hosted AVG) | AVG API key, `Authorization: Bearer <key>` | **Challenge**, **Verification**, **Logs** |
 | Anyone | No API key | **Server**: health and the verdict keys |
 
-AVG answers every check with a **verdict signed with AVG's own key** (ES256). The service checks it with AVG's published keys. There is no shared signing secret. If the service set a callback URL, it also receives the same signed verdict. See [Signed Verdict](signed-verification-result.md).
+AVG answers every check with a **verdict signed with AVG's own key** (ES256). The service checks it with AVG's published keys. There is no shared signing secret and no callback: the verdict comes back only in the `POST /v1/verify` answer. See [Signed Verdict](signed-verification-result.md).
 
 ## **Base URL**
 
@@ -28,7 +32,7 @@ AVG answers every check with a **verdict signed with AVG's own key** (ES256). Th
 
 ## **The Flow**
 
-1. An agent calls a tool of your service, with an `actionId` for the call.
+1. An agent calls a tool of your service, with the `actionId` of the call in the `X401-ACTION-ID` header.
 2. **Your backend** asks AVG for a challenge (`POST /v1/challenge`), naming the tool's tier.
 3. Your service answers `401` with the challenge and the address of your own proof endpoint in the `PROOF-REQUEST` header (x401).
 4. The agent checks your service in the Zetrix Registry, builds one presentation (VP), signs the hash of the **whole** challenge, and posts the VP, its proof and the challenge id to your proof endpoint.
@@ -61,7 +65,7 @@ The Basic Agent Cert is accepted at Tier 0 only; Tiers 1 to 4 need a Verified Ag
 | `agentName` | The only claim a Basic Agent Cert shares. A Basic cert has no owner details. |
 | Identity claims (from the Identity VC: National ID VC or Passport VC) | The only extras. Asked for per request, within the tier's ceiling and what the service was approved for. With no claims named, you get the five Agent Cert claims plus the tier's default identity claims. |
 | `ownerIdType` | Always shown by an Identity VC. Withheld: DENY `MISSING_CLAIMS`. |
-| `ageOver<N>` | The age check. A tier set up with a minimum age always gets it in the challenge (`ageCheck`). The agent proves it with a range proof; the date of birth itself is never asked, returned or logged. |
+| `ageOver<N>` | The age check: **not available yet** (turning the date of birth into an age is not in Phase 1.5). When available, a tier set up with a minimum age always gets it in the challenge (`ageCheck`). The agent proves it with a range proof; the date of birth itself is never asked, returned or logged. |
 | `ownerDid` | Must be shown by a Verified Agent Cert at every tier. It is not a claim you ask for; the verdict returns it in its own field. |
 
 A presentation that shows a claim the challenge did not ask for is a DENY `CLAIMS_NOT_ALLOWED`. Claim keys use the attribute names of the [AVG VC Templates](../vc-templates.md).
@@ -86,7 +90,7 @@ Both serve the same `POST /v1/challenge`, `POST /v1/verify`, `GET /.well-known/j
 | API key | Required on `/v1/challenge` and `/v1/verify` | None (no `401`, no `403`) |
 | Verdict `aud` | Your service id (`svc_...`) | The service name in the Local AVG's config |
 | Logs | `GET /v1/logs` | No `GET /v1/logs`; an optional log file instead |
-| Callback | Optional: the callback URL set at onboarding gets the same signed verdict | Optional: a callback URL you set gets the same signed verdict |
+| Callback | None: the verdict comes back in the `POST /v1/verify` answer | None: the verdict comes back in the `POST /v1/verify` answer |
 | Limits | Per service | For the whole Local AVG (one service) |
 | `GET /health` | `mode: hosted` | `mode: self-hosted`, plus the service name |
 
@@ -94,11 +98,12 @@ Both serve the same `POST /v1/challenge`, `POST /v1/verify`, `GET /.well-known/j
 
 | Header | Direction | Content |
 | --- | --- | --- |
-| `PROOF-REQUEST` | Service to agent, in the `401` answer | One base64url JSON line: `challenge_id`, `nonce`, `expires_at`, `tier`, `action_id` (Request 2), `service_did` (did:zid), `service_name`, `credential_requirements`, `proof_endpoint`. Tier 3 and 4: the call amount with its currency (or marked as not valued). Tier 4: the `destination`, if the tool has one. No AVG address. |
-| `PROOF-RESPONSE` | Agent to service, when it calls the tool again | `{"x401_version": 2, "challenge_id": "...", "proof_token": "..."}` |
+| `PROOF-REQUEST` | Service to agent, in the `401` answer | base64url JSON: `{"x401Version": 2, "challenge": { ... }, "proofEndpoint": "https://..."}`. `challenge` is the challenge **exactly as AVG returned it** from `POST /v1/challenge`, nested and unchanged (camelCase), because the agent signs a hash of it. It carries the tier, the `actionId` (Request 2), the call amount (Tier 3 and 4) and destination (Tier 4). No AVG address. |
+| `PROOF-RESPONSE` | Agent to service, when it calls the tool again | `{"x401Version": 2, "challengeId": "...", "proofToken": "..."}` |
+| `X401-ACTION-ID` | Agent to service, on every tool call | The `actionId` (a UUID the wallet makes for the call). The service refuses a call without it (`ACTION_ID_MISSING`) and runs each one at most once. |
 
 * The proof endpoint must be HTTPS and on the domain of the service's verified endpoints. The wallet refuses any other (`PROOF_ENDPOINT_NOT_VERIFIED`).
-* After an ALLOW the proof endpoint returns `proof_token` and `expires_in`.
+* After an ALLOW the proof endpoint returns the proof token and when it expires.
 
 | Proof token | Rule |
 | --- | --- |
@@ -114,9 +119,9 @@ Both serve the same `POST /v1/challenge`, `POST /v1/verify`, `GET /.well-known/j
 * Enforce the owner's PolicyVC terms from the verdict, and count daily limits from its own transaction history (`POLICY_LIMIT_EXCEEDED`).
 * Put the call amount, in the currency of the tool's amount settings, in Tier 3 and 4 challenges.
 
-## **Legacy Flow (Deprecated)**
+## **Legacy Flow (AVG 1.1.0, Deprecated)**
 
-The older flow, where the agent fetched the request from AVG and submitted its proof to AVG for an HMAC-signed result (`POST /v1/proof-requests`, `POST /v1/verification/request` and `/v1/presentation/...`), is **off by default**: those calls then answer `404`. The operator can switch it on for a while so that services already integrated keep working. It will be removed: build on `POST /v1/challenge` and `POST /v1/verify`.
+The old **AVG 1.1.0** flow, where the agent fetched the request from AVG and submitted its proof to AVG for an HMAC-signed result (`POST /v1/proof-requests`, `POST /v1/verification/request` and `/v1/presentation/...`), is **off by default**: those calls then answer `404`. The operator can switch it on for a while so that services already integrated keep working. It will be removed: build on `POST /v1/challenge` and `POST /v1/verify`.
 
 ## **Conventions**
 

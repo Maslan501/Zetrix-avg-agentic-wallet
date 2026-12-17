@@ -3,14 +3,14 @@ participant Calling_Agent
 participant Service_Backend
 participant AVG
 ==STEPS 3 TO 5==
-Calling_Agent->Service_Backend:3. call a tool (API / MCP / A2A); actionId for Tier 1 to 4
+Calling_Agent->Service_Backend:3. call a tool (API / MCP / A2A) with X401-ACTION-ID header
 Service_Backend->Service_Backend:decide the tool's risk tier (0 to 4)
 Service_Backend->AVG:4. POST /v1/challenge (API key; tier; actionId, claims, amount, destination as the tier needs)
 AVG->AVG:client address limit, API key, service status, chain, service rate limit (60/min), then the body
-AVG->AVG:request only narrows the tier's rules (Agent Cert, Identity VC, claims ceiling, age check)
+AVG->AVG:request only narrows the tier's rules (Agent Cert, Identity VC, claims ceiling)
 AVG->AVG:make challenge (nonce >= 128-bit, 5 min, one check); add accepted credentials, requested claims, service name + did:zid; store it (not signed)
 AVG-->Service_Backend:201 challenge
-Service_Backend-->Calling_Agent:5. x401 answer: challenge unchanged + own proof endpoint (PROOF-REQUEST header)
+Service_Backend-->Calling_Agent:5. 401 with PROOF-REQUEST {x401Version: 2, challenge (unchanged), proofEndpoint}
 alt INVALID OR REVOKED API KEY, OR SERVICE DELISTED
 AVG-->Service_Backend:401 INVALID_API_KEY
 end

@@ -18,7 +18,7 @@ Read the HTTP status first and the `code` second. Act on the `code`, never on th
 | CREDENTIAL\_REVOKED | A credential is revoked on the Zetrix chain. | Owner contacts Zetrix support; a new credential is needed. |
 | CREDENTIAL\_TYPE\_MISMATCH | The Agent Cert level is not one the challenge accepts (for example Basic where Verified only is required), or a credential is of the wrong type. | Owner gets the needed Agent Cert, or the service accepts the level. |
 | ID\_ISSUER\_NOT\_ACCEPTED | The Verified Agent Cert's ID issuer (`evidenceProvider`) is not one the challenge accepts. | Owner verifies with an accepted ID issuer. |
-| MISSING\_CLAIMS | Something asked for was not shown. `missingClaims` lists it: a claim, `ownerIdType`, `ownerDid`, or `ageOver<N>`. | Agent answers a new challenge with the missing items. |
+| MISSING\_CLAIMS | Something asked for was not shown. `missingClaims` lists it: a claim, `ownerIdType`, `ownerDid`, or `ageOver<N>` (age check not available yet). | Agent answers a new challenge with the missing items. |
 | CLAIMS\_NOT\_ALLOWED | The presentation shows a claim the challenge did not ask for. | Agent shows only the requested claims. |
 | CREDENTIAL\_OWNER\_MISMATCH | A credential was not issued to the key holder, or does not show the same `ownerDid` as the Agent Cert. Judged first, so a cert of another agent reveals nothing else. | Refuse; the credentials do not belong to this agent. |
 | NO\_VALID\_IDENTITY\_VC | The tier needs an Identity VC and none is valid (missing, revoked, expired, untrusted, or not issued with this Verified Agent Cert). | Owner gets a valid National ID VC or Passport VC. |
@@ -57,7 +57,7 @@ Read the HTTP status first and the `code` second. Act on the `code`, never on th
 | Code | Meaning |
 | --- | --- |
 | DISCLOSURE\_DECLINED | The owner declined to share the requested claims. Seen only in the log. |
-| CALLBACK\_FAILED | The callback to the service could not be delivered. The verdict was still returned in the `POST /v1/verify` answer. |
+| CALLBACK\_FAILED | Legacy AVG 1.1.0 flow only: the callback to the service could not be delivered. |
 
 ## Wallet Codes
 
@@ -72,8 +72,8 @@ Raised by the Zetrix Agentic Wallet. Nothing is sent to the service, and no cons
 | PROOF\_ENDPOINT\_NOT\_VERIFIED | The proof endpoint is not HTTPS, or not on the domain of the verified endpoints. |
 | CLAIMS\_OVER\_CEILING | The challenge asks for more than the Service Cert allows for the tool's tier, or its tier is not the tool's tier on the service card. |
 | CREDENTIAL\_NOT\_HELD | The agent has no credential the tier accepts. |
-| AGE\_CHECK\_NOT\_MET | The owner does not meet the minimum age. The agent tells the service `DISCLOSURE_DECLINED`, so the owner's age is not revealed. |
-| POLICY\_BLOCKED | The wallet's pre-sign check failed: PolicyVC expired or revoked, tool not enabled, or an owner setting not met (for example an amount above the owner's limit). |
+| AGE\_CHECK\_NOT\_MET | The age check is not available yet. The owner does not meet the minimum age. The agent tells the service `DISCLOSURE_DECLINED`, so the owner's age is not revealed. |
+| POLICY\_BLOCKED | **403.** The wallet's pre-sign check failed: PolicyVC expired or revoked, tool not enabled, or an owner setting not met (for example an amount above the owner's limit). |
 | APPROVAL\_DECLINED | The owner said no, or did not answer within 10 minutes, to a Tier 4 call. |
 | WALLET\_BE\_UNAVAILABLE | The wallet backend did not answer, so nothing could be signed. |
 | AGENT\_CERT\_NOT\_VALID | The agent's Agent Cert is revoked or expired. |
@@ -104,4 +104,4 @@ Returned when an agent applies for a Verified Agent Cert and Identity VC.
 
 ## Legacy Flow Codes
 
-Only while the deprecated legacy flow is switched on: `CREDENTIAL_NOT_ALLOWED` (400), `SIGNING_UNAVAILABLE` (503, no active signing secret) and `STATE_MISMATCH` (403). On a Local AVG also `UNKNOWN_REQUEST` (404), `REQUEST_EXPIRED` (410) and `REQUEST_CLOSED` (410 or 422). The legacy calls return the DENY reasons above as `400` or `403` errors.
+The old AVG 1.1.0 flow, only while the deprecated legacy flow is switched on: `CREDENTIAL_NOT_ALLOWED` (400), `SIGNING_UNAVAILABLE` (503, no active signing secret) and `STATE_MISMATCH` (403). On a Local AVG also `UNKNOWN_REQUEST` (404), `REQUEST_EXPIRED` (410) and `REQUEST_CLOSED` (410 or 422). The legacy calls return the DENY reasons above as `400` or `403` errors.

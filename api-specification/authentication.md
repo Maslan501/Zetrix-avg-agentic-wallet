@@ -97,4 +97,4 @@ The agent signs a hash of the challenge with the key of its DID and sends the pr
 
 ## Legacy Flow Only
 
-The HMAC **signing secret** issued at approval is used only by the deprecated legacy flow (off by default). Services on the current flow do not need it.
+The HMAC **signing secret** belongs only to the deprecated legacy AVG 1.1.0 flow (off by default). Services on the current flow do not need it.

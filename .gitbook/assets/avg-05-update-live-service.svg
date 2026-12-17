@@ -25,7 +25,7 @@
 <text x="648.75" y="558" font-size="13" text-anchor="middle" fill="#1f2937">approve update</text>
 <line x1="903" y1="567" x2="397.5" y2="567" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
 <text x="432.5" y="603" font-size="13" fill="#1f2937">approver is not submitter; Zetrix</text>
-<text x="432.5" y="619" font-size="13" fill="#1f2937">Super Admin signs off</text>
+<text x="432.5" y="619" font-size="13" fill="#1f2937">Super Admin sign-off</text>
 <path d="M394.5 593 h28 v38 h-24" fill="none" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
 <text x="775.875" y="659" font-size="13" text-anchor="middle" fill="#1f2937">update registration first (credential, claims, callback)</text>
 <line x1="394.5" y1="668" x2="1154.25" y2="668" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>

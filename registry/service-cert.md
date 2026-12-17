@@ -28,7 +28,7 @@ Agents' wallets check the Service Cert before sharing anything. Without a valid 
 | `approverName` | The registry controller (company) that approved the service. |
 | `approvalDate` | Date the service was approved. |
 | `verifiedEndpoints` | Every endpoint URL the service is called on, all on the domain that passed the domain check. The wallet answers a challenge only on a verified endpoint. |
-| `tierSettings` | For each tier the service uses: accepted Agent Cert, accepted ID issuers, identity requirement (ID types, issuing countries) and claim ceiling, with the age check. Wallets read these from the cert. |
+| `tierSettings` | For each tier the service uses: accepted Agent Cert, accepted ID issuers, identity requirement (ID types, issuing countries) and claim ceiling, with the age check (not available yet). Wallets read these from the cert. |
 | `servicePublicKey` | The service's own public key. Optional in Phase 1.5; left out when the service gave none. |
 | `skillPackage` | Skill only: version, download URL and SHA-256 hash of the package. Zetrix works out the hash at sign-off from the package at the download URL. Empty for other service types. |
 

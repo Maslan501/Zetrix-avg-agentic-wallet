@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="914" height="4342" viewBox="0 0 914 4342" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="914" height="4317" viewBox="0 0 914 4317" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2937"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<line x1="151.73076923076923" y1="200" x2="151.73076923076923" y2="4212.30769230769" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="356.7307692307692" y1="200" x2="356.7307692307692" y2="4212.30769230769" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="561.7307692307693" y1="200" x2="561.7307692307693" y2="4212.30769230769" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="766.7307692307693" y1="200" x2="766.7307692307693" y2="4212.30769230769" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/>
-<rect x="26" y="3979.999999999997" width="862" height="195.3846153846157" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-<rect x="26" y="3704.615384615382" width="862" height="244.6153846153843" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-<rect x="26" y="3429.2307692307672" width="862" height="244.6153846153843" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-<rect x="26" y="3178.4615384615367" width="862" height="220" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-<rect x="26" y="3001.53846153846" width="862" height="146.1538461538462" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<line x1="151.73076923076923" y1="200" x2="151.73076923076923" y2="4187.692307692304" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="356.7307692307692" y1="200" x2="356.7307692307692" y2="4187.692307692304" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="561.7307692307693" y1="200" x2="561.7307692307693" y2="4187.692307692304" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="766.7307692307693" y1="200" x2="766.7307692307693" y2="4187.692307692304" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/>
+<rect x="26" y="3955.384615384612" width="862" height="195.3846153846148" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<rect x="26" y="3679.9999999999973" width="862" height="244.6153846153843" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<rect x="26" y="3404.6153846153825" width="862" height="244.6153846153843" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<rect x="26" y="3153.846153846152" width="862" height="220" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<rect x="26" y="2976.9230769230753" width="862" height="146.1538461538462" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
 <line x1="20" y1="255.3846153846154" x2="894" y2="255.3846153846154" stroke="#4f46e5" stroke-width="1.85" stroke-dasharray="2 3"/><rect x="361.46153846153845" y="235.3846153846154" width="191.0769230769231" height="40" rx="20" fill="#4f46e5"/><text x="457" y="263.0769230769231" font-size="18.461538461538463" font-weight="700" text-anchor="middle" fill="#ffffff">STEPS 7 TO 8B</text>
 <text x="254.23076923076923" y="307.6923076923077" font-size="20" text-anchor="middle" fill="#1f2937">7.</text>
 <text x="254.23076923076923" y="332.3076923076923" font-size="20" text-anchor="middle" fill="#1f2937">presentation,</text>
 <text x="254.23076923076923" y="356.9230769230769" font-size="20" text-anchor="middle" fill="#1f2937">proof,</text>
-<text x="254.23076923076923" y="381.53846153846155" font-size="20" text-anchor="middle" fill="#1f2937">holderPublicKey</text>
-<text x="254.23076923076923" y="406.15384615384613" font-size="20" text-anchor="middle" fill="#1f2937">(to the proof</text>
-<text x="254.23076923076923" y="430.7692307692308" font-size="20" text-anchor="middle" fill="#1f2937">endpoint)</text>
+<text x="254.23076923076923" y="381.53846153846155" font-size="20" text-anchor="middle" fill="#1f2937">holderPublicKey,</text>
+<text x="254.23076923076923" y="406.15384615384613" font-size="20" text-anchor="middle" fill="#1f2937">challengeId (to</text>
+<text x="254.23076923076923" y="430.7692307692308" font-size="20" text-anchor="middle" fill="#1f2937">proofEndpoint)</text>
 <line x1="151.73076923076923" y1="444.61538461538464" x2="353.7307692307692" y2="444.61538461538464" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
 <text x="459.2307692307693" y="493.84615384615387" font-size="20" text-anchor="middle" fill="#1f2937">8. POST</text>
 <text x="459.2307692307693" y="518.4615384615385" font-size="20" text-anchor="middle" fill="#1f2937">/v1/verify (API</text>
@@ -54,91 +54,90 @@
 <text x="620.1923076923077" y="1483.0769230769229" font-size="20" fill="#1f2937">(4) same ownerDid on</text>
 <text x="620.1923076923077" y="1507.6923076923074" font-size="20" fill="#1f2937">every credential (5)</text>
 <text x="620.1923076923077" y="1532.3076923076922" font-size="20" fill="#1f2937">Identity VC if asked (6)</text>
-<text x="620.1923076923077" y="1556.9230769230767" font-size="20" fill="#1f2937">age check if asked (7)</text>
-<text x="620.1923076923077" y="1581.5384615384614" font-size="20" fill="#1f2937">PolicyVC for Tier 1 to 4</text>
-<path d="M561.7307692307693 1467.6923076923074 h43.07692307692308 v132.30769230769232 h-36.92307692307693" fill="none" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
-<text x="620.1923076923077" y="1649.230769230769" font-size="20" fill="#1f2937">sign verdict with AVG</text>
-<text x="620.1923076923077" y="1673.8461538461536" font-size="20" fill="#1f2937">key (ES256); use the</text>
-<text x="620.1923076923077" y="1698.4615384615383" font-size="20" fill="#1f2937">challenge up; log (no</text>
-<text x="620.1923076923077" y="1723.0769230769229" font-size="20" fill="#1f2937">claim values, 30 days)</text>
-<path d="M561.7307692307693 1633.8461538461536 h43.07692307692308 v107.6923076923077 h-36.92307692307693" fill="none" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
-<text x="459.2307692307693" y="1784.6153846153843" font-size="20" text-anchor="middle" fill="#1f2937">8b. 200</text>
-<text x="459.2307692307693" y="1809.2307692307688" font-size="20" text-anchor="middle" fill="#1f2937">verdict: ALLOW</text>
-<text x="459.2307692307693" y="1833.8461538461536" font-size="20" text-anchor="middle" fill="#1f2937">(claims,</text>
-<text x="459.2307692307693" y="1858.461538461538" font-size="20" text-anchor="middle" fill="#1f2937">ownerDid,</text>
-<text x="459.2307692307693" y="1883.0769230769229" font-size="20" text-anchor="middle" fill="#1f2937">policyTerms) or</text>
-<text x="459.2307692307693" y="1907.6923076923074" font-size="20" text-anchor="middle" fill="#1f2937">DENY (reason)</text>
-<line x1="561.7307692307693" y1="1921.5384615384612" x2="359.7307692307692" y2="1921.5384615384612" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
-<line x1="20" y1="1986.153846153846" x2="894" y2="1986.153846153846" stroke="#4f46e5" stroke-width="1.85" stroke-dasharray="2 3"/><rect x="361.46153846153845" y="1966.153846153846" width="191.0769230769231" height="40" rx="20" fill="#4f46e5"/><text x="457" y="1993.8461538461536" font-size="18.461538461538463" font-weight="700" text-anchor="middle" fill="#ffffff">STEPS 8C TO 9</text>
-<text x="459.2307692307693" y="2038.4615384615383" font-size="20" text-anchor="middle" fill="#1f2937">GET</text>
-<text x="459.2307692307693" y="2063.076923076923" font-size="20" text-anchor="middle" fill="#1f2937">/.well-known/jwks.json</text>
-<text x="459.2307692307693" y="2087.6923076923076" font-size="20" text-anchor="middle" fill="#1f2937">(cached 5 min;</text>
-<text x="459.2307692307693" y="2112.3076923076924" font-size="20" text-anchor="middle" fill="#1f2937">again for an</text>
-<text x="459.2307692307693" y="2136.9230769230767" font-size="20" text-anchor="middle" fill="#1f2937">unknown kid)</text>
-<line x1="356.7307692307692" y1="2150.7692307692305" x2="558.7307692307693" y2="2150.7692307692305" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
-<text x="459.2307692307693" y="2199.9999999999995" font-size="20" text-anchor="middle" fill="#1f2937">JWK Set (ES256</text>
-<text x="459.2307692307693" y="2224.6153846153843" font-size="20" text-anchor="middle" fill="#1f2937">public keys)</text>
-<line x1="561.7307692307693" y1="2238.461538461538" x2="359.7307692307692" y2="2238.461538461538" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
-<text x="415.1923076923077" y="2293.8461538461534" font-size="20" fill="#1f2937">8c. check signature</text>
-<text x="415.1923076923077" y="2318.461538461538" font-size="20" fill="#1f2937">(kid), iss, aud, exp,</text>
-<text x="415.1923076923077" y="2343.0769230769224" font-size="20" fill="#1f2937">jti = challengeId,</text>
-<text x="415.1923076923077" y="2367.692307692307" font-size="20" fill="#1f2937">actionId, tier; then</text>
-<text x="415.1923076923077" y="2392.307692307692" font-size="20" fill="#1f2937">read decision</text>
-<path d="M356.7307692307692 2278.461538461538 h43.07692307692308 v132.30769230769232 h-36.92307692307693" fill="none" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
-<text x="254.23076923076923" y="2453.8461538461534" font-size="20" text-anchor="middle" fill="#1f2937">ALLOW: proof</text>
-<text x="254.23076923076923" y="2478.461538461538" font-size="20" text-anchor="middle" fill="#1f2937">token +</text>
-<text x="254.23076923076923" y="2503.0769230769224" font-size="20" text-anchor="middle" fill="#1f2937">expires_in</text>
-<text x="254.23076923076923" y="2527.692307692307" font-size="20" text-anchor="middle" fill="#1f2937">(Tier 0</text>
-<text x="254.23076923076923" y="2552.307692307692" font-size="20" text-anchor="middle" fill="#1f2937">reusable; Tier</text>
-<text x="254.23076923076923" y="2576.923076923076" font-size="20" text-anchor="middle" fill="#1f2937">1 to 4 single</text>
-<text x="254.23076923076923" y="2601.538461538461" font-size="20" text-anchor="middle" fill="#1f2937">use, 2 min)</text>
-<line x1="356.7307692307692" y1="2615.384615384615" x2="154.73076923076923" y2="2615.384615384615" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
-<text x="254.23076923076923" y="2664.615384615384" font-size="20" text-anchor="middle" fill="#1f2937">9. call the</text>
-<text x="254.23076923076923" y="2689.2307692307686" font-size="20" text-anchor="middle" fill="#1f2937">tool again</text>
-<text x="254.23076923076923" y="2713.846153846153" font-size="20" text-anchor="middle" fill="#1f2937">(PROOF-RESPONSE:</text>
-<text x="254.23076923076923" y="2738.4615384615377" font-size="20" text-anchor="middle" fill="#1f2937">x401_version 2,</text>
-<text x="254.23076923076923" y="2763.0769230769224" font-size="20" text-anchor="middle" fill="#1f2937">challenge_id,</text>
-<text x="254.23076923076923" y="2787.6923076923067" font-size="20" text-anchor="middle" fill="#1f2937">proof_token)</text>
-<line x1="151.73076923076923" y1="2801.5384615384605" x2="353.7307692307692" y2="2801.5384615384605" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
-<text x="415.1923076923077" y="2856.9230769230758" font-size="20" fill="#1f2937">check own token (no AVG</text>
-<text x="415.1923076923077" y="2881.5384615384605" font-size="20" fill="#1f2937">call); apply policyTerms</text>
-<text x="415.1923076923077" y="2906.153846153845" font-size="20" fill="#1f2937">and daily limits; run</text>
-<text x="415.1923076923077" y="2930.7692307692296" font-size="20" fill="#1f2937">once per actionId</text>
-<path d="M356.7307692307692 2841.5384615384605 h43.07692307692308 v107.6923076923077 h-36.92307692307693" fill="none" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
-<text x="254.23076923076923" y="3053.8461538461524" font-size="20" text-anchor="middle" fill="#1f2937">refuse, with</text>
-<text x="254.23076923076923" y="3078.461538461537" font-size="20" text-anchor="middle" fill="#1f2937">the reason</text>
-<line x1="356.7307692307692" y1="3092.307692307691" x2="154.73076923076923" y2="3092.307692307691" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
-<path d="M26 3001.53846153846 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3026.153846153845" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3026.153846153845" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[DENY]</text>
-<text x="254.23076923076923" y="3230.769230769229" font-size="20" text-anchor="middle" fill="#1f2937">PROOF_TOKEN_INVALID:</text>
-<text x="254.23076923076923" y="3255.384615384614" font-size="20" text-anchor="middle" fill="#1f2937">ask for a new</text>
-<text x="254.23076923076923" y="3279.999999999998" font-size="20" text-anchor="middle" fill="#1f2937">challenge with</text>
-<text x="254.23076923076923" y="3304.615384615383" font-size="20" text-anchor="middle" fill="#1f2937">the same</text>
-<text x="254.23076923076923" y="3329.2307692307677" font-size="20" text-anchor="middle" fill="#1f2937">actionId</text>
-<line x1="356.7307692307692" y1="3343.0769230769215" x2="154.73076923076923" y2="3343.0769230769215" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
-<path d="M26 3178.4615384615367 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3203.0769230769215" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3203.0769230769215" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[PROOF TOKEN INVALID]</text>
-<text x="459.2307692307693" y="3481.5384615384596" font-size="20" text-anchor="middle" fill="#1f2937">400</text>
-<text x="459.2307692307693" y="3506.1538461538444" font-size="20" text-anchor="middle" fill="#1f2937">CHALLENGE_MISMATCH</text>
-<text x="459.2307692307693" y="3530.7692307692287" font-size="20" text-anchor="middle" fill="#1f2937">/ PROOF_INVALID</text>
-<text x="459.2307692307693" y="3555.3846153846134" font-size="20" text-anchor="middle" fill="#1f2937">(no verdict;</text>
-<text x="459.2307692307693" y="3579.999999999998" font-size="20" text-anchor="middle" fill="#1f2937">challenge stays</text>
-<text x="459.2307692307693" y="3604.6153846153825" font-size="20" text-anchor="middle" fill="#1f2937">open)</text>
-<line x1="561.7307692307693" y1="3618.4615384615363" x2="359.7307692307692" y2="3618.4615384615363" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
-<path d="M26 3429.2307692307672 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3453.846153846152" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3453.846153846152" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[PROOF NOT FOR THIS CHALLENGE OR DOES NOT VERIFY]</text>
-<text x="459.2307692307693" y="3756.9230769230744" font-size="20" text-anchor="middle" fill="#1f2937">503</text>
-<text x="459.2307692307693" y="3781.538461538459" font-size="20" text-anchor="middle" fill="#1f2937">VERIFIER_UNAVAILABLE</text>
-<text x="459.2307692307693" y="3806.1538461538435" font-size="20" text-anchor="middle" fill="#1f2937">+ Retry-After</text>
-<text x="459.2307692307693" y="3830.769230769228" font-size="20" text-anchor="middle" fill="#1f2937">(no verdict;</text>
-<text x="459.2307692307693" y="3855.384615384613" font-size="20" text-anchor="middle" fill="#1f2937">same call</text>
-<text x="459.2307692307693" y="3879.9999999999973" font-size="20" text-anchor="middle" fill="#1f2937">later)</text>
-<line x1="561.7307692307693" y1="3893.846153846151" x2="359.7307692307692" y2="3893.846153846151" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
-<path d="M26 3704.615384615382 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3729.230769230767" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3729.230769230767" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[ZETRIX CHAIN UNREADABLE (FAIL CLOSED)]</text>
-<text x="459.2307692307693" y="4032.307692307689" font-size="20" text-anchor="middle" fill="#1f2937">422</text>
-<text x="459.2307692307693" y="4056.923076923074" font-size="20" text-anchor="middle" fill="#1f2937">PROOF_REQUEST_ALREADY_USED</text>
-<text x="459.2307692307693" y="4081.5384615384583" font-size="20" text-anchor="middle" fill="#1f2937">/ 410</text>
-<text x="459.2307692307693" y="4106.153846153843" font-size="20" text-anchor="middle" fill="#1f2937">PROOF_REQUEST_EXPIRED</text>
-<line x1="561.7307692307693" y1="4119.999999999997" x2="359.7307692307692" y2="4119.999999999997" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
-<path d="M26 3979.999999999997 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="4004.6153846153816" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="4004.6153846153816" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[CHALLENGE ALREADY USED OR EXPIRED]</text>
+<text x="620.1923076923077" y="1556.9230769230767" font-size="20" fill="#1f2937">PolicyVC for Tier 1 to 4</text>
+<path d="M561.7307692307693 1467.6923076923074 h43.07692307692308 v107.6923076923077 h-36.92307692307693" fill="none" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
+<text x="620.1923076923077" y="1624.6153846153843" font-size="20" fill="#1f2937">sign verdict with AVG</text>
+<text x="620.1923076923077" y="1649.2307692307688" font-size="20" fill="#1f2937">key (ES256); use the</text>
+<text x="620.1923076923077" y="1673.8461538461536" font-size="20" fill="#1f2937">challenge up; log (no</text>
+<text x="620.1923076923077" y="1698.461538461538" font-size="20" fill="#1f2937">claim values, 30 days)</text>
+<path d="M561.7307692307693 1609.2307692307688 h43.07692307692308 v107.6923076923077 h-36.92307692307693" fill="none" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
+<text x="459.2307692307693" y="1759.9999999999995" font-size="20" text-anchor="middle" fill="#1f2937">8b. 200</text>
+<text x="459.2307692307693" y="1784.615384615384" font-size="20" text-anchor="middle" fill="#1f2937">verdict: ALLOW</text>
+<text x="459.2307692307693" y="1809.2307692307688" font-size="20" text-anchor="middle" fill="#1f2937">(claims,</text>
+<text x="459.2307692307693" y="1833.8461538461534" font-size="20" text-anchor="middle" fill="#1f2937">ownerDid,</text>
+<text x="459.2307692307693" y="1858.461538461538" font-size="20" text-anchor="middle" fill="#1f2937">policyTerms) or</text>
+<text x="459.2307692307693" y="1883.0769230769226" font-size="20" text-anchor="middle" fill="#1f2937">DENY (reason)</text>
+<line x1="561.7307692307693" y1="1896.9230769230765" x2="359.7307692307692" y2="1896.9230769230765" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
+<line x1="20" y1="1961.5384615384612" x2="894" y2="1961.5384615384612" stroke="#4f46e5" stroke-width="1.85" stroke-dasharray="2 3"/><rect x="361.46153846153845" y="1941.5384615384612" width="191.0769230769231" height="40" rx="20" fill="#4f46e5"/><text x="457" y="1969.2307692307688" font-size="18.461538461538463" font-weight="700" text-anchor="middle" fill="#ffffff">STEPS 8C TO 9</text>
+<text x="459.2307692307693" y="2013.8461538461536" font-size="20" text-anchor="middle" fill="#1f2937">GET</text>
+<text x="459.2307692307693" y="2038.461538461538" font-size="20" text-anchor="middle" fill="#1f2937">/.well-known/jwks.json</text>
+<text x="459.2307692307693" y="2063.076923076923" font-size="20" text-anchor="middle" fill="#1f2937">(cached 5 min;</text>
+<text x="459.2307692307693" y="2087.6923076923076" font-size="20" text-anchor="middle" fill="#1f2937">again for an</text>
+<text x="459.2307692307693" y="2112.307692307692" font-size="20" text-anchor="middle" fill="#1f2937">unknown kid)</text>
+<line x1="356.7307692307692" y1="2126.1538461538457" x2="558.7307692307693" y2="2126.1538461538457" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
+<text x="459.2307692307693" y="2175.384615384615" font-size="20" text-anchor="middle" fill="#1f2937">JWK Set (ES256</text>
+<text x="459.2307692307693" y="2199.9999999999995" font-size="20" text-anchor="middle" fill="#1f2937">public keys)</text>
+<line x1="561.7307692307693" y1="2213.8461538461534" x2="359.7307692307692" y2="2213.8461538461534" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
+<text x="415.1923076923077" y="2269.2307692307686" font-size="20" fill="#1f2937">8c. check signature</text>
+<text x="415.1923076923077" y="2293.8461538461534" font-size="20" fill="#1f2937">(kid), iss, aud, exp,</text>
+<text x="415.1923076923077" y="2318.4615384615377" font-size="20" fill="#1f2937">jti = challengeId,</text>
+<text x="415.1923076923077" y="2343.0769230769224" font-size="20" fill="#1f2937">actionId, tier; then</text>
+<text x="415.1923076923077" y="2367.692307692307" font-size="20" fill="#1f2937">read decision</text>
+<path d="M356.7307692307692 2253.8461538461534 h43.07692307692308 v132.30769230769232 h-36.92307692307693" fill="none" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
+<text x="254.23076923076923" y="2429.2307692307686" font-size="20" text-anchor="middle" fill="#1f2937">ALLOW: proof</text>
+<text x="254.23076923076923" y="2453.8461538461534" font-size="20" text-anchor="middle" fill="#1f2937">token + expiry</text>
+<text x="254.23076923076923" y="2478.4615384615377" font-size="20" text-anchor="middle" fill="#1f2937">(Tier 0</text>
+<text x="254.23076923076923" y="2503.0769230769224" font-size="20" text-anchor="middle" fill="#1f2937">reusable; Tier</text>
+<text x="254.23076923076923" y="2527.692307692307" font-size="20" text-anchor="middle" fill="#1f2937">1 to 4 single</text>
+<text x="254.23076923076923" y="2552.3076923076915" font-size="20" text-anchor="middle" fill="#1f2937">use, 2 min)</text>
+<line x1="356.7307692307692" y1="2566.1538461538453" x2="154.73076923076923" y2="2566.1538461538453" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
+<text x="254.23076923076923" y="2615.3846153846143" font-size="20" text-anchor="middle" fill="#1f2937">9. call the</text>
+<text x="254.23076923076923" y="2639.999999999999" font-size="20" text-anchor="middle" fill="#1f2937">tool again:</text>
+<text x="254.23076923076923" y="2664.6153846153834" font-size="20" text-anchor="middle" fill="#1f2937">PROOF-RESPONSE</text>
+<text x="254.23076923076923" y="2689.230769230768" font-size="20" text-anchor="middle" fill="#1f2937">{x401Version:</text>
+<text x="254.23076923076923" y="2713.846153846153" font-size="20" text-anchor="middle" fill="#1f2937">2, challengeId,</text>
+<text x="254.23076923076923" y="2738.461538461537" font-size="20" text-anchor="middle" fill="#1f2937">proofToken} +</text>
+<text x="254.23076923076923" y="2763.076923076922" font-size="20" text-anchor="middle" fill="#1f2937">X401-ACTION-ID</text>
+<line x1="151.73076923076923" y1="2776.9230769230758" x2="353.7307692307692" y2="2776.9230769230758" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
+<text x="415.1923076923077" y="2832.307692307691" font-size="20" fill="#1f2937">check own token (no AVG</text>
+<text x="415.1923076923077" y="2856.9230769230758" font-size="20" fill="#1f2937">call); apply policyTerms</text>
+<text x="415.1923076923077" y="2881.53846153846" font-size="20" fill="#1f2937">and daily limits; run</text>
+<text x="415.1923076923077" y="2906.153846153845" font-size="20" fill="#1f2937">once per actionId</text>
+<path d="M356.7307692307692 2816.9230769230758 h43.07692307692308 v107.6923076923077 h-36.92307692307693" fill="none" stroke="#1f2937" stroke-width="2.15" marker-end="url(#ah)"/>
+<text x="254.23076923076923" y="3029.2307692307677" font-size="20" text-anchor="middle" fill="#1f2937">refuse, with</text>
+<text x="254.23076923076923" y="3053.8461538461524" font-size="20" text-anchor="middle" fill="#1f2937">the reason</text>
+<line x1="356.7307692307692" y1="3067.6923076923063" x2="154.73076923076923" y2="3067.6923076923063" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
+<path d="M26 2976.9230769230753 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3001.53846153846" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3001.53846153846" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[DENY]</text>
+<text x="254.23076923076923" y="3206.1538461538444" font-size="20" text-anchor="middle" fill="#1f2937">PROOF_TOKEN_INVALID:</text>
+<text x="254.23076923076923" y="3230.769230769229" font-size="20" text-anchor="middle" fill="#1f2937">ask for a new</text>
+<text x="254.23076923076923" y="3255.3846153846134" font-size="20" text-anchor="middle" fill="#1f2937">challenge with</text>
+<text x="254.23076923076923" y="3279.999999999998" font-size="20" text-anchor="middle" fill="#1f2937">the same</text>
+<text x="254.23076923076923" y="3304.615384615383" font-size="20" text-anchor="middle" fill="#1f2937">actionId</text>
+<line x1="356.7307692307692" y1="3318.4615384615367" x2="154.73076923076923" y2="3318.4615384615367" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
+<path d="M26 3153.846153846152 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3178.4615384615367" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3178.4615384615367" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[PROOF TOKEN INVALID]</text>
+<text x="459.2307692307693" y="3456.923076923075" font-size="20" text-anchor="middle" fill="#1f2937">400</text>
+<text x="459.2307692307693" y="3481.5384615384596" font-size="20" text-anchor="middle" fill="#1f2937">CHALLENGE_MISMATCH</text>
+<text x="459.2307692307693" y="3506.153846153844" font-size="20" text-anchor="middle" fill="#1f2937">/ PROOF_INVALID</text>
+<text x="459.2307692307693" y="3530.7692307692287" font-size="20" text-anchor="middle" fill="#1f2937">(no verdict;</text>
+<text x="459.2307692307693" y="3555.3846153846134" font-size="20" text-anchor="middle" fill="#1f2937">challenge stays</text>
+<text x="459.2307692307693" y="3579.9999999999977" font-size="20" text-anchor="middle" fill="#1f2937">open)</text>
+<line x1="561.7307692307693" y1="3593.8461538461515" x2="359.7307692307692" y2="3593.8461538461515" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
+<path d="M26 3404.6153846153825 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3429.2307692307672" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3429.2307692307672" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[PROOF NOT FOR THIS CHALLENGE OR DOES NOT VERIFY]</text>
+<text x="459.2307692307693" y="3732.3076923076896" font-size="20" text-anchor="middle" fill="#1f2937">503</text>
+<text x="459.2307692307693" y="3756.9230769230744" font-size="20" text-anchor="middle" fill="#1f2937">VERIFIER_UNAVAILABLE</text>
+<text x="459.2307692307693" y="3781.5384615384587" font-size="20" text-anchor="middle" fill="#1f2937">+ Retry-After</text>
+<text x="459.2307692307693" y="3806.1538461538435" font-size="20" text-anchor="middle" fill="#1f2937">(no verdict;</text>
+<text x="459.2307692307693" y="3830.769230769228" font-size="20" text-anchor="middle" fill="#1f2937">same call</text>
+<text x="459.2307692307693" y="3855.3846153846125" font-size="20" text-anchor="middle" fill="#1f2937">later)</text>
+<line x1="561.7307692307693" y1="3869.2307692307663" x2="359.7307692307692" y2="3869.2307692307663" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
+<path d="M26 3679.9999999999973 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3704.615384615382" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3704.615384615382" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[ZETRIX CHAIN UNREADABLE (FAIL CLOSED)]</text>
+<text x="459.2307692307693" y="4007.6923076923044" font-size="20" text-anchor="middle" fill="#1f2937">422</text>
+<text x="459.2307692307693" y="4032.307692307689" font-size="20" text-anchor="middle" fill="#1f2937">PROOF_REQUEST_ALREADY_USED</text>
+<text x="459.2307692307693" y="4056.9230769230735" font-size="20" text-anchor="middle" fill="#1f2937">/ 410</text>
+<text x="459.2307692307693" y="4081.5384615384583" font-size="20" text-anchor="middle" fill="#1f2937">PROOF_REQUEST_EXPIRED</text>
+<line x1="561.7307692307693" y1="4095.384615384612" x2="359.7307692307692" y2="4095.384615384612" stroke="#1f2937" stroke-width="2.15" stroke-dasharray="9.230769230769232 6.153846153846154" marker-end="url(#ah)"/>
+<path d="M26 3955.384615384612 h67.6923076923077 v21.53846153846154 l-12.307692307692308 12.307692307692308 h-55.38461538461539 z" fill="#94a3b8"/><text x="38.30769230769231" y="3979.999999999997" font-size="18.461538461538463" font-weight="700" fill="#ffffff">alt</text><text x="109.07692307692308" y="3979.999999999997" font-size="18.461538461538463" font-weight="700" fill="#1f2937">[CHALLENGE ALREADY USED OR EXPIRED]</text>
 <text x="61.53846153846154" y="67.6923076923077" font-size="27.692307692307693" font-weight="700" fill="#1f2937">AVG-03 Verify Through AVG and Check the Verdict</text>
 <rect x="61.53846153846153" y="116.92307692307693" width="180.3846153846154" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="151.73076923076923" y="166.15384615384616" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Calling Agent</text><rect x="272.11538461538464" y="116.92307692307693" width="169.23076923076923" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="356.7307692307692" y="153.84615384615387" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Service</text><text x="356.7307692307692" y="178.46153846153848" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Backend</text><rect x="477.11538461538464" y="116.92307692307693" width="169.23076923076923" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="561.7307692307693" y="166.15384615384616" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">AVG</text><rect x="681.5" y="116.92307692307693" width="170.46153846153848" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="766.7307692307693" y="166.15384615384616" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Zetrix Chain</text>
-<rect x="61.53846153846153" y="4212.30769230769" width="180.3846153846154" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="151.73076923076923" y="4261.538461538459" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Calling Agent</text><rect x="272.11538461538464" y="4212.30769230769" width="169.23076923076923" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="356.7307692307692" y="4249.230769230767" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Service</text><text x="356.7307692307692" y="4273.8461538461515" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Backend</text><rect x="477.11538461538464" y="4212.30769230769" width="169.23076923076923" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="561.7307692307693" y="4261.538461538459" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">AVG</text><rect x="681.5" y="4212.30769230769" width="170.46153846153848" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="766.7307692307693" y="4261.538461538459" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Zetrix Chain</text>
+<rect x="61.53846153846153" y="4187.692307692304" width="180.3846153846154" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="151.73076923076923" y="4236.9230769230735" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Calling Agent</text><rect x="272.11538461538464" y="4187.692307692304" width="169.23076923076923" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="356.7307692307692" y="4224.615384615381" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Service</text><text x="356.7307692307692" y="4249.230769230766" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Backend</text><rect x="477.11538461538464" y="4187.692307692304" width="169.23076923076923" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="561.7307692307693" y="4236.9230769230735" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">AVG</text><rect x="681.5" y="4187.692307692304" width="170.46153846153848" height="83.07692307692308" rx="9.230769230769232" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.15"/><text x="766.7307692307693" y="4236.9230769230735" font-size="20" font-weight="600" text-anchor="middle" fill="#1f2937">Zetrix Chain</text>
 </svg>

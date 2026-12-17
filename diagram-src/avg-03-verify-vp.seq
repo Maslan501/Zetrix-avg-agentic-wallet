@@ -6,22 +6,22 @@ participant Service_Backend
 participant AVG
 participant Zetrix_Chain
 ==STEPS 7 TO 8B==
-Calling_Agent->Service_Backend:7. presentation, proof, holderPublicKey (to the proof endpoint)
+Calling_Agent->Service_Backend:7. presentation, proof, holderPublicKey, challengeId (to proofEndpoint)
 Service_Backend->AVG:8. POST /v1/verify (API key; challengeId + what the agent sent)
 AVG->AVG:limits, API key, service status, chain, rate limit (60/min, apart), signing key, body, challenge (exists, not expired, not used)
 AVG->AVG:(1) proof of key possession: hash of stored challenge, EdDSA signature, holder key
 AVG->Zetrix_Chain:8a. read issuer keys, VC status, credential templates, trust contract
 Zetrix_Chain-->AVG:keys, status, templates
 AVG->AVG:(2) Agent Cert: issued to the key holder, trusted issuer, in date, proofs, not revoked (3) level + ID issuer accepted, claims shared
-AVG->AVG:(4) same ownerDid on every credential (5) Identity VC if asked (6) age check if asked (7) PolicyVC for Tier 1 to 4
+AVG->AVG:(4) same ownerDid on every credential (5) Identity VC if asked (6) PolicyVC for Tier 1 to 4
 AVG->AVG:sign verdict with AVG key (ES256); use the challenge up; log (no claim values, 30 days)
 AVG-->Service_Backend:8b. 200 verdict: ALLOW (claims, ownerDid, policyTerms) or DENY (reason)
 ==STEPS 8C TO 9==
 Service_Backend->AVG:GET /.well-known/jwks.json (cached 5 min; again for an unknown kid)
 AVG-->Service_Backend:JWK Set (ES256 public keys)
 Service_Backend->Service_Backend:8c. check signature (kid), iss, aud, exp, jti = challengeId, actionId, tier; then read decision
-Service_Backend-->Calling_Agent:ALLOW: proof token + expires_in (Tier 0 reusable; Tier 1 to 4 single use, 2 min)
-Calling_Agent->Service_Backend:9. call the tool again (PROOF-RESPONSE: x401_version 2, challenge_id, proof_token)
+Service_Backend-->Calling_Agent:ALLOW: proof token + expiry (Tier 0 reusable; Tier 1 to 4 single use, 2 min)
+Calling_Agent->Service_Backend:9. call the tool again: PROOF-RESPONSE {x401Version: 2, challengeId, proofToken} + X401-ACTION-ID
 Service_Backend->Service_Backend:check own token (no AVG call); apply policyTerms and daily limits; run once per actionId
 alt DENY
 Service_Backend-->Calling_Agent:refuse, with the reason

@@ -1,6 +1,6 @@
 # End-to-End Flow
 
-Phase 1.5 end to end: the owner gets a Verified Agent Cert and Identity VC, a service is onboarded with its tool tiers and Zetrix sign-off, the service checks the agent with AVG behind the scenes when the agent calls it, and the agent uses the service's tools within the owner's tool permissions.
+Phase 1.5 end to end: the owner gets a Verified Agent Cert and Identity VC, a service is onboarded with its tool tiers and Zetrix Super Admin sign-off, the service checks the agent with AVG behind the scenes when the agent calls it, and the agent uses the service's tools within the owner's tool permissions.
 
 <figure><img src="../.gitbook/assets/prd154-end-to-end.png" alt="Phase 1.5 end-to-end flow"><figcaption><p>Phase 1.5 end-to-end flow: a verified agent uses a service</p></figcaption></figure>
 

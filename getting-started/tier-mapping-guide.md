@@ -1,6 +1,6 @@
 # Tier Mapping Guide
 
-Every tool a service lists in the Zetrix Registry gets a risk tier. The tier decides which credentials and claims an agent must show, and how much the owner is involved. This guide helps you pick the right tier for each tool. The registry controller and Zetrix check the tiers at approval and sign-off.
+Every tool a service lists in the Zetrix Registry gets a risk tier. The tier decides which credentials and claims an agent must show, and how much the owner is involved. This guide helps you pick the right tier for each tool. The registry controller checks the tiers at approval, and Zetrix checks them again at the Zetrix Super Admin sign-off.
 
 The tier follows what the action does to the owner's account, whatever the service type or industry.
 
@@ -39,7 +39,7 @@ A tool that can do more than one thing takes the tier of the riskiest thing it c
 | Tier 0 | Basic or Verified, as the service sets | None (no personal data) | Enabled only |
 | Tier 1 | Verified | Often none, or agent name only | Enabled; consent for extra claims |
 | Tier 2 | Verified | Maybe owner name to match the account | Same as Tier 1 |
-| Tier 3 | Verified | Document number to link the agent to the customer; age check for age-limited goods | Starts not enabled. Once enabled, the agent acts on its own within the owner settings (e.g. amount and daily limits). |
+| Tier 3 | Verified | Document number to link the agent to the customer; age check (not available yet) for age-limited goods | Starts not enabled. Once enabled, the agent acts on its own within the owner settings (e.g. amount and daily limits). |
 | Tier 4 | Verified | As Tier 3, often a stricter ID issuer (e.g. MyDigital ID only) | Starts not enabled. Once enabled, the owner says yes on every call, within the owner settings, with a fresh challenge bound to the call amount and destination where the tool has them. |
 | Recovery | Not for agents | None | The owner uses the service's own app or portal. |
 
