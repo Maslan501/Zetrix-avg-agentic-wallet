@@ -11,7 +11,7 @@
 * [API Specification](api-specification/README.md)
   * [Authentication](api-specification/authentication.md)
   * [Standard Response Format](api-specification/standard-response-format.md)
-  * [Signed Verification Result](api-specification/signed-verification-result.md)
+  * [Signed Verdict](api-specification/signed-verification-result.md)
   * [Result and Error Codes](api-specification/result-and-error-codes.md)
   * ```yaml
     type: builtin:openapi

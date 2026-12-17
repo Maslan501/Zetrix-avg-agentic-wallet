@@ -85,3 +85,16 @@ Mapping between the onboarding labels and the claim keys used in the API.
 | date of birth | `dob` | — | Yes | Extra, personal |
 | country of origin | `countryOfOrigin` | — | Yes | Extra, personal |
 | owner phone number | `ownerPhoneNumber` | — | Yes | Extra, personal |
+
+***
+
+## Other Credentials AVG Checks
+
+From Tier 1, a challenge can also ask for these credentials. AVG accepts each only from the issuer of its configured template.
+
+| Credential | When asked | What AVG checks |
+| --- | --- | --- |
+| Identity VC (`nationalIdVc` or `passportVc`) | Tiers whose rules need an identity check | Issued with the Verified Agent Cert: its `id` matches the Agent Cert's (agent name + ID type, for example `alpha-bot:PASSPORT`). Shows the same `ownerDid`. Always shows `ownerIdType`. ID type and issuing country within what the tier accepts. Trusted issuer, in date, not revoked. |
+| PolicyVC | Every Tier 1 to 4 challenge | Exactly one, of the PolicyVC template set up in AVG. Shows the mandatory `ownerDid`, `serviceDid`, `templateId` and `serviceVersion`, and nothing the template does not define. `serviceDid` is the calling service. Issued to the agent with the Agent Cert's `ownerDid`. Trusted issuer, has an expiry and is in date, not revoked. Holds the terms of the challenge's tier (attribute `tier<N>`: a list of tools). |
+
+The verdict returns the Identity VC claims under `nationalIdVc` or `passportVc`, and the PolicyVC terms as `policyTerms`. AVG does not check a call against the terms: the service applies them.

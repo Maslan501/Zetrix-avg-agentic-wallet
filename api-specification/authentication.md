@@ -1,38 +1,54 @@
 # Authentication
 
-AVG uses two credentials per service, both created when the service is approved in the Zetrix Registry Admin and shown **once** to the approver.
+Only the service backend calls AVG. Two things protect the flow:
 
-| Credential | Purpose | Storage at AVG |
+| What | Who holds it | Used for |
 | --- | --- | --- |
-| API key | Identifies and authenticates the service when it calls AVG. | Hash only. |
-| HMAC signing secret | AVG signs each verification result with it; the service uses it to check the result. | Encrypted at rest; the encryption key is kept in the Zetrix key store / HSM. |
+| AVG API key | The service backend (hosted AVG) | Authenticates the service's calls to `POST /v1/challenge`, `POST /v1/verify` and `GET /v1/logs`. |
+| Verdict signing key | AVG only. The public keys are published at `GET /.well-known/jwks.json`. | AVG signs every verdict (ES256). The service checks the verdict with the public key. |
 
-Neither value is ever written to logs or shown again. After the approval dialog closes, the portal shows only the key prefix and last 4 characters.
+There is **no shared signing secret** and no HMAC in this flow. The agent does not authenticate to AVG at all: it proves it holds its key by signing the challenge, and the service passes that proof to AVG.
 
 ***
 
 ## API Key Authentication
 
-The service's calls to AVG (**Proof Requests** and **Logs**) carry the API key of an **Active** service as a bearer token.
+The service's calls to a hosted AVG carry the API key of an **Active** service as a bearer token.
 
 **Request Headers**
 
 | Header | Type | Description |
 | --- | --- | --- |
-| `Authorization` | String | `Bearer <API key>` |
+| `Authorization` | String | `Bearer <API key>`. The word `Bearer` is not case sensitive. |
 | `Content-Type` | String | Always `application/json` |
 
 ```
 Authorization: Bearer YOUR_AVG_API_KEY
 ```
 
+Keep the key on your backend only: never in an agent, a browser, a log or a repository.
+
+**Calls that need the key**
+
+| Call | API key |
+| --- | --- |
+| `POST /v1/challenge` | Required (hosted AVG) |
+| `POST /v1/verify` | Required (hosted AVG) |
+| `GET /v1/logs` | Required (hosted AVG only) |
+| `GET /health` | Open |
+| `GET /.well-known/jwks.json` | Open |
+
 **Error Responses**
 
 | Status | Code | Description |
 | --- | --- | --- |
-| 401 | INVALID\_API\_KEY | Key missing, unknown, revoked or expired. |
-| 403 | SERVICE\_SUSPENDED | Service is Suspended or Delisted. |
-| 429 | RATE\_LIMITED | More than the service's limit (default 60 proof requests per minute). `Retry-After` header returned. A wrong key does not use up the allowance. |
+| 401 | INVALID\_API\_KEY | Key missing, unknown, revoked or expired, or the service was delisted (delisting revokes all its keys). Do not retry with the same key. |
+| 403 | SERVICE\_SUSPENDED | The service is Suspended. |
+| 429 | RATE\_LIMITED | Over the per-service or per-address limit. `Retry-After` header returned. A wrong key does not use up the service's allowance. |
+
+{% hint style="info" %}
+A **Local AVG** runs inside the service's own network and has **no API key**: no `401` and no `403`. It must not be reachable from the internet.
+{% endhint %}
 
 ***
 
@@ -40,8 +56,9 @@ Authorization: Bearer YOUR_AVG_API_KEY
 
 | Rule | Detail |
 | --- | --- |
+| Shown once | The key is shown once, when the service is approved or the key is rotated. AVG keeps only a hash. |
 | Maximum keys | At most 2 keys work at the same time. |
-| Rotate | Creates a new key (shown once) and sets the old key to `Expiring`. The expiring key keeps working for 24 hours, then is revoked automatically. |
+| Rotate | Creates a new key and sets the old key to `Expiring`. The expiring key keeps working for 24 hours, then is revoked automatically. |
 | Revoke | Stops the key at once. AVG rejects it within 60 seconds. Reason mandatory. |
 | Last key | Revoking the only active key is allowed, but the service stops working until a new key is created. |
 | Status values | `Active`, `Expiring`, `Revoked` |
@@ -50,24 +67,34 @@ Key rotation and revocation are done in the Zetrix Registry Admin by a Checker, 
 
 ***
 
-## Signing Secret Lifecycle
+## Verdict Keys
+
+AVG signs every verdict with its own private key. The public keys are a JWK Set at `GET /.well-known/jwks.json` (open, no API key).
 
 | Rule | Detail |
 | --- | --- |
-| One secret per service | AVG signs every result for the service with it. |
-| Rotate | Creates a new secret (shown once). AVG signs with the new secret; the old one stays valid for 24 hours. |
-| Revoke | Stops the secret at once. |
+| Algorithm | ES256 (ECDSA P-256). One public key per entry. |
+| Finding the key | The verdict header names its key by `kid` (the RFC 7638 thumbprint of the key). |
+| Caching | Cache the set for the time in `Cache-Control` (5 minutes). Fetch it again when a verdict names a `kid` you do not have. |
+| Rotation | After a key change the retired public key stays in the set for **24 hours**, so a verdict signed just before the change can still be checked. |
+| Private key | Never leaves AVG. |
+| Not enabled | `404 NOT_FOUND` while this AVG has no verdict signing key set. |
 
-{% hint style="info" %}
-During the 24-hour rotation overlap, check a result with the new secret first, then with the old one.
-{% endhint %}
+See [Signed Verdict](signed-verification-result.md) for how to check a verdict.
 
 ***
 
-## Agent Authentication
+## Agent Proof of Key Possession
 
-The calling agent does not use an API key. The **Agent Endpoints** are open endpoints with a separate limit of 120 requests a minute per client address. The agent proves itself through the VP it submits:
+The agent signs a hash of the challenge with the key of its DID and sends the proof to the service, which passes it to AVG in `POST /v1/verify`. AVG checks this **first**:
 
-* The VP is bound to the request: holder signature over the nonce, and the audience.
-* The proof request must exist, be unexpired and unused.
-* Cancelling a request needs the `state` value from the request definition, so a stranger who learns a request id cannot cancel it.
+* `proof` is a compact JWS (EdDSA) whose payload is `{"challenge": "<hash>", "holder": "<agent DID>"}`.
+* `<hash>` is the SHA-256 (hex) of the RFC 8785 (JCS) canonical JSON of the challenge **exactly as** `POST /v1/challenge` returned it.
+* AVG hashes its own stored copy and compares. A changed or different challenge gives `400 CHALLENGE_MISMATCH`; the challenge stays open.
+* `holderPublicKey` must be the key of the presentation holder.
+
+***
+
+## Legacy Flow Only
+
+The HMAC **signing secret** issued at approval is used only by the deprecated legacy flow (off by default). Services on the current flow do not need it.

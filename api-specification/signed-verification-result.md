@@ -1,132 +1,128 @@
-# Signed Verification Result
+# Signed Verdict
 
-Every verification produces one signed result. The service receives it **two ways**: the agent forwards it in the `PROOF-RESPONSE` header (step 8b), and AVG posts it to the service's callback URL (step 8c). Both deliveries are fixed for every service.
+Every `POST /v1/verify` that reaches a decision answers with a **verdict signed with AVG's own key**: ALLOW or DENY. The service gets it in the same call. There is no HMAC result and no shared signing secret: the signed verdict is the only answer to trust.
 
-## **What AVG Signs**
-
-AVG signs a JSON text, the **payload**, and sends it with a timestamp and a signature.
+## **Response of `POST /v1/verify`**
 
 ```json
 {
-    "presentationId": "7f3c2a10-5b8e-4d1a-9c46-0e2b7a1d9f33",
-    "status": "VERIFIED",
-    "verified": true,
-    "verifiedClaims": {
-        "verifiedAgentCert": {
-            "agentName": "Example Agent",
-            "ownerVerified": true,
-            "evidenceProvider": "mydigitalid"
-        }
-    },
-    "credentialLevel": "verified",
-    "serviceId": "svc_example"
+    "decision": "ALLOW",
+    "reason": "VERIFIED",
+    "challengeId": "7f3c2a10-5b8e-4d1a-9c46-0e2b7a1d9f33",
+    "verdict": "eyJhbGciOiJFUzI1NiIsInR5cCI6ImF2Zy12ZXJkaWN0K2p3dCIsImtpZCI6Ii4uLiJ9.eyJ...In0.c2ln..."
 }
 ```
 
 | Type | Params | Description |
 | --- | --- | --- |
-| string | `presentationId` | The proof request id. Use it to match and de-duplicate. |
-| string | `status` | `VERIFIED` or `REJECTED`. |
-| boolean | `verified` | `true` only when every check passed. A `true` result proves identity only; it does not authorise any action. |
-| object | `verifiedClaims` | The disclosed claims that were asked for, under the root of the credential presented (`verifiedAgentCert` or `basicAgentCert`). Empty when `verified` is `false`. A Basic result never holds `ownerVerified`. |
-| string | `credentialLevel` | `basic` or `verified`. Present when `verified` is `true`. |
-| string | `reasonCode` | Why the check failed. See [Result and Error Codes](result-and-error-codes.md). |
-| string | `serviceId` | The service the result is for. |
+| string | `decision` | `ALLOW` or `DENY`. Repeats the verdict; **rely on the signed verdict**, not on this field. |
+| string | `reason` | `VERIFIED` for an ALLOW, else the reason code. Repeats the verdict. |
+| string | `challengeId` | The challenge this verdict is for. |
+| string | `verdict` | The signed verdict: a compact JWS (`header.payload.signature`). |
 
-## **Signature**
-
-```
-signature = base64( HMAC-SHA256( key     = your signing secret,
-                                 message = timestamp + "." + payload ) )
-```
-
-* `payload` is the exact text AVG sent. Never parse and re-serialise it before checking.
-* `timestamp` is the ISO 8601 instant AVG sent, used as it is.
+The JWS header is `{"alg": "ES256", "typ": "avg-verdict+jwt", "kid": "<key id>"}`. The signature is the 64 bytes `r || s` (RFC 7518), so most JOSE libraries check it as it is.
 
 ***
 
-## Delivery by Header (8b)
-
-The agent forwards the result to the service in a request header.
-
-**Request Headers**
-
-| Header | Type | Description |
-| --- | --- | --- |
-| `PROOF-RESPONSE` | String | base64url of `{"payload": "...", "signature": "...", "timestamp": "..."}` |
-
-The agent cannot change the result: any change breaks the signature.
-
-***
-
-## Delivery by Callback (8c)
-
-Right after every check, AVG posts the same result to the service's registered HTTPS callback URL. The endpoint is documented on the webhook page under this section.
-
-**Request Headers**
-
-| Header | Type | Description |
-| --- | --- | --- |
-| `X-Callback-Signature` | String | base64 HMAC-SHA256 of `timestamp + "." + signed_result` |
-| `X-Callback-Timestamp` | String | ISO 8601 instant, used as it is. |
-
-**Request Body:** *(JSON)*
+## **Verdict Payload**
 
 ```json
 {
-    "presentation_id": "7f3c2a10-5b8e-4d1a-9c46-0e2b7a1d9f33",
-    "signed_result": "{\"presentationId\":\"7f3c2a10-5b8e-4d1a-9c46-0e2b7a1d9f33\",\"status\":\"VERIFIED\",\"verified\":true}"
+    "iss": "https://avg.zetrix.com",
+    "aud": "svc_6a1d0c5e-2b7f-4f0e-9d3a-5e8c1b7a4f20",
+    "jti": "7f3c2a10-5b8e-4d1a-9c46-0e2b7a1d9f33",
+    "iat": 1796889600,
+    "exp": 1796889900,
+    "decision": "ALLOW",
+    "reason": "VERIFIED",
+    "challengeId": "7f3c2a10-5b8e-4d1a-9c46-0e2b7a1d9f33",
+    "actionId": "0b6b3b3a-5b8a-4f0e-9c52-0c1c4f2f7d11",
+    "tier": 1,
+    "serviceDid": "did:zid:1111...1111",
+    "credentialLevel": "verified",
+    "claims": {
+        "verifiedAgentCert": {
+            "agentName": "alpha-bot",
+            "ownerVerified": "true",
+            "evidenceProvider": "mydigitalid",
+            "evidenceAssuranceLevel": "HIGH",
+            "evidenceDate": "2026-11-01T09:00:00Z"
+        }
+    },
+    "agentDid": "did:zid:4444...4444",
+    "ownerDid": "did:zid:5555...5555",
+    "idIssuer": "mydigitalid",
+    "policyTerms": "[{\"tool\":\"GetBalance\",\"endpoint\":\"/v1/balance\",\"enable\":true,\"policy\":{\"tradeAmountMax\":500}}]",
+    "serviceVersion": "1.2.0",
+    "results": [
+        { "type": "agentCert", "status": "VALID" },
+        { "type": "policyVc", "status": "VALID" }
+    ]
 }
 ```
 
-**Expected Response:** any `2xx` within **5 seconds**.
+| Type | Params | Description |
+| --- | --- | --- |
+| string | `iss` | AVG's address. Compare it with the address you call. |
+| string | `aud` | Who the verdict is for. Hosted AVG: your service id (`svc_...`, shown when the service is approved). Local AVG: the service name in its config. |
+| string | `jti` | The challenge id. Use each verdict once. |
+| integer | `iat` / `exp` | When the verdict was made and when it stops being valid (seconds since 1970, UTC). Good for 5 minutes by default. Never accept it after `exp`. |
+| string | `decision` | `ALLOW` or `DENY`. |
+| string | `reason` | `VERIFIED` for an ALLOW, else the reason code. See [Result and Error Codes](result-and-error-codes.md). |
+| string | `challengeId` | Equal to `jti`. Must be the challenge you created for this call. |
+| string | `actionId` | The action of the challenge (Tier 1 to 4), else `null`. Must be the one of this call. |
+| integer | `tier` | 0 to 4. Must be this call's tier. |
+| string | `serviceDid` | The did:zid of the service, as in the challenge. |
+| string | `credentialLevel` | ALLOW only. `basic` or `verified`: which Agent Cert was shown. |
+| object | `claims` | ALLOW only. The shared claims, grouped by credential: `verifiedAgentCert`, `basicAgentCert`, `nationalIdVc` or `passportVc`. Values are strings. A proven age check shows as `ageOver<N>: true` in the Identity VC. |
+| string | `agentDid` | ALLOW only. The agent's DID (the holder of the key that signed the proof). |
+| string | `ownerDid` | ALLOW only. The owner's DID. Always there for a Verified cert; a Basic cert has none. |
+| string | `idIssuer` | ALLOW only, Verified cert. The ID issuer (`evidenceProvider`), for example `mydigitalid`. |
+| string | `policyTerms` | ALLOW only, Request 2 (Tier 1 to 4). The tier's terms exactly as the PolicyVC holds them: JSON text, a list of tools with `tool`, `endpoint`, `enable` and the owner's `policy` values. **AVG does not check the call against them: your service applies them.** |
+| string | `serviceVersion` | ALLOW only, Request 2. The service version the owner's settings were built from. |
+| array of string | `missingClaims` | DENY `MISSING_CLAIMS` only. What was not shown: claims, `ownerDid`, or `ageOver<N>`. |
+| array of object | `results` | One entry per credential the challenge lists, in order: `VALID`, `INVALID` (with the reason) or `NOT_CHECKED` (the check stopped before it). Never holds a claim value or a credential id. |
 
-**Retry Policy**
-
-| Attempt | When |
-| --- | --- |
-| 1 | Immediately after the check |
-| 2 | 5 seconds later |
-| 3 | 30 seconds later |
-| 4 | 2 minutes later |
-| — | Then the delivery is logged as `CALLBACK_FAILED`. The check is not repeated, and the agent still has the result. |
+A DENY never carries claims, owner or agent details, or PolicyVC terms.
 
 ***
 
-## **Service-Side Check**
+## **How to Check the Verdict**
+
+| Step | Check | On failure |
+| --- | --- | --- |
+| 1 | Take the `kid` from the JWS header and find that key in the set at `GET /.well-known/jwks.json`. Fetch the set again if the `kid` is unknown. | Refuse the call. |
+| 2 | Check the ES256 signature. | Refuse the call. |
+| 3 | `iss` is AVG's address; `aud` is your service id (or the Local AVG's service name). | Refuse the call. |
+| 4 | `exp` has not passed. | Refuse the call. |
+| 5 | `jti` and `challengeId` are the challenge you created for this call, used once. | Refuse the call. |
+| 6 | `actionId` and `tier` are this call's. | Refuse the call. |
+| 7 | Only then read `decision`. On ALLOW, apply `policyTerms` (Tier 1 to 4) to the call. | Refuse with the `reason`. |
 
 ```javascript
-const crypto = require("crypto");
+const { createRemoteJWKSet, jwtVerify } = require("jose");
 
-// header: value of PROOF-RESPONSE, or build { payload: body.signed_result,
-//   signature: X-Callback-Signature, timestamp: X-Callback-Timestamp } for the callback
-function checkAvgResult({ payload, signature, timestamp }, secrets /* [current, previous] */) {
-  const skew = Math.abs(Date.now() - Date.parse(timestamp));
-  if (!(skew <= 300_000)) return null;                       // refuse if more than 300 s off
-  const given = Buffer.from(signature, "base64");
-  const ok = secrets.some(secret => {
-    const expected = crypto.createHmac("sha256", secret)
-      .update(`${timestamp}.${payload}`).digest();
-    return given.length === expected.length && crypto.timingSafeEqual(given, expected);
+const AVG = "https://avg.zetrix.com";
+const jwks = createRemoteJWKSet(new URL(`${AVG}/.well-known/jwks.json`));
+
+async function checkVerdict(verdict, { serviceId, challengeId, actionId, tier }) {
+  const { payload } = await jwtVerify(verdict, jwks, {
+    algorithms: ["ES256"],
+    typ: "avg-verdict+jwt",
+    issuer: AVG,
+    audience: serviceId,          // exp is checked by jwtVerify
   });
-  return ok ? JSON.parse(payload) : null;                    // parse only after the check
-}
-
-function readProofResponseHeader(value) {
-  return JSON.parse(Buffer.from(value, "base64url").toString("utf8"));
+  if (payload.jti !== challengeId || payload.challengeId !== challengeId) return null;
+  if ((payload.actionId ?? null) !== (actionId ?? null) || payload.tier !== tier) return null;
+  return payload;                 // now read payload.decision
 }
 ```
 
-**Validation Rules**
+***
 
-| Check | Rule | On failure |
-| --- | --- | --- |
-| Signature | Matches the HMAC computed with your secret (current, or previous during a 24-hour rotation). Compare in constant time. | Refuse the call. |
-| Timestamp | Not more than 300 seconds from your clock, past or future. | Refuse the call. |
-| `presentationId` | A proof request your service created, used once. | Refuse the call. |
-| `verified` / `status` | `verified` is `true` and `status` is `VERIFIED`. | Refuse with the `reasonCode`. |
+## **Notes**
 
-**Notes**
-
-* **Idempotency:** the service receives each result at least twice (header and callback), plus any callback retries. Treat all of them for the same `presentationId` as one result.
-* If the callback fails, the result is still valid through the header.
+* **Single use.** A verdict, ALLOW or DENY, uses the challenge up. Of two calls racing for one challenge only one gets a verdict; the other gets `422 PROOF_REQUEST_ALREADY_USED`. Keep the verdict: it cannot be fetched again.
+* **No verdict means no pass.** On `503 VERIFIER_UNAVAILABLE` or `500` the service fails closed. On `503` the challenge stays open, so send the same call again after `Retry-After`.
+* **A verdict proves identity and the owner's settings only.** Deciding whether to serve the call is the service's decision.
+* **Local AVG:** it can also post each signed verdict, unchanged, to a callback URL the service sets. A hosted AVG sends no callback.

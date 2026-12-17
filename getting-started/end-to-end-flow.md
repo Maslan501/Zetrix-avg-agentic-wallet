@@ -26,8 +26,8 @@ A registry controller Maker submits the service with domain proof and documents.
 
 ## Operational Flow 3: Agent Calls a Service
 
-The agent calls the service. The service gets a proof request from AVG and passes it to the agent. The agent creates a selective-disclosure VP, submits it to AVG and forwards AVG's signed result to the service, which checks the signature and serves the call.
+The agent calls a tool of the service. The service backend gets a challenge from AVG and passes it to the agent. The agent creates a selective-disclosure VP, signs the challenge hash and posts both to the service's proof endpoint. The service sends them to AVG, gets a signed verdict back in the same call, checks it with AVG's keys and serves the call on ALLOW.
 
 <figure><img src="../.gitbook/assets/flow-e2e-3-agent-calls-service.png" alt="Agent calls a service"><figcaption><p>Operational Flow 3: Agent calls a service</p></figcaption></figure>
 
-See **Proof Requests** and **Agent Endpoints** under [API Specification](../api-specification/README.md), and [Signed Verification Result](../api-specification/signed-verification-result.md).
+See **Challenge** and **Verification** under [API Specification](../api-specification/README.md), and [Signed Verdict](../api-specification/signed-verification-result.md).

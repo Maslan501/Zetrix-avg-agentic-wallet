@@ -1,55 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2154" height="1260" viewBox="0 0 2154 1260" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1891" height="1254" viewBox="0 0 1891 1254" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif">
 <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2937"/></marker></defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<line x1="95" y1="114" x2="95" y2="1192" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="390.65000000000003" y1="114" x2="390.65000000000003" y2="1192" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="686.3000000000001" y1="114" x2="686.3000000000001" y2="1192" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="981.95" y1="114" x2="981.95" y2="1192" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="1277.6000000000001" y1="114" x2="1277.6000000000001" y2="1192" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="1573.2500000000002" y1="114" x2="1573.2500000000002" y2="1192" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="1868.9" y1="114" x2="1868.9" y2="1192" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/>
-<rect x="26" y="1073" width="2102" height="95" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-<rect x="26" y="974" width="2102" height="79" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-<rect x="26" y="834" width="2102" height="120" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
-<line x1="20" y1="150" x2="2134" y2="150" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="2 3"/><rect x="1000.1" y="137" width="153.8" height="26" rx="13" fill="#4f46e5"/><text x="1077" y="155" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">CHECK AND CONSENT</text>
-<text x="1129.775" y="184" font-size="13" text-anchor="middle" fill="#1f2937">5. proof request (challenge, service did:zid, template IDs, claims, expiry, submit URL)</text>
-<line x1="1868.9" y1="193" x2="393.65000000000003" y2="193" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<text x="538.475" y="225" font-size="13" text-anchor="middle" fill="#1f2937">look up service card by did:zid</text>
-<line x1="390.65000000000003" y1="234" x2="683.3000000000001" y2="234" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
-<text x="538.475" y="266" font-size="13" text-anchor="middle" fill="#1f2937">service card (service name, AVG URL)</text>
-<line x1="686.3000000000001" y1="275" x2="393.65000000000003" y2="275" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<text x="428.65000000000003" y="311" font-size="13" fill="#1f2937">submit URL = AVG URL on card; not</text>
-<text x="428.65000000000003" y="327" font-size="13" fill="#1f2937">expired; matching Agent Cert held,</text>
-<text x="428.65000000000003" y="343" font-size="13" fill="#1f2937">not expired, not revoked</text>
-<path d="M390.65000000000003 301 h28 v54 h-24" fill="none" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
-<text x="242.82500000000002" y="383" font-size="13" text-anchor="middle" fill="#1f2937">[service name from card] wants your</text>
-<text x="242.82500000000002" y="399" font-size="13" text-anchor="middle" fill="#1f2937">name. Share it? (non-default claims</text>
-<text x="242.82500000000002" y="415" font-size="13" text-anchor="middle" fill="#1f2937">only)</text>
-<line x1="390.65000000000003" y1="424" x2="98" y2="424" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
-<text x="242.82500000000002" y="456" font-size="13" text-anchor="middle" fill="#1f2937">yes</text>
-<line x1="95" y1="465" x2="387.65000000000003" y2="465" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<line x1="20" y1="507" x2="2134" y2="507" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="2 3"/><rect x="989" y="494" width="176" height="26" rx="13" fill="#4f46e5"/><text x="1077" y="512" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">CREATE AND SUBMIT VP</text>
-<text x="686.3000000000001" y="541" font-size="13" text-anchor="middle" fill="#1f2937">sign x401 challenge with agent key</text>
-<line x1="390.65000000000003" y1="550" x2="978.95" y2="550" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
-<text x="686.3000000000001" y="582" font-size="13" text-anchor="middle" fill="#1f2937">signature</text>
-<line x1="981.95" y1="591" x2="393.65000000000003" y2="591" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<text x="834.1250000000001" y="623" font-size="13" text-anchor="middle" fill="#1f2937">6. create VP (requested claims only; ownerIdType with ownerId)</text>
-<line x1="390.65000000000003" y1="632" x2="1274.6000000000001" y2="632" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
-<text x="834.1250000000001" y="664" font-size="13" text-anchor="middle" fill="#1f2937">VP</text>
-<line x1="1277.6000000000001" y1="673" x2="393.65000000000003" y2="673" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<text x="981.9500000000002" y="705" font-size="13" text-anchor="middle" fill="#1f2937">7. submit VP to AVG URL on card (proofRequestId)</text>
-<line x1="390.65000000000003" y1="714" x2="1570.2500000000002" y2="714" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
-<text x="981.9500000000002" y="746" font-size="13" text-anchor="middle" fill="#1f2937">8a. signed result</text>
-<line x1="1573.2500000000002" y1="755" x2="393.65000000000003" y2="755" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<text x="1129.775" y="787" font-size="13" text-anchor="middle" fill="#1f2937">8b. forward signed result unchanged (PROOF-RESPONSE header)</text>
-<line x1="390.65000000000003" y1="796" x2="1865.9" y2="796" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
-<text x="242.82500000000002" y="868" font-size="13" text-anchor="middle" fill="#1f2937">no</text>
-<line x1="95" y1="877" x2="387.65000000000003" y2="877" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<text x="1129.775" y="909" font-size="13" text-anchor="middle" fill="#1f2937">DISCLOSURE_DECLINED (no VP created)</text>
-<line x1="390.65000000000003" y1="918" x2="1865.9" y2="918" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
-<path d="M26 834 h44 v14 l-8 8 h-36 z" fill="#94a3b8"/><text x="34" y="850" font-size="12" font-weight="700" fill="#ffffff">alt</text><text x="80" y="850" font-size="12" font-weight="700" fill="#1f2937">[OWNER DECLINES]</text>
-<text x="1129.775" y="1008" font-size="13" text-anchor="middle" fill="#1f2937">PROOF_REQUEST_NOT_TRUSTED (no consent asked, no VP)</text>
-<line x1="390.65000000000003" y1="1017" x2="1865.9" y2="1017" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<path d="M26 974 h44 v14 l-8 8 h-36 z" fill="#94a3b8"/><text x="34" y="990" font-size="12" font-weight="700" fill="#ffffff">alt</text><text x="80" y="990" font-size="12" font-weight="700" fill="#1f2937">[SERVICE NOT IN REGISTRY OR SUBMIT URL DOES NOT MATCH CARD]</text>
-<text x="242.82500000000002" y="1107" font-size="13" text-anchor="middle" fill="#1f2937">explain how to get the needed Agent</text>
-<text x="242.82500000000002" y="1123" font-size="13" text-anchor="middle" fill="#1f2937">Cert, no VP</text>
-<line x1="390.65000000000003" y1="1132" x2="98" y2="1132" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<path d="M26 1073 h44 v14 l-8 8 h-36 z" fill="#94a3b8"/><text x="34" y="1089" font-size="12" font-weight="700" fill="#ffffff">alt</text><text x="80" y="1089" font-size="12" font-weight="700" fill="#1f2937">[CREDENTIAL NOT HELD, EXPIRED OR REVOKED]</text>
-<text x="40" y="44" font-size="18" font-weight="700" fill="#1f2937">AVG-02 Wallet Responds with Selective-Disclosure VP</text>
-<rect x="40" y="76" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="95" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Owner</text><rect x="331.8" y="76" width="117.7" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="390.65000000000003" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Calling Agent</text><rect x="620.5500000000001" y="76" width="131.5" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="686.3000000000001" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Zetrix Registry</text><rect x="923.1" y="76" width="117.7" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="981.95" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Wallet BE HSM</text><rect x="1222.6000000000001" y="76" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1277.6000000000001" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">MBI</text><rect x="1518.2500000000002" y="76" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1573.2500000000002" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">AVG</text><rect x="1813.9" y="76" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1868.9" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Service</text>
-<rect x="40" y="1192" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="95" y="1216" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Owner</text><rect x="331.8" y="1192" width="117.7" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="390.65000000000003" y="1216" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Calling Agent</text><rect x="620.5500000000001" y="1192" width="131.5" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="686.3000000000001" y="1216" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Zetrix Registry</text><rect x="923.1" y="1192" width="117.7" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="981.95" y="1216" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Wallet BE HSM</text><rect x="1222.6000000000001" y="1192" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1277.6000000000001" y="1216" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">MBI</text><rect x="1518.2500000000002" y="1192" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1573.2500000000002" y="1216" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">AVG</text><rect x="1813.9" y="1192" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1868.9" y="1216" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Service</text>
+<line x1="95" y1="114" x2="95" y2="1186" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="395" y1="114" x2="395" y2="1186" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="695" y1="114" x2="695" y2="1186" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="995" y1="114" x2="995" y2="1186" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="1295" y1="114" x2="1295" y2="1186" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/><line x1="1595" y1="114" x2="1595" y2="1186" stroke="#64748b" stroke-width="1" stroke-dasharray="5 5"/>
+<rect x="26" y="1067" width="1839" height="95" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<rect x="26" y="968" width="1839" height="79" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<rect x="26" y="828" width="1839" height="120" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<line x1="20" y1="150" x2="1871" y2="150" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="2 3"/><rect x="868.6" y="137" width="153.8" height="26" rx="13" fill="#4f46e5"/><text x="945.5" y="155" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">CHECK AND CONSENT</text>
+<text x="995" y="184" font-size="13" text-anchor="middle" fill="#1f2937">5. challenge (tier, accepted credentials, requested claims, service did:zid, expiry) + proof endpoint</text>
+<line x1="1595" y1="193" x2="398" y2="193" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="545" y="225" font-size="13" text-anchor="middle" fill="#1f2937">look up service card by did:zid</text>
+<line x1="395" y1="234" x2="692" y2="234" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="545" y="266" font-size="13" text-anchor="middle" fill="#1f2937">service card (service name)</text>
+<line x1="695" y1="275" x2="398" y2="275" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="433" y="311" font-size="13" fill="#1f2937">not expired; accepted Agent Cert</text>
+<text x="433" y="327" font-size="13" fill="#1f2937">held, not expired, not revoked;</text>
+<text x="433" y="343" font-size="13" fill="#1f2937">Identity VC and PolicyVC held if</text>
+<text x="433" y="359" font-size="13" fill="#1f2937">asked</text>
+<path d="M395 301 h28 v70 h-24" fill="none" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="245" y="399" font-size="13" text-anchor="middle" fill="#1f2937">[service name from card] wants your</text>
+<text x="245" y="415" font-size="13" text-anchor="middle" fill="#1f2937">identity details. Share them? (identity</text>
+<text x="245" y="431" font-size="13" text-anchor="middle" fill="#1f2937">claims only)</text>
+<line x1="395" y1="440" x2="98" y2="440" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="245" y="472" font-size="13" text-anchor="middle" fill="#1f2937">yes</text>
+<line x1="95" y1="481" x2="392" y2="481" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<line x1="20" y1="523" x2="1871" y2="523" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="2 3"/><rect x="839" y="510" width="213" height="26" rx="13" fill="#4f46e5"/><text x="945.5" y="528" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">BUILD AND SEND THE ANSWER</text>
+<text x="845" y="557" font-size="13" text-anchor="middle" fill="#1f2937">6. create VP (Agent Cert; Identity VC if asked; PolicyVC for Tier 1 to 4; requested claims only; age range proof if asked)</text>
+<line x1="395" y1="566" x2="1292" y2="566" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="845" y="598" font-size="13" text-anchor="middle" fill="#1f2937">VP</text>
+<line x1="1295" y1="607" x2="398" y2="607" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="433" y="643" font-size="13" fill="#1f2937">hash = SHA-256 of the canonical JSON</text>
+<text x="433" y="659" font-size="13" fill="#1f2937">(RFC 8785) of the whole challenge</text>
+<path d="M395 633 h28 v38 h-24" fill="none" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="695" y="699" font-size="13" text-anchor="middle" fill="#1f2937">sign {challenge: hash, holder: agent DID} with the agent key (EdDSA)</text>
+<line x1="395" y1="708" x2="992" y2="708" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="695" y="740" font-size="13" text-anchor="middle" fill="#1f2937">proof (compact JWS)</text>
+<line x1="995" y1="749" x2="398" y2="749" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="995" y="781" font-size="13" text-anchor="middle" fill="#1f2937">7. POST to proof endpoint: presentation, proof, holderPublicKey</text>
+<line x1="395" y1="790" x2="1592" y2="790" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
+<text x="245" y="862" font-size="13" text-anchor="middle" fill="#1f2937">no</text>
+<line x1="95" y1="871" x2="392" y2="871" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<text x="995" y="903" font-size="13" text-anchor="middle" fill="#1f2937">DISCLOSURE_DECLINED (no VP created)</text>
+<line x1="395" y1="912" x2="1592" y2="912" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
+<path d="M26 828 h44 v14 l-8 8 h-36 z" fill="#94a3b8"/><text x="34" y="844" font-size="12" font-weight="700" fill="#ffffff">alt</text><text x="80" y="844" font-size="12" font-weight="700" fill="#1f2937">[OWNER DECLINES]</text>
+<text x="995" y="1002" font-size="13" text-anchor="middle" fill="#1f2937">PROOF_REQUEST_NOT_TRUSTED (no consent asked, no VP)</text>
+<line x1="395" y1="1011" x2="1592" y2="1011" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<path d="M26 968 h44 v14 l-8 8 h-36 z" fill="#94a3b8"/><text x="34" y="984" font-size="12" font-weight="700" fill="#ffffff">alt</text><text x="80" y="984" font-size="12" font-weight="700" fill="#1f2937">[SERVICE NOT IN REGISTRY]</text>
+<text x="245" y="1101" font-size="13" text-anchor="middle" fill="#1f2937">explain how to get the needed</text>
+<text x="245" y="1117" font-size="13" text-anchor="middle" fill="#1f2937">credential, no VP</text>
+<line x1="395" y1="1126" x2="98" y2="1126" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
+<path d="M26 1067 h44 v14 l-8 8 h-36 z" fill="#94a3b8"/><text x="34" y="1083" font-size="12" font-weight="700" fill="#ffffff">alt</text><text x="80" y="1083" font-size="12" font-weight="700" fill="#1f2937">[CREDENTIAL NOT HELD, EXPIRED OR REVOKED]</text>
+<text x="40" y="44" font-size="18" font-weight="700" fill="#1f2937">AVG-02 Agent Answers the Challenge</text>
+<rect x="40" y="76" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="95" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Owner</text><rect x="336.15" y="76" width="117.7" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="395" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Calling Agent</text><rect x="629.25" y="76" width="131.5" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="695" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Zetrix Registry</text><rect x="936.15" y="76" width="117.7" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="995" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Wallet BE HSM</text><rect x="1240" y="76" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1295" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">MBI</text><rect x="1529.25" y="76" width="131.5" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1595" y="100" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Service Backend</text>
+<rect x="40" y="1186" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="95" y="1210" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Owner</text><rect x="336.15" y="1186" width="117.7" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="395" y="1210" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Calling Agent</text><rect x="629.25" y="1186" width="131.5" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="695" y="1210" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Zetrix Registry</text><rect x="936.15" y="1186" width="117.7" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="995" y="1210" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Wallet BE HSM</text><rect x="1240" y="1186" width="110" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1295" y="1210" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">MBI</text><rect x="1529.25" y="1186" width="131.5" height="38" rx="6" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.4"/><text x="1595" y="1210" font-size="13" font-weight="600" text-anchor="middle" fill="#1f2937">Service Backend</text>
 </svg>

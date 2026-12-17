@@ -12,8 +12,8 @@ Phase 1 uses ZVG / MyDigital ID as the only owner identity source. Other identit
 
 | Component | Status | Role |
 | --- | --- | --- |
-| Agent (Zetrix Agentic Wallet) | Extended | The owner's calling agent. Holds the Agent Cert, finds services, answers proof requests and forwards AVG's signed result to the service. Agent private keys stay in the Wallet BE HSM. |
-| AVG (Agent Verification Gateway) | New | OID4VP verifier. Checks the service API key, issues proof requests, verifies VPs against the Zetrix chain, signs results with HMAC and keeps 30-day logs. |
+| Agent (Zetrix Agentic Wallet) | Extended | The owner's calling agent. Holds the Agent Cert, finds services, and answers a service's challenge by posting its VP and proof to the service. It never calls AVG. Agent private keys stay in the Wallet BE HSM. |
+| AVG (Agent Verification Gateway) | New | Called only by the service backend. Checks the service API key, issues challenges, verifies the agent's answer against the Zetrix chain, signs an ES256 verdict (ALLOW or DENY) and keeps 30-day logs. Hosted by Zetrix, or run as a Local AVG inside the service's network. |
 | Zetrix Registry Admin | New | Web portal where registry controllers appointed by Zetrix onboard and manage services, and Zetrix oversees all services. |
 | Zetrix Registry | New | Source of truth for approved, active services (keyed by service did:zid). Creates the service did:zid and asks MBI to issue, revoke and renew the Service Cert. |
 | MBI VC Service | Existing | Zetrix issuer of all Agent Certs and Service Certs. Builds VPs for the agent. Does not verify VPs. |
@@ -37,25 +37,27 @@ Phase 1 uses ZVG / MyDigital ID as the only owner identity source. Other identit
 | --- | --- |
 | S1 | Maker submits the service; Checker or Client Admin approves it. |
 | S2 | Zetrix Registry Admin creates the Registry entry; the Registry creates the service did:zid. The service is listed at once. |
-| S3 | AVG API key and HMAC signing secret are issued to the service. |
+| S3 | The AVG API key is issued to the service. |
 | S4 | The Zetrix Registry asks MBI to issue the Service Cert. S3 and S4 run at the same time. |
 
 **Calling a service**
 
 | Step | Interaction |
 | --- | --- |
-| 3 | Agent calls the service (API, MCP or A2A). |
-| 4 | Service asks AVG for a proof request, using its API key. |
-| 5 | Service passes the proof request to the agent unchanged. The agent checks the AVG URL on the service card. |
-| 6 | Agent asks MBI to create the VP and signs the challenge. |
-| 7 | Agent submits the VP straight to AVG. |
-| 7a | AVG reads the issuer key and VC status on the Zetrix chain. |
-| 8a | AVG returns an HMAC-signed result to the agent. |
-| 8b | Agent forwards the signed result in the `PROOF-RESPONSE` header; the service recomputes the HMAC. |
-| 8c | AVG also posts the same signed result to the service's callback URL. |
+| 3 | Agent calls a tool of the service (API, MCP or A2A). |
+| 4 | Service backend asks AVG for a challenge for the tool's risk tier, using its API key. |
+| 5 | Service passes the challenge to the agent unchanged, with the address of its own proof endpoint (`PROOF-REQUEST` header in an x401 answer). |
+| 6 | Agent has MBI build the VP and signs the hash of the whole challenge. |
+| 7 | Agent posts the VP and its proof to the service's proof endpoint. |
+| 8 | Service sends AVG the challenge id and what the agent sent. |
+| 8a | AVG reads issuer keys, VC status and credential templates on the Zetrix chain. |
+| 8b | AVG answers in the same call with a verdict signed with its own key (ES256), ALLOW or DENY. |
+| 8c | Service checks the verdict with AVG's published keys (JWKS) and acts on it. |
 
 ## **Design Principles**
 
-* **AVG is central in Phase 1.** Zetrix hosts AVG for every service, so Zetrix can see which agent checked with which service. Logs are kept 30 days without claim values. A self-hosted AVG is a later design track.
-* **MBI is not part of verification.** AVG needs only the Zetrix chain to verify, which also enables a later local AVG.
+* **AVG is central in Phase 1.** Zetrix hosts AVG for every service, so Zetrix can see which agent checked with which service. Logs are kept 30 days without claim values. A service can instead run a Local AVG inside its own network, with the same calls.
+* **MBI is not part of verification.** AVG needs only the Zetrix chain to verify, which also makes a Local AVG possible.
+* **The agent never calls AVG.** Only the service backend does, so the service decides when to check and holds the only API key.
+* **No shared secret.** AVG signs verdicts with its own key and publishes the public keys; the service needs no signing secret.
 * **Trust changes first.** Suspend, delist and key revoke reach AVG within 60 seconds. AVG is updated first, then the Zetrix Registry entry (the Registry revokes the Service Cert and updates the listing).
