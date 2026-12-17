@@ -15,7 +15,7 @@ Inside the wallet's proof tool, outside the AI model, the wallet:
 3. gets the owner's consent where needed,
 4. asks MBI to build **one** VP holding every VC needed,
 5. signs a hash of the whole challenge,
-6. posts the VP and the proof to the **service's** proof endpoint,
+6. posts the VP, the proof and its public key to the **service's** proof endpoint,
 7. on ALLOW, calls the tool again with the proof token.
 
 **The agent never calls AVG:** the service sends the answer to AVG and gets the [Signed Verdict](../api-specification/signed-verification-result.md).
@@ -144,7 +144,7 @@ The wallet creates **one VP** holding every VC needed:
 
 | Step | Rule |
 | --- | --- |
-| 7 | Post the VP, the proof of key possession and `challenge_id` to `proof_endpoint`. Never with the tool call, never to AVG. |
+| 7 | Post the VP, the proof of key possession, `holderPublicKey` (the public key of the agent DID) and `challenge_id` to `proof_endpoint`. Never with the tool call, never to AVG. The service passes all of them to AVG. |
 | 8 | The service sends them to AVG and gets the signed verdict. |
 | 9 | **ALLOW:** the service returns `proof_token` and `expires_in`. **DENY:** the service denies access with the reason. |
 | 10 | The agent calls the tool again with a `PROOF-RESPONSE` header: `{x401_version: 2, challenge_id, proof_token}`. The service checks its own token; it does not call AVG again. |

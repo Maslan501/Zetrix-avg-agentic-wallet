@@ -20,7 +20,7 @@ Give your registry controller the following so they can submit your onboarding a
 | Tier settings           | Per tier: accepted Agent Cert, accepted ID issuers, identity requirement (ID types, issuing countries), claim ceiling, age check. Identity claims need a written justification. |
 | Verified endpoints      | Every endpoint URL agents call, on the domain that passes the DNS check. Your proof endpoint must be on this domain too.                                    |
 | AVG hosting             | Hosted AVG (run by Zetrix) or Local AVG (run in your own network).                                                                                         |
-| Callback URL            | Optional. HTTPS, on the verified endpoint domain. Gets the same signed verdict.                                                                            |
+| Callback URL            | Optional. HTTPS, on the verified endpoint domain. A hosted AVG sends no callback: the verdict comes back in the `POST /v1/verify` answer. A Local AVG can post each signed verdict to a callback URL set in its config. |
 | Service public key      | Optional.                                                                                                                                                  |
 | OpenAgenet listing data | Optional. Capability tags, use case examples, input / output description, manifest / schema link, OpenAgenet domains.                                     |
 | Supporting documents    | At least one (e.g. company registration certificate). PDF, JPG or PNG, up to 5 MB each, maximum 15 files.                                                 |
@@ -39,7 +39,7 @@ You also need a **proof endpoint** of your own: the HTTPS address, on your verif
 1. **Receive the agent's call.** Refuse a tool that is not on your list (`TOOL_NOT_LISTED`), any Recovery tool, and a call with no `actionId` (`ACTION_ID_MISSING`). If the call carries a valid proof token, run it (step 8). Otherwise take the tool's risk tier (0 to 4).
 2. **Create a challenge.** From your backend, call `POST /v1/challenge` (see **Challenge** under [API Specification](../api-specification/README.md)) with your API key as a bearer token and the `tier`. For Tier 1 to 4 include the wallet's `actionId` for this call; for Tier 3 and 4 the `amount`; for Tier 4 the `destination`.
 3. **Answer `401` with the proof request** in the `PROOF-REQUEST` header: the challenge and the address of your proof endpoint (see **x401 Headers** in [API Specification](../api-specification/README.md)). Do not change the challenge: the agent signs a hash of it.
-4. **Receive the agent's answer** at your proof endpoint: its presentation (VP), its proof of key possession and the challenge id.
+4. **Receive the agent's answer** at your proof endpoint: its presentation (VP), its proof of key possession, its `holderPublicKey` and the challenge id.
 5. **Verify through AVG.** Call `POST /v1/verify` (see **Verification**) with the `challengeId` and what the agent sent. AVG answers with the signed verdict in the same call.
 6. **Check the verdict** with AVG's keys at `GET /.well-known/jwks.json`: the ES256 signature, `iss`, `aud` (your service id), `exp`, `jti` and `challengeId`, `actionId` and `tier`. Only then read `decision`. See [Signed Verdict](../api-specification/signed-verification-result.md).
 7. **Decide.** On ALLOW, apply the owner's `policyTerms` (Tier 1 to 4) and your daily limits (`POLICY_LIMIT_EXCEEDED`), then return a **proof token** and `expires_in`. On DENY, refuse with the reason.

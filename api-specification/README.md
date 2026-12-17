@@ -7,7 +7,7 @@ AVG exposes a REST API that **only the service backend calls**. The agent never 
 | Service backend (hosted AVG) | AVG API key, `Authorization: Bearer <key>` | **Challenge**, **Verification**, **Logs** |
 | Anyone | No API key | **Server**: health and the verdict keys |
 
-AVG answers every check with a **verdict signed with AVG's own key** (ES256). The service checks it with AVG's published keys. There is no shared signing secret. If the service set a callback URL, it also receives the same signed verdict. See [Signed Verdict](signed-verification-result.md).
+AVG answers every check with a **verdict signed with AVG's own key** (ES256). The service checks it with AVG's published keys. There is no shared signing secret. A hosted AVG sends no callback; a Local AVG can also post the same signed verdict to a callback URL. See [Signed Verdict](signed-verification-result.md).
 
 ## **Base URL**
 
@@ -86,7 +86,7 @@ Both serve the same `POST /v1/challenge`, `POST /v1/verify`, `GET /.well-known/j
 | API key | Required on `/v1/challenge` and `/v1/verify` | None (no `401`, no `403`) |
 | Verdict `aud` | Your service id (`svc_...`) | The service name in the Local AVG's config |
 | Logs | `GET /v1/logs` | No `GET /v1/logs`; an optional log file instead |
-| Callback | Optional: the callback URL set at onboarding gets the same signed verdict | Optional: a callback URL you set gets the same signed verdict |
+| Callback | None: the verdict comes back in the `POST /v1/verify` answer | Optional: can post each signed verdict, unchanged, to a callback URL you set |
 | Limits | Per service | For the whole Local AVG (one service) |
 | `GET /health` | `mode: hosted` | `mode: self-hosted`, plus the service name |
 
