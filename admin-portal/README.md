@@ -19,7 +19,7 @@ The portal is a desktop web app (latest two versions of Chrome, Edge and Safari,
 | User management | Invite users, change roles, unlock, reset 2FA, deactivate. | [User Management](user-management.md) |
 | Service application | Submit a new service or an update to a live service. | [Service Onboarding Application](service-onboarding-application.md) |
 | Approval | Maker / checker approval of applications and updates. | [Approve or Reject Application](approve-or-reject-application.md) |
-| API keys | Rotate or revoke the AVG API key and signing secret. | [API Keys and Signing Secret](api-keys-and-signing-secret.md) |
+| API keys | Rotate or revoke the AVG API key. | [API Keys](api-keys-and-signing-secret.md) |
 | Service lifecycle | Suspend, reactivate or delist a service. | [Suspend, Reactivate or Delist](suspend-reactivate-delist.md) |
 | Services and logs | Service list, verification logs and the failed-checks tile. | [Services and Verification Logs](services-and-verification-logs.md) |
 | Audit trail | Who did what, when and from where. | [Audit Trail](audit-trail.md) |

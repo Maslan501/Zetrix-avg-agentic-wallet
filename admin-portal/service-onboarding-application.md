@@ -48,7 +48,7 @@ Owner name, owner ID number, date of birth, country of origin and owner phone nu
 
 ## **Result Delivery**
 
-Every service gets AVG's signed result both ways (`PROOF-RESPONSE` header via the agent, and callback). This is fixed. The **Callback URL** is mandatory, must use HTTPS and must be on the domain that passed the domain check.
+The service backend gets AVG's signed verdict in the answer to its `POST /v1/verify` call. AVG 1.2.0 sends no callback. The **Callback URL** is optional and used only by the legacy AVG 1.1.0 flow; if given, it must use HTTPS and be on the domain that passed the domain check.
 
 ## **Field Validation**
 

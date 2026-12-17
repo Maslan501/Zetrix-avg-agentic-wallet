@@ -4,7 +4,7 @@ hidden: true
 
 # Approve or Reject Application
 
-Approval is the trust decision. On approval the service is registered in AVG, gets its first API key and signing secret, receives a Service Cert, and is listed in the Zetrix registry. Maker and Checker must be different people.
+Approval is the trust decision. On approval the service is registered in AVG, gets its first API key (hosted AVG), receives a Service Cert, and is listed in the Zetrix registry. Maker and Checker must be different people.
 
 ## **Business Rules**
 
@@ -23,12 +23,12 @@ The system:
 
 1. Creates the Service record as `Active`.
 2. Registers the service in AVG's OID4VP verifier with its credential, allowed claims and callback URL.
-3. Generates the API key and HMAC signing secret.
+3. Generates the API key (hosted AVG only).
 4. Creates the service's **did:zid** and **did:oan**; private keys are created and kept in the Zetrix HSM and never given to the service.
 5. Asks SSIVC to issue the Service Cert (SSIVC calls MBI).
 6. Requests the Zetrix registry listing and the OpenAgenet mirror (asynchronous).
 
-The API key and signing secret are shown **once** to the approver, with copy buttons. Only hashes / encrypted values are stored. Afterwards only the key prefix and last 4 characters are shown.
+The API key is shown **once** to the approver, with a copy button. Only a hash is stored. Afterwards only the key prefix and last 4 characters are shown.
 
 | Partial failure | Behaviour |
 | --- | --- |
@@ -37,7 +37,7 @@ The API key and signing secret are shown **once** to the approver, with copy but
 
 ## **Approving an Update**
 
-Same approval rules. On approval, AVG registration and the Zetrix listing are updated and a new OpenAgenet package version, signed by Zetrix, is submitted. API keys, signing secret, did:zid and did:oan stay the same. If the service name or endpoint domain changed, a new Service Cert is issued and the old one revoked.
+Same approval rules. On approval, AVG registration and the Zetrix listing are updated and a new OpenAgenet package version, signed by Zetrix, is submitted. API keys, did:zid and did:oan stay the same. If the service name or endpoint domain changed, a new Service Cert is issued and the old one revoked.
 
 ## **Field Validation**
 

@@ -1,6 +1,6 @@
 # Registry and Service Cert
 
-To onboard a service into the Zetrix Registry, it needs to pass through the **Zetrix Registry Admin**, where a registry controller appointed by Zetrix reviews and approves it. Zetrix Super Admin then signs off every new service and every update. Every signed-off service gets an identifier, a credential and a service card:
+To onboard a service into the Zetrix Registry, it needs to pass through the **Zetrix Registry Admin**, where a registry controller appointed by Zetrix reviews and approves it. Every new service and every update then needs the Zetrix Super Admin sign-off. Every approved service gets an identifier, a credential and a service card:
 
 | Item | What it is | Analogy |
 | --- | --- | --- |
@@ -18,7 +18,7 @@ Zetrix, through the Zetrix Registry, controls the service DID and holds its keys
 | Owner settings | Per Tier 1 to 4 tool: the limits or choices the owner can set for the agent, e.g. a daily amount or the pairs it can trade. Each has a key, a setting description and a type, stored as JSON Schema. Amounts are only on Tier 3 and 4 tools, with one currency per tool. Tier 0 and Recovery tools have none. |
 | Service version | The current version. Every update needs a higher version. |
 | PolicyVC templateDID | One template for every service. The agent's wallet names it when it asks MBI for the owner's PolicyVC for this service. |
-| Tier settings | For each tier in use: the accepted Agent Cert, accepted ID issuers, identity requirement (accepted ID types and issuing countries) and claim ceiling, with the age check if used. |
+| Tier settings | For each tier in use: the accepted Agent Cert, accepted ID issuers, identity requirement (accepted ID types and issuing countries) and claim ceiling, with the age check (not available yet) if used. |
 | Verified endpoints | Every endpoint the service is called on, all on the domain that passed the domain check. Wallets answer challenges only on these. |
 | Service Cert | The current Service Cert ID and the signed VC, so wallets can check it. |
 

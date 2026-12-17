@@ -6,19 +6,19 @@ participant Wallet_BE_HSM
 participant MBI
 participant Service_Backend
 ==CHECK AND CONSENT==
-Service_Backend-->Calling_Agent:5. challenge (tier, accepted credentials, requested claims, service did:zid, expiry) + proof endpoint
+Service_Backend-->Calling_Agent:5. PROOF-REQUEST {x401Version, challenge (tier, credentials, requested claims, service, expiry), proofEndpoint}
 Calling_Agent->Zetrix_Registry:look up service card by did:zid
 Zetrix_Registry-->Calling_Agent:service card (service name)
 Calling_Agent->Calling_Agent:not expired; accepted Agent Cert held, not expired, not revoked; Identity VC and PolicyVC held if asked
 Calling_Agent->Owner:[service name from card] wants your identity details. Share them? (identity claims only)
 Owner-->Calling_Agent:yes
 ==BUILD AND SEND THE ANSWER==
-Calling_Agent->MBI:6. create VP (Agent Cert; Identity VC if asked; PolicyVC for Tier 1 to 4; requested claims only; age range proof if asked)
+Calling_Agent->MBI:6. create VP (Agent Cert; Identity VC if asked; PolicyVC for Tier 1 to 4; requested claims only)
 MBI-->Calling_Agent:VP
 Calling_Agent->Calling_Agent:hash = SHA-256 of the canonical JSON (RFC 8785) of the whole challenge
 Calling_Agent->Wallet_BE_HSM:sign {challenge: hash, holder: agent DID} with the agent key (EdDSA)
 Wallet_BE_HSM-->Calling_Agent:proof (compact JWS)
-Calling_Agent->Service_Backend:7. POST to proof endpoint: presentation, proof, holderPublicKey
+Calling_Agent->Service_Backend:7. POST to proofEndpoint: presentation, proof, holderPublicKey, challengeId
 alt OWNER DECLINES
 Owner-->Calling_Agent:no
 Calling_Agent->Service_Backend:DISCLOSURE_DECLINED (no VP created)

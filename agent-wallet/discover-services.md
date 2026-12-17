@@ -103,7 +103,7 @@ Each result is a service card.
 | string | `serviceVersion` | Service card version. The owner's tool settings (PolicyVC) are built from it. |
 | string | `policyTemplateId` | PolicyVC template ID (templateDID). The same for every service. |
 | array of object | `tools` | Each tool: name, endpoint path, description for the owner, risk tier (0 to 4, or Recovery) and the owner settings it has (Tier 1 to 4 only). |
-| array of object | `tiers` | For each tier the service uses: accepted Agent Cert, accepted ID issuers, identity requirement (accepted ID types and issuing countries) and claim ceiling, with the age check if set. |
+| array of object | `tiers` | For each tier the service uses: accepted Agent Cert, accepted ID issuers, identity requirement (accepted ID types and issuing countries) and claim ceiling, with the age check (not available yet) if set. |
 | string | `registryController` | Organisation that onboarded and vouches for the service. |
 | string | `serviceCertId` | ID of the service's current Service Cert. |
 

@@ -39,7 +39,7 @@ Each user has exactly one role and belongs to exactly one company (Zetrix or one
 | Applications | Approve, reject (new or update) | View | View | Own \* | — | Own \* | View |
 | Applications | View / download documents | All | All | Own | Own | Own | Own |
 | Services | View services | All | All | Own | Own | Own | Own |
-| Services | Rotate / revoke API key and signing secret | All | — | Own | — | Own | — |
+| Services | Rotate / revoke API key | All | — | Own | — | Own | — |
 | Services | Suspend, reactivate | All | — | Own | — | Own | — |
 | Services | Delist | All | — | Own | — | Own | — |
 | Services | Retry registry / Service Cert sync | Yes | — | — | — | — | — |

@@ -6,7 +6,7 @@
 <rect x="26" y="968" width="1839" height="79" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
 <rect x="26" y="828" width="1839" height="120" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
 <line x1="20" y1="150" x2="1871" y2="150" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="2 3"/><rect x="868.6" y="137" width="153.8" height="26" rx="13" fill="#4f46e5"/><text x="945.5" y="155" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">CHECK AND CONSENT</text>
-<text x="995" y="184" font-size="13" text-anchor="middle" fill="#1f2937">5. challenge (tier, accepted credentials, requested claims, service did:zid, expiry) + proof endpoint</text>
+<text x="995" y="184" font-size="13" text-anchor="middle" fill="#1f2937">5. PROOF-REQUEST {x401Version, challenge (tier, credentials, requested claims, service, expiry), proofEndpoint}</text>
 <line x1="1595" y1="193" x2="398" y2="193" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
 <text x="545" y="225" font-size="13" text-anchor="middle" fill="#1f2937">look up service card by did:zid</text>
 <line x1="395" y1="234" x2="692" y2="234" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
@@ -24,7 +24,7 @@
 <text x="245" y="472" font-size="13" text-anchor="middle" fill="#1f2937">yes</text>
 <line x1="95" y1="481" x2="392" y2="481" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
 <line x1="20" y1="523" x2="1871" y2="523" stroke="#4f46e5" stroke-width="1.2" stroke-dasharray="2 3"/><rect x="839" y="510" width="213" height="26" rx="13" fill="#4f46e5"/><text x="945.5" y="528" font-size="12" font-weight="700" text-anchor="middle" fill="#ffffff">BUILD AND SEND THE ANSWER</text>
-<text x="845" y="557" font-size="13" text-anchor="middle" fill="#1f2937">6. create VP (Agent Cert; Identity VC if asked; PolicyVC for Tier 1 to 4; requested claims only; age range proof if asked)</text>
+<text x="845" y="557" font-size="13" text-anchor="middle" fill="#1f2937">6. create VP (Agent Cert; Identity VC if asked; PolicyVC for Tier 1 to 4; requested claims only)</text>
 <line x1="395" y1="566" x2="1292" y2="566" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
 <text x="845" y="598" font-size="13" text-anchor="middle" fill="#1f2937">VP</text>
 <line x1="1295" y1="607" x2="398" y2="607" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
@@ -35,7 +35,7 @@
 <line x1="395" y1="708" x2="992" y2="708" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
 <text x="695" y="740" font-size="13" text-anchor="middle" fill="#1f2937">proof (compact JWS)</text>
 <line x1="995" y1="749" x2="398" y2="749" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>
-<text x="995" y="781" font-size="13" text-anchor="middle" fill="#1f2937">7. POST to proof endpoint: presentation, proof, holderPublicKey</text>
+<text x="995" y="781" font-size="13" text-anchor="middle" fill="#1f2937">7. POST to proofEndpoint: presentation, proof, holderPublicKey, challengeId</text>
 <line x1="395" y1="790" x2="1592" y2="790" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ah)"/>
 <text x="245" y="862" font-size="13" text-anchor="middle" fill="#1f2937">no</text>
 <line x1="95" y1="871" x2="392" y2="871" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ah)"/>

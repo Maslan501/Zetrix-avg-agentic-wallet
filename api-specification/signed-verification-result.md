@@ -74,13 +74,13 @@ The JWS header is `{"alg": "ES256", "typ": "avg-verdict+jwt", "kid": "<key id>"}
 | integer | `tier` | 0 to 4. Must be this call's tier. |
 | string | `serviceDid` | The did:zid of the service, as in the challenge. |
 | string | `credentialLevel` | ALLOW only. `basic` or `verified`: which Agent Cert was shown. |
-| object | `claims` | ALLOW only. The shared claims, grouped by credential: `verifiedAgentCert`, `basicAgentCert`, `nationalIdVc` or `passportVc`. Values are strings. A proven age check shows as `ageOver<N>: true` in the Identity VC. |
+| object | `claims` | ALLOW only. The shared claims, grouped by credential: `verifiedAgentCert`, `basicAgentCert`, `nationalIdVc` or `passportVc`. Values are strings. A proven age check (not available yet) would show as `ageOver<N>: true` in the Identity VC. |
 | string | `agentDid` | ALLOW only. The agent's DID (the holder of the key that signed the proof). |
 | string | `ownerDid` | ALLOW only. The owner's DID. Always there for a Verified cert; a Basic cert has none. |
 | string | `idIssuer` | ALLOW only, Verified cert. The ID issuer (`evidenceProvider`), for example `mydigitalid`. |
 | string | `policyTerms` | ALLOW only, Request 2 (Tier 1 to 4). The tier's terms exactly as the PolicyVC holds them: JSON text, a list of tools with `tool`, `endpoint`, `enable` and the owner's `policy` values. **AVG does not check the call against them: your service applies them.** |
 | string | `serviceVersion` | ALLOW only, Request 2. The service version the owner's settings were built from. |
-| array of string | `missingClaims` | DENY `MISSING_CLAIMS` only. What was not shown: claims, `ownerDid`, or `ageOver<N>`. |
+| array of string | `missingClaims` | DENY `MISSING_CLAIMS` only. What was not shown: claims, `ownerDid`, or `ageOver<N>` (age check not available yet). |
 | array of object | `results` | One entry per credential the challenge lists, in order: `VALID`, `INVALID` (with the reason) or `NOT_CHECKED` (the check stopped before it). Never holds a claim value or a credential id. |
 
 A DENY never carries claims, owner or agent details, or PolicyVC terms.
@@ -125,5 +125,5 @@ async function checkVerdict(verdict, { serviceId, challengeId, actionId, tier })
 * **Single use.** A verdict, ALLOW or DENY, uses the challenge up. Of two calls racing for one challenge only one gets a verdict; the other gets `422 PROOF_REQUEST_ALREADY_USED`. Keep the verdict: it cannot be fetched again.
 * **No verdict means no pass.** On `503 VERIFIER_UNAVAILABLE` or `500` the service fails closed. On `503` the challenge stays open, so send the same call again after `Retry-After`.
 * **A verdict proves identity and the owner's settings only.** Deciding whether to serve the call is the service's decision.
-* **Callback:** a hosted AVG sends no callback. A Local AVG can post each signed verdict, unchanged, to a callback URL set in its config. Check it the same way.
-* **Proof token:** after an ALLOW, the service gives the agent a proof token, and the agent calls the tool again with it in the `PROOF-RESPONSE` header. The service checks its own token without calling AVG. See **x401 Headers** in [API Specification](README.md).
+* **No callback:** the verdict comes back only in the `POST /v1/verify` answer. Keep it there.
+* **Proof token:** after an ALLOW, the service gives the agent a proof token, and the agent calls the tool again with it in the `PROOF-RESPONSE` header (`{x401Version, challengeId, proofToken}`). The service checks its own token without calling AVG. See **x401 Headers** in [API Specification](README.md).

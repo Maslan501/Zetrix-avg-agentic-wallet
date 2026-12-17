@@ -45,7 +45,7 @@ The service backend sends AVG the challenge id and the agent's answer. AVG check
 
 ### AVG-04 Approve Application and Register Service in AVG
 
-After the Approver approves and a Zetrix Super Admin signs off, the Zetrix Registry Admin creates the Registry entry first; the Registry creates the did:zid and lists the service at once. Then AVG registers the service and returns the API key for a hosted AVG (shown once), while the Registry asks MBI for the Service Cert. If the Registry or AVG step fails, approval is not completed.
+After approval by an Approver and the Zetrix Super Admin sign-off, the Zetrix Registry Admin creates the Registry entry first; the Registry creates the did:zid and lists the service at once. Then AVG registers the service and returns the API key for a hosted AVG (shown once), while the Registry asks MBI for the Service Cert. If the Registry or AVG step fails, approval is not completed.
 
 <figure><img src="../.gitbook/assets/avg-04-approve-register.svg" alt="AVG-04 Approve application and register service in AVG"><figcaption><p>AVG-04 Approve application and register service in AVG</p></figcaption></figure>
 

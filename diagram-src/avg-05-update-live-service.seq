@@ -16,7 +16,7 @@ end
 Zetrix_Registry_Admin-->Submitter_or_Client_Admin:update pending approval; service keeps running on current details
 ==APPROVE UPDATE==
 Approver_or_Client_Admin->Zetrix_Registry_Admin:approve update
-Zetrix_Registry_Admin->Zetrix_Registry_Admin:approver is not submitter; Zetrix Super Admin signs off
+Zetrix_Registry_Admin->Zetrix_Registry_Admin:approver is not submitter; Zetrix Super Admin sign-off
 Zetrix_Registry_Admin->AVG:update registration first (credential, claims, callback)
 AVG-->Zetrix_Registry_Admin:ok (API key, secret and did:zid unchanged)
 Zetrix_Registry_Admin->Zetrix_Registry:update entry (new version, changed details)

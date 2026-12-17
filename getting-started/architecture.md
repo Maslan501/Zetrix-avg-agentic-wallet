@@ -16,7 +16,7 @@ Phase 1.5 checks the owner through ZVG with MyDigital ID or Onfido (National ID 
 | AVG (Agent Verification Gateway) | New | Called only by the service backend. Checks the service API key, issues challenges, verifies the agent's answer against the Zetrix chain, signs an ES256 verdict (ALLOW or DENY) and keeps 30-day logs. Hosted by Zetrix, or run as a Local AVG inside the service's network. |
 | Zetrix Registry Admin | New | Web portal where registry controllers appointed by Zetrix onboard and manage services, and Zetrix oversees all services. |
 | Zetrix Registry | New | Source of truth for approved, active services (keyed by service did:zid). Creates the service did:zid and asks MBI to issue, revoke and renew the Service Cert. |
-| MBI VC Service | Existing, extended | Zetrix issuer of all Agent Certs, Identity VCs, PolicyVCs and Service Certs. Builds one VP holding several VCs, with selective disclosure, and the age-check range proof. Does not verify VPs. |
+| MBI VC Service | Existing, extended | Zetrix issuer of all Agent Certs, Identity VCs, PolicyVCs and Service Certs. Builds one VP holding several VCs, with selective disclosure, and, later, the age-check range proof (not available yet). Does not verify VPs. |
 | SSIVC | Existing, extended | VC issuance backend. Runs the owner session with ZVG and asks MBI to issue the Verified Agent Cert and its Identity VC as a pair; handles replacement and revoke. Not involved in Service Certs. |
 | ZVG | Existing, extended | Zetrix Verification Gateway. Checks the human owner through MyDigital ID or Onfido; the owner picks the ID issuer and document on ZVG. |
 | Zetrix Chain | Existing | Holds issuer keys and credential status. AVG reads it during verification. |

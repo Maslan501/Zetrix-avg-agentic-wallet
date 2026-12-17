@@ -21,7 +21,7 @@
     </style>
   </defs>
   <rect width="1220" height="1030" fill="#ffffff"/>
-  <text x="40" y="20" font-size="0">Agent Verification Gateway Phase 1 architecture</text>
+  <text x="40" y="20" font-size="0">Agent Verification Gateway Phase 1.5 architecture</text>
 
   <!-- ===== connectors (drawn first) ===== -->
   <!-- ZVG -> SSIVC -->
