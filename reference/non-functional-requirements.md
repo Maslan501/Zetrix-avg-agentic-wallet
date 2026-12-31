@@ -14,7 +14,7 @@
 | ID | Requirement |
 | --- | --- |
 | SEC-01 | HTTPS only. TLS 1.3 preferred, TLS 1.2 permitted. |
-| SEC-02 | API keys are random, at least 256-bit, and shown once, and stored only as hashes. Verdicts are signed with AVG's own ES256 key, which never leaves AVG. Legacy HMAC signing secrets are random, at least 256-bit, and shown once. Signing secrets stored encrypted at rest with the encryption key in the Zetrix key store / HSM. Never written to logs. |
+| SEC-02 | API keys are random, at least 256-bit, shown once and stored only as hashes. Verdicts are signed with AVG's own ES256 key, which never leaves AVG. Never written to logs. |
 | SEC-04 | Role-based access and organisation scope enforced on the backend for every API call. |
 | SEC-05 | Applications approved by a different user from the one who created or last edited them. |
 | SEC-06 | Challenges are single use, expire after 5 minutes, and use a nonce of at least 128 bits. Replayed or expired challenges are rejected without calling MBI. |

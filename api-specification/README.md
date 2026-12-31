@@ -1,10 +1,10 @@
 # API Specification
 
 {% hint style="info" %}
-This documentation describes **AVG 1.2.0 (Phase 1.5)**. The legacy calls at the end of the reference are the old **AVG 1.1.0** flow.
+This documentation describes **AVG 1.2.0 (Phase 1.5)**. The older AVG 1.1.0 calls were removed: see [From AVG 1.1.0 to 1.2.0](migration-from-1-1-0.md).
 {% endhint %}
 
-AVG exposes a REST API that **only the service backend calls**. The agent never calls AVG: it answers the service, and the service asks AVG to check the answer. The full endpoint reference, with request and response schemas, code samples and **Test it**, is generated from the AVG OpenAPI specification and listed under this section: **Challenge**, **Verification**, **Server**, **Logs**, the legacy section and **Models**. You can also download the specification from **Download OpenAPI spec**.
+AVG exposes a REST API that **only the service backend calls**. The agent never calls AVG: it answers the service, and the service asks AVG to check the answer. The full endpoint reference, with request and response schemas, code samples and **Test it**, is generated from the AVG OpenAPI specification and listed under this section: **Challenge**, **Verification**, **Server**, **Logs**, and **Models**. You can also download the specification from **Download OpenAPI spec**.
 
 | Caller | Authenticates with | Reference pages |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Limits use a sliding window: the call over the limit inside any 60 seconds is re
 | Limit | Rule |
 | --- | --- |
 | Per service | 60 calls a minute to `POST /v1/challenge` and, counted **separately**, 60 to `POST /v1/verify`, so checking answers never uses up the allowance for new challenges. Another number can be set when the service is approved. A wrong API key does not use up the allowance, and a call refused because AVG is down is not counted. |
-| Per client address | 120 calls a minute on each of `POST /v1/challenge`, `POST /v1/verify`, `GET /v1/logs` and `GET /.well-known/jwks.json`. This check runs first, before the API key is read. |
+| Per client address | 120 calls a minute on each of `POST /v1/challenge`, `POST /v1/verify`, `GET /v1/logs`, `GET /.well-known/jwks.json` and, on a hosted AVG, `GET /health` (`HEAD` counts with `GET`). This check runs first, before the API key is read. A Local AVG limits `POST /v1/challenge` and `POST /v1/verify` only. |
 | Zetrix chain down | After three failed chain reads in a row, AVG refuses **new** challenges and **new** verifications with `503 VERIFIER_UNAVAILABLE` and `Retry-After`. An open challenge is kept and not used up, so the service **fails closed** (no verdict, no pass) and can send the same call again later. After 30 seconds AVG lets calls through again as a trial. |
 
 ## **Hosted AVG and Local AVG**
@@ -134,9 +134,9 @@ A hosted AVG sends no callback. A **Local AVG** can also push each signed verdic
 * Enforce the owner's PolicyVC terms from the verdict, and count daily limits from its own transaction history (`POLICY_LIMIT_EXCEEDED`).
 * Put the call amount, in the currency of the tool's amount settings, in Tier 3 and 4 challenges.
 
-## **Legacy Flow (AVG 1.1.0, Deprecated)**
+## **From AVG 1.1.0**
 
-The old **AVG 1.1.0** flow, where the agent fetched the request from AVG and submitted its proof to AVG for an HMAC-signed result (`POST /v1/proof-requests`, `POST /v1/verification/request` and `/v1/presentation/...`), is **off by default**: those calls then answer `404`. The operator can switch it on for a while so that services already integrated keep working. It will be removed: build on `POST /v1/challenge` and `POST /v1/verify`.
+The older flow, where the agent talked to AVG and AVG returned an HMAC `signed_result`, was **removed**. Its routes answer `404`. See [From AVG 1.1.0 to 1.2.0](migration-from-1-1-0.md).
 
 ## **Conventions**
 

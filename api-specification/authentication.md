@@ -94,9 +94,3 @@ The agent signs a hash of the challenge with the key of its DID and sends the pr
 * `<hash>` is the SHA-256 (hex) of the RFC 8785 (JCS) canonical JSON of the challenge **exactly as** `POST /v1/challenge` returned it.
 * AVG hashes its own stored copy and compares. A changed or different challenge gives `400 CHALLENGE_MISMATCH`; the challenge stays open.
 * `holderPublicKey` must be the key of the presentation holder.
-
-***
-
-## Legacy Flow Only
-
-The HMAC **signing secret** belongs only to the deprecated legacy AVG 1.1.0 flow (off by default). Services on the current flow do not need it.

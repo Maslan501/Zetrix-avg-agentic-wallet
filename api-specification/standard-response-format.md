@@ -62,12 +62,8 @@ Three answers come from the web framework and use its own shape instead of `Erro
 | --- | --- |
 | 413 | The body is larger than 5 MB. |
 | 415 | The request has no `Content-Type: application/json`. |
-| 404 | The path does not exist, for example `{"message":"Route POST:/x not found","error":"Not Found","statusCode":404}`. |
+| 404 | The path does not exist, for example `{"message":"Route POST:/x not found","error":"Not Found","statusCode":404}`. This is also what an old route (for example `POST /v1/proof-requests`) answers: it was removed. |
 
 ## Verdict vs Error
 
 A refused **check** is not an HTTP error: when the agent answered the challenge but what it showed is not good enough, `POST /v1/verify` returns `200` with a signed verdict whose `decision` is `DENY`. HTTP errors are used only when no verdict can be given, for example an invalid API key, a proof not made for this challenge, or AVG unable to read the Zetrix chain.
-
-{% hint style="info" %}
-The deprecated legacy calls use a compatible envelope (`{ success, object }`, and `{ success: false, messages }` on failure). They are off by default.
-{% endhint %}

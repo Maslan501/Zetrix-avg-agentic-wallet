@@ -50,6 +50,8 @@ Read the HTTP status first and the `code` second. Act on the `code`, never on th
 | BASIC\_NOT\_CONFIGURED / VERIFIED\_NOT\_CONFIGURED | 503 | The tier accepts that Agent Cert but this AVG has no template id for it. Operator must fix it. | Not made |
 | SERVICE\_DID\_NOT\_SET | 503 | Local AVG only: it does not know the service's did:zid. | Not made |
 
+An old route (`/v1/proof-requests`, `/v1/verification/request`, `/v1/presentation/...`) answers `404` in the framework's shape, with no `code`. See [Troubleshooting](#troubleshooting).
+
 `413` (body over 5 MB), `415` (no `Content-Type: application/json`) and an unknown path (`404`) come from the web framework in its own shape. See [Standard Response Format](standard-response-format.md).
 
 ## Log-Only Codes
@@ -102,16 +104,13 @@ Returned when an agent applies for a Verified Agent Cert and Identity VC.
 | REPLACEMENT\_NOT\_CONFIRMED | The agent already holds a pair of this ID type, and the request did not name it for replacement. Nothing is revoked or issued. |
 | REVOKE\_ID\_NOT\_VALID | A credential ID in `revoke_id` was not issued to this agent, or the two IDs are not one pair. Nothing is revoked or issued. |
 
-## Legacy Flow Codes
-
-The old AVG 1.1.0 flow, only while the deprecated legacy flow is switched on: `CREDENTIAL_NOT_ALLOWED` (400), `SIGNING_UNAVAILABLE` (503, no active signing secret) and `STATE_MISMATCH` (403). On a Local AVG also `UNKNOWN_REQUEST` (404), `REQUEST_EXPIRED` (410) and `REQUEST_CLOSED` (410 or 422). The legacy calls return the DENY reasons above as `400` or `403` errors.
-
 ## Troubleshooting
 
 Read the HTTP status first, then the `code`. Codes and statuses are those of the OpenAPI file.
 
 | Status | Code / body | Cause | Fix |
 | --- | --- | --- | --- |
+| 404 | `{"message":"Route POST:/v1/proof-requests not found","error":"Not Found","statusCode":404}` (no `code`) | You called a removed route (`/v1/proof-requests`, `/v1/verification/request`, `/v1/presentation/...`), or the path is wrong | Use `POST /v1/challenge` and `POST /v1/verify` (see [From AVG 1.1.0 to 1.2.0](migration-from-1-1-0.md)) |
 | 400 | `INVALID_REQUEST` on `/v1/challenge`, `details.fields` | A field AVG does not know (it is refused), a wrong type, `actionId` on Tier 0, `amount` below Tier 3, `destination` not on Tier 4, or a body that is not JSON | Remove or fix the named fields; do not retry the same body |
 | 400 | `INVALID_REQUEST` on `/v1/verify`, `details.fields` | `challengeId`, `presentation`, `proof` or `holderPublicKey` is missing or unusable. (An extra field is **not** the cause: it is ignored.) | Send the four fields as the agent sent them |
 | 400 | `ACTION_ID_MISSING` | A Tier 1 to 4 challenge without `actionId` | Pass the `X401-ACTION-ID` of the agent's call |
@@ -127,7 +126,7 @@ Read the HTTP status first, then the `code`. Codes and statuses are those of the
 | 410 | `PROOF_REQUEST_EXPIRED` | The challenge is older than 5 minutes | Ask for a new challenge |
 | 422 | `PROOF_REQUEST_ALREADY_USED` | The challenge already has a verdict, or was closed after 5 failed attempts | Ask for a new challenge. Keep the verdict: it cannot be fetched again |
 | 413 / 415 | Framework shape | Body over 5 MB / no `Content-Type: application/json` | Fix the request |
-| 429 | `RATE_LIMITED`, header `Retry-After` | Over 60 a minute per service (challenge and verify counted apart) or 120 a minute per client address | Wait `Retry-After` seconds, then retry. No tight loops |
+| 429 | `RATE_LIMITED`, header `Retry-After` | Over 60 a minute per service (challenge and verify counted apart) or 120 a minute per client address (`/health` counts too on a hosted AVG) | Wait `Retry-After` seconds, then retry. No tight loops |
 | 500 | `INTERNAL_ERROR` | An unplanned failure | Treat as a refusal. If the retry gets `422`, ask for a new challenge |
 | 503 | `VERIFIER_UNAVAILABLE` (`Retry-After`) | AVG cannot read the Zetrix chain, issuer keys, a template or the trust contract | Fail closed (no pass). Send the **same** verify call again after the wait; the challenge stays open |
 | 503 | `TIER_POLICY_UNAVAILABLE` | This AVG has no requirements for the tier | Operator must fix it. Do not retry in a loop |
