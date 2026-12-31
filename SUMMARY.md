@@ -14,6 +14,8 @@
   * [Standard Response Format](api-specification/standard-response-format.md)
   * [Signed Verdict](api-specification/signed-verification-result.md)
   * [Result and Error Codes](api-specification/result-and-error-codes.md)
+  * [Calling AVG: curl Examples](api-specification/curl-examples.md)
+  * [Do I Need the Service ID?](api-specification/do-i-need-the-service-id.md)
   * ```yaml
     type: builtin:openapi
     props:

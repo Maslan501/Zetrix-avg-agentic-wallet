@@ -26,6 +26,8 @@ The service's calls to a hosted AVG carry the API key of an **Active** service a
 Authorization: Bearer YOUR_AVG_API_KEY
 ```
 
+The API key is all AVG needs to know who you are. You never send a service id.
+
 Keep the key on your backend only: never in an agent, a browser, a log or a repository.
 
 **Calls that need the key**

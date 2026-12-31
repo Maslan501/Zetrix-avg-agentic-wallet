@@ -22,7 +22,7 @@ Approval is the trust decision. On approval the service is registered in AVG, ge
 The system:
 
 1. Creates the Service record as `Active`.
-2. Registers the service in AVG's OID4VP verifier with its credential, allowed claims and callback URL.
+2. Registers the service in AVG's OID4VP verifier with its credential, allowed claims. A callback URL, if given, is stored; a hosted AVG does not send it.
 3. Generates the API key (hosted AVG only).
 4. Creates the service's **did:zid** and **did:oan**; private keys are created and kept in the Zetrix HSM and never given to the service.
 5. Asks SSIVC to issue the Service Cert (SSIVC calls MBI).
@@ -45,7 +45,8 @@ Same approval rules. On approval, AVG registration and the Zetrix listing are up
 | --- | --- | --- | --- | --- |
 | Decision | Approve / Reject. | — | — | Yes |
 | Rejection Reason | Mandatory when Reject. No emojis. | 10 | 500 | No |
-| Service ID / API Key ID / API Key (shown once) | Read-only, system generated. | — | — | Yes |
+| Service ID, API Key ID | Read-only, system generated. The service id is not needed to call AVG: it is only the `aud` of the verdicts. The approver can give it to the service team if they ask for it. | — | — | Yes |
+| API Key (shown once) | Read-only, system generated, hosted AVG only. | — | — | Yes |
 
 ## **Messages**
 

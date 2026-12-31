@@ -64,9 +64,9 @@ The JWS header is `{"alg": "ES256", "typ": "avg-verdict+jwt", "kid": "<key id>"}
 | Type | Params | Description |
 | --- | --- | --- |
 | string | `iss` | AVG's address. Compare it with the address you call. |
-| string | `aud` | Who the verdict is for. Hosted AVG: your service id (`svc_...`, shown when the service is approved). Local AVG: the service name in its config. |
+| string | `aud` | Who the verdict is for. Hosted AVG: your service id (`svc_...`). Local AVG: the service name in its config file. **You never send it**: you only compare it with the value you expect. No service id at hand? Compare `serviceDid` with your own did:zid, or keep the `aud` of your first verified verdict. |
 | string | `jti` | The challenge id. Use each verdict once. |
-| integer | `iat` / `exp` | When the verdict was made and when it stops being valid (seconds since 1970, UTC). Good for 5 minutes by default. Never accept it after `exp`. |
+| integer | `iat` / `exp` | When the verdict was made and when it stops being valid (seconds since 1970, UTC). Good for 5 minutes by default (the operator can set 30 seconds to 1 hour). Always read `exp`. Never accept it after `exp`. |
 | string | `decision` | `ALLOW` or `DENY`. |
 | string | `reason` | `VERIFIED` for an ALLOW, else the reason code. See [Result and Error Codes](result-and-error-codes.md). |
 | string | `challengeId` | Equal to `jti`. Must be the challenge you created for this call. |
@@ -93,7 +93,7 @@ A DENY never carries claims, owner or agent details, or PolicyVC terms.
 | --- | --- | --- |
 | 1 | Take the `kid` from the JWS header and find that key in the set at `GET /.well-known/jwks.json`. Fetch the set again if the `kid` is unknown. | Refuse the call (`VERDICT_INVALID`). |
 | 2 | Check the ES256 signature. | Refuse the call (`VERDICT_INVALID`). |
-| 3 | `iss` is AVG's address; `aud` is your service id (or the Local AVG's service name). | Refuse the call. |
+| 3 | `iss` is AVG's address; `aud` is the value you expect (your service id on a hosted AVG, the Local AVG's service name). You only compare it; it is not sent to AVG. | Refuse the call. |
 | 4 | `exp` has not passed. | Refuse the call. |
 | 5 | `jti` and `challengeId` are the challenge you created for this call, used once. | Refuse the call (`VERDICT_INVALID`). |
 | 6 | `actionId` and `tier` are this call's. | Refuse the call (`VERDICT_INVALID`). |
@@ -105,18 +105,20 @@ const { createRemoteJWKSet, jwtVerify } = require("jose");
 const AVG = "https://avg.zetrix.com";
 const jwks = createRemoteJWKSet(new URL(`${AVG}/.well-known/jwks.json`));
 
-async function checkVerdict(verdict, { serviceId, challengeId, actionId, tier }) {
+async function checkVerdict(verdict, { expectedAud, challengeId, actionId, tier }) {
   const { payload } = await jwtVerify(verdict, jwks, {
     algorithms: ["ES256"],
     typ: "avg-verdict+jwt",
     issuer: AVG,
-    audience: serviceId,          // exp is checked by jwtVerify
+    audience: expectedAud,        // your service id (hosted) or service name (Local). Only compared: never sent to AVG
   });
   if (payload.jti !== challengeId || payload.challengeId !== challengeId) return null;
   if ((payload.actionId ?? null) !== (actionId ?? null) || payload.tier !== tier) return null;
-  return payload;                 // now read payload.decision
+  return payload;                 // exp was checked by jwtVerify; now read payload.decision
 }
 ```
+
+`expectedAud` is a value you keep in your own settings. If you do not have your service id yet, drop `audience` from the call and compare `payload.serviceDid` with your own did:zid, or log `payload.aud` of your first verified verdict and keep it.
 
 ***
 
@@ -125,5 +127,5 @@ async function checkVerdict(verdict, { serviceId, challengeId, actionId, tier })
 * **Single use.** A verdict, ALLOW or DENY, uses the challenge up. Of two calls racing for one challenge only one gets a verdict; the other gets `422 PROOF_REQUEST_ALREADY_USED`. Keep the verdict: it cannot be fetched again.
 * **No verdict means no pass.** On `503 VERIFIER_UNAVAILABLE` or `500` the service fails closed. On `503` the challenge stays open, so send the same call again after `Retry-After`.
 * **A verdict proves identity and the owner's settings only.** Deciding whether to serve the call is the service's decision.
-* **No callback:** the verdict comes back only in the `POST /v1/verify` answer. Keep it there.
+* **Callback:** a hosted AVG sends none. A Local AVG can also post the same verdict to a URL you set; the answer of `POST /v1/verify` is still the verdict you act on.
 * **Proof token:** after an ALLOW, the service gives the agent a proof token, and the agent calls the tool again with it in the `PROOF-RESPONSE` header (`{x401Version, challengeId, proofToken}`). The service checks its own token without calling AVG. See **x401 Headers** in [API Specification](README.md).
