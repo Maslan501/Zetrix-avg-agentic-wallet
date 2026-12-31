@@ -1,17 +1,17 @@
 # API Specification
 
 {% hint style="info" %}
-This documentation describes **AVG 1.2.0 (Phase 1.5)**. The legacy calls at the end of the reference are the old **AVG 1.1.0** flow.
+This documentation describes **AVG 1.2.0 (Phase 1.5)**. The older AVG 1.1.0 calls were removed: see [From AVG 1.1.0 to 1.2.0](migration-from-1-1-0.md).
 {% endhint %}
 
-AVG exposes a REST API that **only the service backend calls**. The agent never calls AVG: it answers the service, and the service asks AVG to check the answer. The full endpoint reference, with request and response schemas, code samples and **Test it**, is generated from the AVG OpenAPI specification and listed under this section: **Challenge**, **Verification**, **Server**, **Logs**, the legacy section and **Models**. You can also download the specification from **Download OpenAPI spec**.
+AVG exposes a REST API that **only the service backend calls**. The agent never calls AVG: it answers the service, and the service asks AVG to check the answer. The full endpoint reference, with request and response schemas, code samples and **Test it**, is generated from the AVG OpenAPI specification and listed under this section: **Challenge**, **Verification**, **Server**, **Logs**, and **Models**. You can also download the specification from **Download OpenAPI spec**.
 
 | Caller | Authenticates with | Reference pages |
 | --- | --- | --- |
 | Service backend (hosted AVG) | AVG API key, `Authorization: Bearer <key>` | **Challenge**, **Verification**, **Logs** |
 | Anyone | No API key | **Server**: health and the verdict keys |
 
-AVG answers every check with a **verdict signed with AVG's own key** (ES256). The service checks it with AVG's published keys. There is no shared signing secret and no callback: the verdict comes back only in the `POST /v1/verify` answer. See [Signed Verdict](signed-verification-result.md).
+AVG answers every check with a **verdict signed with AVG's own key** (ES256). The service checks it with AVG's published keys. There is no shared signing secret. The verdict comes back in the `POST /v1/verify` answer. A hosted AVG sends no callback; a Local AVG can optionally also post the verdict to a URL you set. See [Signed Verdict](signed-verification-result.md).
 
 ## **Base URL**
 
@@ -77,7 +77,7 @@ Limits use a sliding window: the call over the limit inside any 60 seconds is re
 | Limit | Rule |
 | --- | --- |
 | Per service | 60 calls a minute to `POST /v1/challenge` and, counted **separately**, 60 to `POST /v1/verify`, so checking answers never uses up the allowance for new challenges. Another number can be set when the service is approved. A wrong API key does not use up the allowance, and a call refused because AVG is down is not counted. |
-| Per client address | 120 calls a minute on each of `POST /v1/challenge`, `POST /v1/verify`, `GET /v1/logs` and `GET /.well-known/jwks.json`. This check runs first, before the API key is read. |
+| Per client address | 120 calls a minute on each of `POST /v1/challenge`, `POST /v1/verify`, `GET /v1/logs`, `GET /.well-known/jwks.json` and, on a hosted AVG, `GET /health` (`HEAD` counts with `GET`). This check runs first, before the API key is read. A Local AVG limits `POST /v1/challenge` and `POST /v1/verify` only. |
 | Zetrix chain down | After three failed chain reads in a row, AVG refuses **new** challenges and **new** verifications with `503 VERIFIER_UNAVAILABLE` and `Retry-After`. An open challenge is kept and not used up, so the service **fails closed** (no verdict, no pass) and can send the same call again later. After 30 seconds AVG lets calls through again as a trial. |
 
 ## **Hosted AVG and Local AVG**
@@ -88,11 +88,26 @@ Both serve the same `POST /v1/challenge`, `POST /v1/verify`, `GET /.well-known/j
 | --- | --- | --- |
 | Where it runs | Run by Zetrix for every service | Inside the service's own network. Must not be reachable from the internet. |
 | API key | Required on `/v1/challenge` and `/v1/verify` | None (no `401`, no `403`) |
-| Verdict `aud` | Your service id (`svc_...`) | The service name in the Local AVG's config |
+| Verdict `aud` | Your service id (`svc_...`). Never sent in a request: you only compare it | The service name in the Local AVG's config file. Never sent either |
 | Logs | `GET /v1/logs` | No `GET /v1/logs`; an optional log file instead |
-| Callback | None: the verdict comes back in the `POST /v1/verify` answer | None: the verdict comes back in the `POST /v1/verify` answer |
+| Callback | None. The verdict comes back in the `POST /v1/verify` answer | Optional. If the operator sets `callback.url`, the Local AVG also posts each verdict to it (see [Local AVG Callback](#local-avg-callback-optional)). No URL: none |
 | Limits | Per service | For the whole Local AVG (one service) |
 | `GET /health` | `mode: hosted` | `mode: self-hosted`, plus the service name |
+
+## **Local AVG Callback (Optional)**
+
+A hosted AVG sends no callback. A **Local AVG** can also push each signed verdict to your service, if you set `callback.url` in its config file (or the environment variable `AVG_CALLBACK_URL`, which wins). **No URL, no callback.**
+
+| Item | Rule |
+| --- | --- |
+| What is sent | `POST <callback.url>` with `Content-Type: application/json` and the body `{"challengeId": "...", "verdict": "<the compact ES256 JWS, exactly as POST /v1/verify returned it>"}`. No other claim, no secret, no signature header |
+| When | For every verdict that was returned (ALLOW and DENY), after the challenge is used up. **Never** for a refused proof (`400`), an unreadable chain (`503`) or a challenge that was already used |
+| What the receiver does | Check the verdict with the keys at `GET /.well-known/jwks.json`, exactly as for the answer of `POST /v1/verify`, and ignore a repeat of the same `challengeId` (the verdict's `jti`) |
+| Never in the way | It runs in the background. A slow, dead or failing callback never holds up, changes or repeats the verification: you already have the verdict in the answer |
+| Delivery | One attempt gets 5 seconds. A `2xx` is delivered. Anything else (a redirect too; redirects are not followed) is a failed attempt, tried again after 5 seconds, 30 seconds and 2 minutes (four attempts), then `CALLBACK_FAILED` in the Local AVG's log file. A waiting retry is kept in memory only: a restart loses it |
+| Where it may go | `https` only; no user name or password in the URL; no fragment. By default a private or local address is refused (a Local AVG calls a service inside its own network, so the operator sets `callback.allowPrivateAddresses` to `true`). Link-local (cloud metadata), "this network", multicast and reserved space stay refused |
+| Body size | A body over 128 KB is not sent |
+| Where to see the result | The Local AVG's own log file (if `activityLog.file` is set): a `callback` line with the challenge id and `Delivered` or `CALLBACK_FAILED:<code>`. Not in `GET /v1/logs` (a Local AVG has none) |
 
 ## **x401 Headers**
 
@@ -119,9 +134,9 @@ Both serve the same `POST /v1/challenge`, `POST /v1/verify`, `GET /.well-known/j
 * Enforce the owner's PolicyVC terms from the verdict, and count daily limits from its own transaction history (`POLICY_LIMIT_EXCEEDED`).
 * Put the call amount, in the currency of the tool's amount settings, in Tier 3 and 4 challenges.
 
-## **Legacy Flow (AVG 1.1.0, Deprecated)**
+## **From AVG 1.1.0**
 
-The old **AVG 1.1.0** flow, where the agent fetched the request from AVG and submitted its proof to AVG for an HMAC-signed result (`POST /v1/proof-requests`, `POST /v1/verification/request` and `/v1/presentation/...`), is **off by default**: those calls then answer `404`. The operator can switch it on for a while so that services already integrated keep working. It will be removed: build on `POST /v1/challenge` and `POST /v1/verify`.
+The older flow, where the agent talked to AVG and AVG returned an HMAC `signed_result`, was **removed**. Its routes answer `404`. See [From AVG 1.1.0 to 1.2.0](migration-from-1-1-0.md).
 
 ## **Conventions**
 
@@ -129,3 +144,5 @@ The old **AVG 1.1.0** flow, where the agent fetched the request from AVG and sub
 * Request and response bodies are JSON (`Content-Type: application/json`). A body over 5 MB is refused with `413`.
 * Timestamps are ISO 8601 in UTC; verdict times are seconds since 1970 (UTC).
 * Read the HTTP status first and the `code` second. The `message` text is for people and can change. See [Standard Response Format](standard-response-format.md).
+* `POST /v1/challenge` refuses a field it does not know (`400 INVALID_REQUEST`, `details.fields` names it). `POST /v1/verify` **ignores** a field that is not one of its four (`challengeId`, `presentation`, `proof`, `holderPublicKey`); it is not an error there.
+* No call takes a service id or an `aud`. On a hosted AVG the API key identifies the service. See [Do I need the service id?](do-i-need-the-service-id.md).

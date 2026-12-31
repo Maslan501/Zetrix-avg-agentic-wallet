@@ -48,7 +48,7 @@ Owner name, owner ID number, date of birth, country of origin and owner phone nu
 
 ## **Result Delivery**
 
-The service backend gets AVG's signed verdict in the answer to its `POST /v1/verify` call. AVG 1.2.0 sends no callback. The **Callback URL** is optional and used only by the legacy AVG 1.1.0 flow; if given, it must use HTTPS and be on the domain that passed the domain check.
+The service backend gets AVG's signed verdict in the answer to its `POST /v1/verify` call. A hosted AVG sends no callback: the **Callback URL** is stored but not used. A Local AVG takes its callback URL from its own config file, not from this application. If you give a URL, it must use HTTPS and be on the domain that passed the domain check.
 
 ## **Field Validation**
 
@@ -68,7 +68,7 @@ The service backend gets AVG's signed verdict in the answer to its `POST /v1/ver
 | Required Credential | See above. | — | — | Yes |
 | Allowed Claims (extra) | Multi-select. For Basic only, agent purpose is the only extra claim shown. | 0 | 8 | No |
 | Justification for Personal Claims | Mandatory if any personal claim is selected. No emojis. | 20 | 500 | No |
-| Callback URL | `https://`, host on the verified endpoint domain. | 12 | 2048 | Yes |
+| Callback URL | Optional. `https://`, host on the verified endpoint domain. | 12 | 2048 | No |
 | OpenAgenet Domains | One or more listing domains (list provided by OpenAgenet). | 1 | 10 | Yes |
 | Manifest / Schema / Artifact Link | `https://` link to the manifest, API schema or package. | 12 | 2048 | Yes |
 | Service Version | e.g. `1.0.0`. Letters, numbers and `.` `-`. Higher than current on an update. | 1 | 20 | Yes |
@@ -107,7 +107,6 @@ A Maker or Client Admin of the same company can submit an update to an Active se
 | Endpoint held by rejected application | "This endpoint is held by rejected application [ID]. Edit that application and submit again instead." |
 | Invalid file | "Only PDF, JPG or PNG up to 5 MB." |
 | Too many files | "Maximum 15 files." |
-| Callback missing | "Callback URL is required." |
 | Callback off-domain | "Callback URL must be on the verified domain." |
 | Version not increased | "Version must be higher than the current version ([version])." |
 

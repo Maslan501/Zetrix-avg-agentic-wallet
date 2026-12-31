@@ -20,17 +20,18 @@ Give your registry controller the following so they can submit your onboarding a
 | Tier settings           | Per tier: accepted Agent Cert, accepted ID issuers, identity requirement (ID types, issuing countries), claim ceiling, age check (not available yet). Identity claims need a written justification. |
 | Verified endpoints      | Every endpoint URL agents call, on the domain that passes the DNS check. Your proof endpoint must be on this domain too.                                    |
 | AVG hosting             | Hosted AVG (run by Zetrix) or Local AVG (run in your own network).                                                                                         |
-| Callback URL            | Not used in the current flow: the verdict comes back in the `POST /v1/verify` answer. (Callbacks belong to the legacy AVG 1.1.0 flow.)                       |
+| Callback URL            | Not needed. The verdict comes back in the `POST /v1/verify` answer. A hosted AVG sends no callback. A Local AVG can post the same verdict to a URL you set in its own config (see [Local AVG Callback](../api-specification/README.md#local-avg-callback-optional)). |
 | Service public key      | Optional.                                                                                                                                                  |
 | OpenAgenet listing data | Optional. Capability tags, use case examples, input / output description, manifest / schema link, OpenAgenet domains.                                     |
 | Supporting documents    | At least one (e.g. company registration certificate). PDF, JPG or PNG, up to 5 MB each, maximum 15 files.                                                 |
 
-After approval you receive, **once**:
+After approval you receive **the API key**, once:
 
 | Credential | Use |
 | --- | --- |
 | API key | Authenticates your backend's calls to a hosted AVG. Not used with a Local AVG. |
-| Service id (`svc_...`) | The `aud` of every verdict AVG signs for you. |
+
+You do **not** need a service id to call AVG, and you never send one. Your API key tells AVG which service is calling. AVG puts your service id (`svc_...`) in the verdict, as `aud`, and you only compare it. See [Do I need the service id?](../api-specification/do-i-need-the-service-id.md).
 
 You also need a **proof endpoint** of your own: the HTTPS address, on your verified domain, where the agent posts its answer to your challenge. Zetrix provides an integration spec, a service SDK and a sandbox to test against.
 
@@ -41,7 +42,7 @@ You also need a **proof endpoint** of your own: the HTTPS address, on your verif
 3. **Answer `401` with the proof request** in the `PROOF-REQUEST` header: `{x401Version, challenge, proofEndpoint}`, with the challenge nested exactly as AVG returned it (see **x401 Headers** in [API Specification](../api-specification/README.md)). Do not change the challenge: the agent signs a hash of it.
 4. **Receive the agent's answer** at your proof endpoint: its presentation (VP), its proof of key possession, its `holderPublicKey` and the challenge id.
 5. **Verify through AVG.** Call `POST /v1/verify` (see **Verification**) with the `challengeId` and what the agent sent. AVG answers with the signed verdict in the same call.
-6. **Check the verdict** with AVG's keys at `GET /.well-known/jwks.json`: the ES256 signature, `iss`, `aud` (your service id), `exp`, `jti` and `challengeId`, `actionId` and `tier`. Only then read `decision`. See [Signed Verdict](../api-specification/signed-verification-result.md).
+6. **Check the verdict** with AVG's keys at `GET /.well-known/jwks.json`: the ES256 signature, `iss`, `aud` (the value you expect: your service id on a hosted AVG, the service name on a Local AVG; you never send it to AVG), `exp`, `jti` and `challengeId`, `actionId` and `tier`. Only then read `decision`. See [Signed Verdict](../api-specification/signed-verification-result.md).
 7. **Decide.** On ALLOW, apply the owner's `policyTerms` (Tier 1 to 4) and your daily limits (`POLICY_LIMIT_EXCEEDED`), then return a **proof token** and when it expires. On DENY, refuse with the reason.
 8. **Run the call** when the agent calls again with the `PROOF-RESPONSE` header (`{x401Version, challengeId, proofToken}`). Check your own token (Tier 0: reusable until it expires; Tier 1 to 4: single use, 2 minutes, for the same `actionId`, tool, amount and destination), run each `actionId` at most once, and keep an action log for at least 3 months.
 
@@ -58,3 +59,7 @@ You also need a **proof endpoint** of your own: the HTTPS address, on your verif
 * [ ] Tier 3 and 4 challenges carry the call amount in the tool's currency; Tier 4 the destination.
 * [ ] Handles `RATE_LIMITED` (60 challenges and 60 verifications a minute, counted separately) using the `Retry-After` header.
 * [ ] **Fails closed:** no verdict (`503`, `500` or any error) means no pass. On `503 VERIFIER_UNAVAILABLE` sends the same verify call again after `Retry-After`.
+* [ ] No service id in any request. `aud` is only compared with the value you expect (or `serviceDid` with your own did:zid).
+* [ ] `POST /v1/verify` body is exactly `challengeId`, `presentation`, `proof`, `holderPublicKey`.
+
+For ready-to-run requests, see [Calling AVG: curl Examples](../api-specification/curl-examples.md).

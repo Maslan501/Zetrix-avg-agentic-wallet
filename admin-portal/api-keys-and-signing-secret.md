@@ -6,6 +6,8 @@ hidden: true
 
 The API key is how a hosted AVG knows which service is calling. It must be replaceable without downtime and blockable in an emergency. There is no signing secret: AVG signs each verdict with its own key. A service on a Local AVG has no Zetrix API key; the tab shows "Not used: this service runs a Local AVG".
 
+The key page shows the keys only. It does not show the service id; the service id is in the service record, and a service does not need it to call AVG.
+
 ## **Who**
 
 Approver and Client Admin for their own company's services. Super Admin for any service.

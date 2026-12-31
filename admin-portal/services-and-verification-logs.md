@@ -29,7 +29,7 @@ The verification log is the record of every check AVG did for a service. Registr
 | Credential type          | Basic / Verified.                                                                                               |
 | Claim names disclosed    | Names only, never values.                                                                                       |
 | Holder identifier        | Masked: first 12 + last 4 characters.                                                                           |
-| Callback delivery status | e.g. Delivered, Callback failed.                                                                                |
+| Callback delivery status | Not configured on a hosted AVG (it sends no callback). |
 
 **Filters**
 
